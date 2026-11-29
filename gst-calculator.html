@@ -1,119 +1,433 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GST Calculator India: Add or Remove GST Online</title>
-<meta name="description" content="Free GST calculator for India. Add or remove GST at 5%, 18% or 40% and see CGST, SGST and IGST split with full step-by-step working. No signup needed.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GST Calculator India: Add or Remove GST Online (2026)</title>
+<meta name="description" content="Free GST calculator for India: add or remove GST at 5%, 18% or 40%, split CGST, SGST, IGST or UTGST, find item rates and calculate a full bill instantly.">
+<meta name="keywords" content="GST calculator, GST calculator India, 18% GST calculator, reverse GST calculator, remove GST, add GST, CGST SGST calculator, IGST calculator, GST rate finder, GST formula, GST bill calculator, MRP GST calculator">
 <link rel="canonical" href="https://www.cooridorstore.in/gst-calculator">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Cooridor Store">
-<meta property="og:locale" content="en_IN">
-<meta property="og:title" content="GST Calculator India: Add or Remove GST Online">
-<meta property="og:description" content="Add or remove GST and see CGST, SGST and IGST with full working. Free, no sign-up.">
-<meta property="og:url" content="https://www.cooridorstore.in/gst-calculator">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="GST Calculator India: Add or Remove GST Online">
-<meta name="twitter:description" content="Add or remove GST and see CGST, SGST and IGST with full working. Free, no sign-up.">
-  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="calc.css"><script src="app.js"></script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cooridor Store"><meta property="og:locale" content="en_IN">
+<meta property="og:title" content="GST Calculator India: Add or Remove GST Online (2026)"><meta property="og:description" content="Free GST calculator for India: add or remove GST at 5%, 18% or 40%, split CGST, SGST, IGST or UTGST, find item rates and calculate a full bill instantly."><meta property="og:url" content="https://www.cooridorstore.in/gst-calculator">
+<meta property="og:image" content="https://www.cooridorstore.in/og-image.jpg">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="GST Calculator India: Add or Remove GST Online (2026)"><meta name="twitter:description" content="Free GST calculator for India: add or remove GST at 5%, 18% or 40%, split CGST, SGST, IGST or UTGST, find item rates and calculate a full bill instantly.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calc.css">
+<style>
+:root{--is-pri:var(--pri,#2563eb);--is-acc:var(--acc,#10b981);--is-sur:var(--sur,#fff);--is-line:var(--line,#e2e8f0);--is-txt:var(--txt,#0f172a);--is-soft:var(--soft,#f1f5f9);--is-mut:#64748b;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac}
+[data-theme=dark]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b}
+.is-new{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.is-new span{font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--is-acc) 14%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-acc) 40%,var(--is-line));color:var(--is-txt)}
+.is-lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.is-card{background:var(--is-sur);border:1px solid var(--is-line);border-radius:18px;padding:22px;position:relative}
+.is-card.top:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--is-pri),var(--is-acc))}
+.is-sec{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--is-mut);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.is-sec:first-child{margin-top:0}
+.is-sec:after{content:"";flex:1;height:1px;background:var(--is-line)}
+.is-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.is-f{margin-bottom:12px}
+.is-f label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px;color:var(--is-txt)}
+.is-f input,.is-f select{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:11px 12px;font:inherit;font-size:.95rem}
+.is-f input:focus,.is-f select:focus{outline:none;border-color:var(--is-pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--is-pri) 20%,transparent)}
+.is-f small{display:block;color:var(--is-mut);font-size:.76rem;margin-top:5px;line-height:1.4}
+.is-f .big{font-size:1.15rem;font-weight:700}
+.is-seg{display:flex;gap:6px;flex-wrap:wrap}
+.is-seg button{flex:1;min-width:90px;border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);padding:9px 10px;border-radius:10px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.is-seg button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.is-tg{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--is-line);font-size:.88rem}
+.is-tg span small{display:block;color:var(--is-mut);font-size:.75rem;margin-top:2px}
+.is-sw{position:relative;width:44px;height:24px;flex:none;margin-top:2px}
+.is-sw input{opacity:0;width:0;height:0}
+.is-sw i{position:absolute;inset:0;background:var(--is-line);border-radius:99px;cursor:pointer;transition:.2s}
+.is-sw i:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.is-sw input:checked+i{background:var(--is-pri)}
+.is-sw input:checked+i:before{transform:translateX(20px)}
+.is-adv{margin-top:6px}
+.is-adv summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--is-pri);padding:8px 0}
+.is-res{position:sticky;top:86px}
+.is-lbl{font-size:.85rem;color:var(--is-mut);font-weight:600}
+.is-hero{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;color:var(--is-pri);line-height:1.1;margin:4px 0}
+.is-sub{font-size:.88rem;color:var(--is-mut)}
+.is-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--is-acc) 14%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-acc) 45%,var(--is-line))}
+.is-warn{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.82rem;line-height:1.5;background:color-mix(in srgb,#f59e0b 12%,var(--is-sur));border:1px solid color-mix(in srgb,#f59e0b 45%,var(--is-line))}
+.is-bar{display:flex;gap:2px;height:30px;margin:18px 0 10px;position:relative}
+.is-bar div{height:100%;min-width:3px;cursor:pointer;transition:filter .15s}
+.is-bar div:first-child{border-radius:4px 0 0 4px}
+.is-bar div:last-child{border-radius:0 4px 4px 0}
+.is-bar div:only-child{border-radius:4px}
+.is-bar div:hover{filter:brightness(1.08) saturate(1.1)}
+.is-leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.82rem}
+.is-leg span{display:flex;align-items:center;gap:7px;color:var(--is-txt)}
+.is-leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.is-leg b{margin-left:auto;font-weight:700}
+.is-tip{position:fixed;pointer-events:none;background:var(--is-txt);color:var(--is-sur);font-size:.8rem;font-weight:600;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:90;white-space:nowrap}
+.is-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:14px}
+.is-tbl th{text-align:right;font-size:.74rem;color:var(--is-mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 4px;border-bottom:1px solid var(--is-line)}
+.is-tbl th:first-child{text-align:left}
+.is-tbl td{padding:8px 4px;border-bottom:1px dashed var(--is-line);text-align:right;font-variant-numeric:tabular-nums}
+.is-tbl td:first-child{text-align:left;color:var(--is-txt)}
+.is-tbl tr.h td{font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--is-mut);border-bottom:none;padding-top:14px}
+.is-tbl tr.t td{font-weight:800;border-bottom:1px solid var(--is-line)}
+.is-tbl tr.ih td{font-weight:800;font-size:1rem;color:var(--is-pri);border-bottom:none}
+.is-tbl td.neg{color:#dc2626}
+.is-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.is-cmp div{border:1px solid var(--is-line);border-radius:12px;padding:12px;background:var(--is-soft)}
+.is-cmp div.best{border-color:var(--is-acc);background:color-mix(in srgb,var(--is-acc) 10%,var(--is-sur))}
+.is-cmp b{display:block;font-size:1.1rem;margin-top:4px}
+.is-cmp small{color:var(--is-mut);font-size:.76rem}
+.is-tools{margin-top:22px}
+.is-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.is-tabs button{border:1px solid var(--is-line);background:var(--is-soft);color:var(--is-txt);padding:10px 14px;border-radius:10px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.is-tabs button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.is-pane{display:none}
+.is-pane.on{display:block}
+.is-pane .is-g3{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.is-out{margin-top:6px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--is-pri) 7%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-pri) 30%,var(--is-line));font-size:.92rem;line-height:1.7}
+.is-out b.k{font-size:1.4rem;color:var(--is-pri)}
+.is-work{margin-top:16px}
+.is-work summary{cursor:pointer;font-weight:700;font-size:.88rem}
+.is-work pre{white-space:pre-wrap;font-size:.8rem;line-height:1.6;background:var(--is-soft);border-radius:10px;padding:12px;margin-top:8px;overflow:auto}
+.is-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.is-btn{border:1px solid var(--is-line);background:var(--is-soft);color:var(--is-txt);padding:9px 14px;border-radius:10px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.is-btn:hover{border-color:var(--is-pri)}
+.art details{background:var(--is-sur);border:1px solid var(--is-line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.art summary{font-weight:600;cursor:pointer;color:var(--is-txt)}
+.art details p{margin:8px 0 0}
+.art table{width:100%;border-collapse:collapse;font-size:.88rem}
+.art td,.art th{border-bottom:1px solid var(--is-line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:900px){.is-lay{grid-template-columns:1fr}.is-res{position:static}.is-pane .is-g3{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.is-g2,.is-cmp,.is-leg{grid-template-columns:1fr}.is-hero{font-size:2.1rem}.is-pane .is-g3{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden}#isRes,#isRes *{visibility:visible}#isRes{position:absolute;left:0;top:0;width:100%;border:none}.is-btns,.is-work,.is-tools{display:none}}
+
+.is-seg button small{display:block;font-size:.72rem;font-weight:500;opacity:.75;margin-top:2px}.is-seg button.on small{opacity:.9;color:#fff}a.is-btn{text-decoration:none}
+.gc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gc-chips button{border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);border-radius:99px;padding:5px 11px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}.gc-chips button:hover{border-color:var(--is-pri)}
+.gc-rates{display:flex;flex-wrap:wrap;gap:8px}.gc-rates>button{min-width:62px;border:1.5px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);border-radius:12px;padding:11px 12px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+.gc-rates>button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff;box-shadow:0 8px 18px -10px var(--is-pri)}
+.gc-own{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--is-line);border-radius:12px;padding:4px 10px;font-weight:700;font-size:.9rem;color:var(--is-mut)}.gc-own.on{border-style:solid;border-color:var(--is-pri);color:var(--is-pri)}
+.gc-own input{width:58px;border:none;background:transparent;font:inherit;font-weight:800;font-size:1rem;color:var(--is-txt);padding:6px 0;outline:none;text-align:center}
+.gc-find{position:relative}.gc-res{display:none;position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--is-sur);border:1px solid var(--is-line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(15,23,42,.45);overflow:hidden}.gc-res.on{display:block}
+.gc-res button{display:flex;justify-content:space-between;gap:10px;width:100%;border:none;border-bottom:1px solid var(--is-line);background:transparent;color:var(--is-txt);text-align:left;padding:11px 14px;font:inherit;font-size:.92rem;cursor:pointer}.gc-res button:hover{background:var(--is-soft)}.gc-res button b{color:var(--is-pri)}
+.gc-none{padding:12px 14px;font-size:.88rem;color:var(--is-mut)}
+.gc-more{margin-top:6px;border-top:1px solid var(--is-line);padding-top:12px}.gc-more summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--is-pri)}
+.gc-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
+.gc-row{display:grid;grid-template-columns:minmax(0,2fr) 70px minmax(0,1fr) 90px 34px;gap:8px;margin-bottom:8px;align-items:center}
+.gc-row input,.gc-row select{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:9px 10px;font:inherit;font-size:.9rem}
+.gc-hd{font-size:.75rem;font-weight:700;color:var(--is-mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.gc-row .x{border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-mut);border-radius:10px;font-size:1.15rem;cursor:pointer;height:38px}
+.gc-add{border:1px dashed var(--is-line);background:transparent;color:var(--is-pri);font:inherit;font-weight:700;padding:9px 12px;border-radius:10px;cursor:pointer;width:100%;margin:2px 0 12px}
+.is-tools .is-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.is-kw{font-size:.88rem;line-height:1.9;color:var(--is-mut)}
+@media(max-width:620px){.gc-row{grid-template-columns:minmax(0,1fr) 54px 80px 70px 30px;gap:5px}.gc-row input,.gc-row select{padding:8px 6px;font-size:.82rem}.is-tools .is-g3{grid-template-columns:1fr}.gc-rates>button{min-width:54px;padding:10px 8px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.cooridorstore.in/#organization", "name": "Cooridor Store", "url": "https://www.cooridorstore.in/", "logo": {"@type": "ImageObject", "url": "https://www.cooridorstore.in/og-image.jpg"}}, {"@type": "WebSite", "@id": "https://www.cooridorstore.in/#website", "url": "https://www.cooridorstore.in/", "name": "Cooridor Store", "inLanguage": "en-IN", "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "WebPage", "@id": "https://www.cooridorstore.in/gst-calculator#webpage", "url": "https://www.cooridorstore.in/gst-calculator", "name": "GST Calculator: Add or Remove GST Online", "inLanguage": "en-IN", "isPartOf": {"@id": "https://www.cooridorstore.in/#website"}, "dateModified": "2026-11-30", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.cooridorstore.in/"}, {"@type": "ListItem", "position": 2, "name": "GST Calculator", "item": "https://www.cooridorstore.in/gst-calculator"}]}}, {"@type": "SoftwareApplication", "name": "GST Calculator India", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "url": "https://www.cooridorstore.in/gst-calculator", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "HowTo", "name": "How to calculate GST", "step": [{"@type": "HowToStep", "name": "Choose add or remove", "text": "Pick Add GST if the price is before tax, or Remove GST if it already includes GST."}, {"@type": "HowToStep", "name": "Enter the amount and rate", "text": "Type the amount and choose 5%, 18%, 40% or another rate, or search the item to find its rate."}, {"@type": "HowToStep", "name": "Choose the supply type", "text": "Same state gives CGST and SGST; other state gives IGST; a union territory gives CGST and UTGST."}, {"@type": "HowToStep", "name": "Read the result", "text": "See taxable value, tax split and total, then copy or share it."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate 18% GST on an amount?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the amount by 0.18 to get the GST, then add it. ₹25,000 × 0.18 = ₹4,500, so the total is ₹29,500. In the same state this is CGST ₹2,250 and SGST ₹2,250."}}, {"@type": "Question", "name": "How do I remove GST from a total?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the total by 1 plus the rate. For 18%, divide by 1.18: ₹29,500 ÷ 1.18 = ₹25,000. The difference, ₹4,500, is the GST."}}, {"@type": "Question", "name": "What is the formula for GST included in a price?", "acceptedAnswer": {"@type": "Answer", "text": "GST = total × rate ÷ (100 + rate). For ₹1,180 at 18%: 1,180 × 18 ÷ 118 = ₹180."}}, {"@type": "Question", "name": "When do I charge IGST instead of CGST and SGST?", "acceptedAnswer": {"@type": "Answer", "text": "Charge IGST when the seller and the place of supply are in different states, and on imports and exports. Charge CGST plus SGST when both are in the same state."}}, {"@type": "Question", "name": "Are the 12% and 28% GST slabs still there?", "acceptedAnswer": {"@type": "Answer", "text": "No. They were removed on 22 September 2025. Most items moved to 5% or 18%, and some luxury and sin goods moved to 40%."}}, {"@type": "Question", "name": "What is the GST on gold?", "acceptedAnswer": {"@type": "Answer", "text": "3% on gold, silver and jewellery. Making charges billed separately attract GST as job work."}}, {"@type": "Question", "name": "Is GST charged on the discounted price?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the discount is shown on the invoice at the time of sale. GST is calculated on the price after the discount."}}, {"@type": "Question", "name": "How do I calculate GST on a bill with different rates?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Multi-item bill tab. Enter each item with its quantity, price and rate; the calculator groups items by rate and shows taxable value, CGST, SGST or IGST and the total for each rate, like the tax summary on an invoice."}}, {"@type": "Question", "name": "How much GST do I actually pay to the government?", "acceptedAnswer": {"@type": "Answer", "text": "Output GST on sales minus eligible input tax credit on purchases. If credit is higher, the balance carries forward."}}, {"@type": "Question", "name": "Is this GST calculator free and private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, needs no sign-up and runs in your browser. Nothing you type is sent to a server."}}]}]}</script>
 </head>
 <body>
 <div id="site-header"></div>
 <main class="container page">
-  <div class="crumb"><a href="/">Home</a> › <span data-en="GST Calculator" data-hi="GST कैलकुलेटर">GST Calculator</span></div>
-  <div class="ph">
-    <h1 data-en="GST Calculator" data-hi="GST कैलकुलेटर">GST Calculator</h1>
-    <p data-en="Add GST to a price or remove GST from an inclusive amount. See CGST, SGST or IGST and every step of the calculation." data-hi="किसी रकम में GST जोड़िए या GST वाली रकम से GST निकालिए। CGST, SGST, IGST और हर स्टेप की कैलकुलेशन देखिए।">Add GST to a price or remove GST from an inclusive amount. See CGST, SGST or IGST and every step of the calculation.</p>
+ <div class="crumb"><a href="index.html">Home</a> › <span data-en="GST Calculator" data-hi="GST कैलकुलेटर">GST Calculator</span></div>
+ <div class="ph">
+  <h1 data-en="GST Calculator: Add or Remove GST Online" data-hi="GST कैलकुलेटर: ऑनलाइन GST जोड़ें या निकालें">GST Calculator: Add or Remove GST Online</h1>
+  <p data-en="Type an amount, pick a rate and get the GST, CGST, SGST or IGST split and the final price instantly. Calculate a full bill with different rates, find the GST rate of an item, or work out MRP from cost and margin." data-hi="रकम डालें, रेट चुनें और तुरंत GST, CGST, SGST या IGST और कुल कीमत पाएं। अलग-अलग रेट वाला पूरा बिल बनाएं, किसी चीज़ का GST रेट खोजें, या लागत और मार्जिन से MRP निकालें।">Type an amount, pick a rate and get the GST, CGST, SGST or IGST split and the final price instantly. Calculate a full bill with different rates, find the GST rate of an item, or work out MRP from cost and margin.</p>
+  <div class="is-new"><span>✅ GST 2.0 rates: 5%, 18%, 40%</span><span>✅ CGST + SGST, IGST or UTGST</span><span>✅ Item rate finder</span><span>✅ Multi-item bill</span><span>✅ MRP and margin</span><span>✅ Share on WhatsApp</span></div>
+ </div>
+
+ <div class="is-lay">
+  <div class="is-card top">
+   <div class="is-f"><div class="is-seg" id="mode"><button type="button" data-v="add" class="on">➕ Add GST<small>Price is before GST</small></button><button type="button" data-v="rem">➖ Remove GST<small>Price already includes GST</small></button></div></div>
+   <div class="is-f"><label for="amt" id="amtL">Amount before GST, ₹</label><input id="amt" class="big" inputmode="decimal" value="10000" autocomplete="off"><small id="amtW"></small>
+    <div class="gc-chips" id="qa"><button type="button" data-a="1000">₹1,000</button><button type="button" data-a="5000">₹5,000</button><button type="button" data-a="10000">₹10,000</button><button type="button" data-a="50000">₹50,000</button><button type="button" data-a="100000">₹1 lakh</button></div></div>
+   <div class="is-f"><label>GST rate</label><div class="gc-rates" id="rates"><button type="button" data-r="0">0%</button><button type="button" data-r="0.25">0.25%</button><button type="button" data-r="3">3%</button><button type="button" data-r="5">5%</button><button type="button" data-r="18" class="on">18%</button><button type="button" data-r="40">40%</button><label class="gc-own">Other <input id="own" inputmode="decimal" placeholder="any" aria-label="Other GST rate"> %</label></div><small id="rateMsg">18% is the standard rate for most goods and services.</small></div>
+   <div class="is-f gc-find"><label for="fq">Not sure of the rate? Search an item</label><input id="fq" placeholder="Try: ghee, AC, gold, car, soap, CA fees…" autocomplete="off"><div class="gc-res" id="fres" role="listbox"></div></div>
+   <div class="is-f"><label>Where is the buyer?</label><div class="is-seg" id="sup"><button type="button" data-v="intra" class="on">Same state<small>CGST + SGST</small></button><button type="button" data-v="inter">Other state<small>IGST</small></button><button type="button" data-v="ut">Union territory<small>CGST + UTGST</small></button></div></div>
+   <details class="gc-more"><summary>More options: quantity, discount, cess, rounding</summary>
+    <div class="is-g2" style="margin-top:12px">
+     <div class="is-f"><label for="qty">Quantity</label><input id="qty" inputmode="decimal" value="1"><small>Amount above is per unit</small></div>
+     <div class="is-f"><label for="disc">Discount before GST, %</label><input id="disc" inputmode="decimal" value="0"></div>
+     <div class="is-f"><label for="cess">Cess, % (if any)</label><input id="cess" inputmode="decimal" value="0"><small>Only for the few goods that still carry cess</small></div>
+    </div>
+    <div class="is-tg"><span>Round off the total to the nearest rupee<small>As on most invoices</small></span><label class="is-sw"><input type="checkbox" id="rnd"><i></i></label></div>
+   </details>
   </div>
 
-  <div class="lay">
-    <div class="card box">
-      <div class="f"><label data-en="Amount (₹)" data-hi="रकम (₹)">Amount (₹)</label><input type="number" id="amt" value="10000" min="0"></div>
-      <div class="f"><label data-en="Calculation type" data-hi="कैलकुलेशन का प्रकार">Calculation type</label>
-        <div class="chips"><button class="on" onclick="chip('type','ex',this)" data-en="Add GST (exclusive)" data-hi="GST जोड़ें">Add GST (exclusive)</button><button onclick="chip('type','in',this)" data-en="Remove GST (inclusive)" data-hi="GST निकालें">Remove GST (inclusive)</button></div></div>
-      <div class="f"><label data-en="GST rate" data-hi="GST रेट">GST rate</label>
-        <div class="chips" id="rates"><button onclick="chip('rate',0.25,this)">0.25%</button><button onclick="chip('rate',3,this)">3%</button><button onclick="chip('rate',5,this)">5%</button><button class="on" onclick="chip('rate',18,this)">18%</button><button onclick="chip('rate',40,this)">40%</button></div>
-        <input type="number" id="crate" min="0" max="100" step="0.01" style="margin-top:8px;max-width:180px" data-ph-en="Other rate %" data-ph-hi="दूसरा रेट %" placeholder="Other rate %"></div>
-      <div class="f"><label data-en="Type of supply" data-hi="सप्लाई का प्रकार">Type of supply</label>
-        <div class="chips"><button class="on" onclick="chip('sup','intra',this)" data-en="Within state (CGST+SGST)" data-hi="राज्य के अंदर (CGST+SGST)">Within state (CGST+SGST)</button><button onclick="chip('sup','inter',this)" data-en="Other state (IGST)" data-hi="दूसरा राज्य (IGST)">Other state (IGST)</button></div></div>
-    </div>
+  <div class="is-card is-res" id="isRes">
+   <div class="is-lbl" id="heroL">Total including GST</div>
+   <div class="is-hero" id="hero">₹0</div>
+   <div class="is-sub" id="heroSub"></div>
+   <div class="is-chip" id="chip"></div>
+   <div class="is-cmp gc-cmp" id="cmp"></div>
+   <div class="is-bar" id="bar" role="img" aria-label="Price and tax split"></div>
+   <div class="is-leg" id="leg"></div>
+   <table class="is-tbl" id="tbl"></table>
+   <div class="is-out" id="per"></div>
+   <div class="is-btns"><button type="button" class="is-btn gc-wa" id="wa">WhatsApp</button><button type="button" class="is-btn" id="cp">📋 Copy</button><button type="button" class="is-btn" id="sh">🔗 Share link</button><button type="button" class="is-btn" id="pr">🖨️ Print</button><button type="button" class="is-btn" id="rs">↺ Reset</button></div>
+   <details class="is-work"><summary>How we calculated it</summary><pre id="work"></pre></details>
+   <details class="is-work"><summary>Same amount at every GST rate</summary><div id="allr"></div></details>
+  </div>
+ </div>
 
-    <div class="card box">
-      <div class="lbl" data-en="Total amount" data-hi="कुल रकम">Total amount</div>
-      <div class="big" id="big">₹0</div>
-      <table class="rt" id="rows"></table>
-      <div class="work"><b data-en="How we calculated it" data-hi="कैलकुलेशन कैसे हुई">How we calculated it</b><pre id="work"></pre></div>
-    </div>
+ <div class="is-card is-tools">
+  <div class="is-tabs" id="tabs">
+   <button type="button" data-p="bill" class="on">🧾 Multi-item bill</button>
+   <button type="button" data-p="mrp">🏷️ MRP and margin</button>
+   <button type="button" data-p="net">⚖️ GST payable after ITC</button>
+   <button type="button" data-p="chg">🔄 Old vs new rate</button>
+  </div>
+  <div class="is-pane on" data-p="bill">
+   <p class="is-sub" style="margin:0 0 10px">Add each item with its own rate. Amounts are before GST.</p>
+   <div id="rows"></div>
+   <button type="button" class="gc-add" id="addRow">+ Add item</button>
+   <div id="billOut" style="overflow-x:auto"></div>
+   <div class="is-btns" style="margin-top:10px"><button type="button" class="is-btn" id="billCp">📋 Copy bill summary</button><a class="is-btn" href="invoice-generator.html">🧾 Make a proper GST invoice →</a></div>
+  </div>
+  <div class="is-pane" data-p="mrp">
+   <div class="is-g3"><div class="is-f"><label for="cp1">Your cost per unit (before GST), ₹</label><input id="cp1" inputmode="decimal" value="400"></div><div class="is-f"><label for="mg">Profit margin, %</label><input id="mg" inputmode="decimal" value="25"></div><div class="is-f"><label for="mr">GST rate, %</label><select id="mr"><option>0</option><option>3</option><option>5</option><option selected>18</option><option>40</option></select></div></div>
+   <div class="is-out" id="mrpOut"></div>
+   <div class="is-sec">Or work backwards from MRP</div>
+   <div class="is-g3"><div class="is-f"><label for="mrp2">MRP (including GST), ₹</label><input id="mrp2" inputmode="decimal" value="999"></div><div class="is-f"><label for="cp2">Your cost (before GST), ₹</label><input id="cp2" inputmode="decimal" value="600"></div></div>
+   <div class="is-out" id="mrpOut2"></div>
+  </div>
+  <div class="is-pane" data-p="net">
+   <div class="is-g3"><div class="is-f"><label for="outT">GST on sales (output tax), ₹</label><input id="outT" inputmode="decimal" value="54000"></div><div class="is-f"><label for="inT">GST on purchases (input tax credit), ₹</label><input id="inT" inputmode="decimal" value="38000"></div><div class="is-f"><label for="tcs">TCS / TDS credit in cash ledger, ₹</label><input id="tcs" inputmode="decimal" value="0"></div></div>
+   <div class="is-out" id="netOut"></div>
+  </div>
+  <div class="is-pane" data-p="chg">
+   <div class="is-g3"><div class="is-f"><label for="op">Price including old GST, ₹</label><input id="op" inputmode="decimal" value="1120"></div><div class="is-f"><label for="or">Old rate</label><select id="or"><option>5</option><option selected>12</option><option>18</option><option>28</option></select></div><div class="is-f"><label for="nr">New rate</label><select id="nr"><option>0</option><option selected>5</option><option>18</option><option>40</option></select></div></div>
+   <div class="is-out" id="chgOut"></div>
+  </div>
+ </div>
+ <div class="is-tip" id="tip"></div>
+
+ <article class="art">
+  <h2>What is a GST calculator?</h2>
+  <p>A GST calculator works out the Goods and Services Tax on a price in India. Enter an amount and a rate, and it shows the taxable value, the GST, how it splits into CGST and SGST (or IGST, or UTGST), and the final amount. This one also handles prices that already include GST, quantity and discount, cess, round-off, full bills with items at different rates, and MRP planning, so shop owners, accountants, freelancers and shoppers can check a bill in seconds.</p>
+
+  <h2>How do I calculate GST?</h2>
+  <table><thead><tr><th>You want to</th><th>Formula</th><th>Example at 18%</th></tr></thead><tbody>
+   <tr><td>Add GST to a price</td><td>GST = price × rate ÷ 100<br>Total = price + GST</td><td>₹10,000 → GST ₹1,800 → total ₹11,800</td></tr>
+   <tr><td>Remove GST from a total</td><td>Price = total ÷ (1 + rate ÷ 100)<br>GST = total − price</td><td>₹11,800 ÷ 1.18 = ₹10,000, GST ₹1,800</td></tr>
+   <tr><td>GST share of an inclusive price</td><td>GST = total × rate ÷ (100 + rate)</td><td>₹11,800 × 18 ÷ 118 = ₹1,800</td></tr>
+   <tr><td>Split for a same-state sale</td><td>CGST = SGST = GST ÷ 2</td><td>₹900 + ₹900</td></tr></tbody></table>
+  <p>A common mistake is to take 18% of a GST-inclusive price. On ₹11,800 that gives ₹2,124, which is wrong. Always divide by 1.18 first, or use "Remove GST" above.</p>
+  <p>GST is charged on the transaction value. Section 15 of the CGST Act says the value of supply "shall be the transaction value", which is the price actually paid or payable (<a href="https://cbic-gst.gov.in/gst-acts.html" target="_blank" rel="noopener">CBIC: CGST Act</a>). Discounts shown on the invoice reduce that value, which is why the calculator applies the discount before GST.</p>
+
+  <h2>Worked examples</h2>
+  <h3>Example 1: shop sale inside the state</h3>
+  <p>A shop in Pune sells a mixer for ₹4,000 plus 18% GST to a buyer in Maharashtra. GST is ₹720, split as CGST ₹360 and SGST ₹360. Invoice total: ₹4,720.</p>
+  <h3>Example 2: inter-state sale</h3>
+  <p>A Delhi supplier sells office chairs worth ₹50,000 to a business in Haryana at 18%. GST is a single IGST of ₹9,000, and the invoice total is ₹59,000.</p>
+  <h3>Example 3: price that already includes GST</h3>
+  <p>A packet of ghee costs ₹525 including 5% GST. Price before GST = ₹525 ÷ 1.05 = ₹500, and GST is ₹25 (CGST ₹12.50 and SGST ₹12.50).</p>
+  <h3>Example 4: gold jewellery</h3>
+  <p>Jewellery worth ₹80,000 attracts 3% GST of ₹2,400, so the bill is ₹82,400. Making charges billed separately are taxed as a job-work service.</p>
+
+  <h2>CGST, SGST, IGST and UTGST: which one applies?</h2>
+  <table><thead><tr><th>Sale</th><th>Tax charged</th><th>Who gets it</th></tr></thead><tbody>
+   <tr><td>Seller and buyer in the same state</td><td>CGST + SGST, half each</td><td>Centre and state</td></tr>
+   <tr><td>Seller and buyer in different states, imports, exports</td><td>IGST, full rate</td><td>Centre, shared with the destination state</td></tr>
+   <tr><td>Inside a union territory without a legislature (for example Chandigarh, Ladakh, Andaman and Nicobar)</td><td>CGST + UTGST, half each</td><td>Centre</td></tr></tbody></table>
+  <p>Delhi, Puducherry and Jammu and Kashmir have legislatures, so they charge SGST, not UTGST. The place of supply decides which tax applies, not where the goods are made.</p>
+
+  <h2>What are the current GST rates?</h2>
+  <p>Since <b>22 September 2025 (GST 2.0)</b>, India has two main slabs, 5% and 18%, a 40% rate for luxury and sin goods, nil for essentials, 3% for gold and silver and 0.25% for rough diamonds. The old 12% and 28% slabs no longer exist.</p>
+  <table><thead><tr><th>Rate</th><th>Common goods and services</th></tr></thead><tbody>
+   <tr><td>Nil</td><td>Fresh fruits and vegetables, milk, eggs, unbranded atta and rice, notebooks and pencils, individual health and life insurance</td></tr>
+   <tr><td>5%</td><td>Butter, ghee, paneer, namkeen, biscuits, soap, shampoo, toothpaste, bicycles, tractors, most medicines, hotel rooms up to ₹7,500</td></tr>
+   <tr><td>18%</td><td>ACs, TVs, washing machines, mobile phones, laptops, small cars, bikes up to 350cc, cement, most professional and IT services</td></tr>
+   <tr><td>40%</td><td>Pan masala, tobacco, aerated and caffeinated drinks, bikes above 350cc, large cars and SUVs, betting and online money gaming</td></tr>
+   <tr><td>3%</td><td>Gold, silver and jewellery</td></tr>
+   <tr><td>0.25%</td><td>Rough diamonds and unworked precious stones</td></tr></tbody></table>
+  <p>See our full guide to <a href="gst-rates-2026.html">GST rates in 2026</a> for item-wise lists and old vs new rates. Always confirm the rate for your exact HSN or SAC code before invoicing.</p>
+
+  <h2>How is net GST payable worked out?</h2>
+  <p>A registered business does not pay the full GST it collects. It subtracts the GST it paid on purchases, called input tax credit (ITC). If you collected ₹54,000 GST on sales and paid ₹38,000 GST on eligible purchases, you pay ₹16,000 in cash through GSTR-3B. ITC is available only for invoices that appear in your GSTR-2B, for goods or services used in business, and not for blocked items such as food or personal vehicles. Use the "GST payable after ITC" tab above for a quick estimate.</p>
+
+  <h2>Who needs to register for GST?</h2>
+  <ul>
+   <li>Businesses supplying goods with turnover above <b>₹40 lakh</b> a year (₹20 lakh in special category states).</li>
+   <li>Service providers with turnover above <b>₹20 lakh</b> (₹10 lakh in special category states).</li>
+   <li>Anyone making inter-state supplies of goods, regardless of turnover (with limited exceptions).</li>
+  </ul>
+  <p>Small businesses with turnover up to ₹1.5 crore can choose the composition scheme and pay a flat rate on turnover, but they cannot charge GST on invoices or claim ITC.</p>
+
+  <h2>What do the terms mean?</h2>
+  <h3>Taxable value</h3><p>The price on which GST is charged, after discounts shown on the invoice.</p>
+  <h3>GST-inclusive price</h3><p>A price that already contains GST, like an MRP. Divide by (1 + rate) to find the price before tax.</p>
+  <h3>HSN and SAC</h3><p>Codes that classify goods (HSN) and services (SAC). The rate depends on the code.</p>
+  <h3>Input tax credit (ITC)</h3><p>GST paid on business purchases that you can set off against GST collected on sales.</p>
+  <h3>Reverse charge (RCM)</h3><p>Cases where the buyer, not the seller, pays the GST, such as legal services or goods transport by a GTA.</p>
+  <h3>Round off</h3><p>Rounding the invoice total to the nearest rupee. The difference is shown as a separate line.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details><summary>How do I calculate 18% GST on an amount?</summary><p>Multiply the amount by 0.18 to get the GST, then add it. ₹25,000 × 0.18 = ₹4,500, so the total is ₹29,500. In the same state this is CGST ₹2,250 and SGST ₹2,250.</p></details>
+  <details><summary>How do I remove GST from a total?</summary><p>Divide the total by 1 plus the rate. For 18%, divide by 1.18: ₹29,500 ÷ 1.18 = ₹25,000. The difference, ₹4,500, is the GST.</p></details>
+  <details><summary>What is the formula for GST included in a price?</summary><p>GST = total × rate ÷ (100 + rate). For ₹1,180 at 18%: 1,180 × 18 ÷ 118 = ₹180.</p></details>
+  <details><summary>When do I charge IGST instead of CGST and SGST?</summary><p>Charge IGST when the seller and the place of supply are in different states, and on imports and exports. Charge CGST plus SGST when both are in the same state.</p></details>
+  <details><summary>Are the 12% and 28% GST slabs still there?</summary><p>No. They were removed on 22 September 2025. Most items moved to 5% or 18%, and some luxury and sin goods moved to 40%.</p></details>
+  <details><summary>What is the GST on gold?</summary><p>3% on gold, silver and jewellery. Making charges billed separately attract GST as job work.</p></details>
+  <details><summary>Is GST charged on the discounted price?</summary><p>Yes, if the discount is shown on the invoice at the time of sale. GST is calculated on the price after the discount.</p></details>
+  <details><summary>How do I calculate GST on a bill with different rates?</summary><p>Use the Multi-item bill tab. Enter each item with its quantity, price and rate; the calculator groups items by rate and shows taxable value, CGST, SGST or IGST and the total for each rate, like the tax summary on an invoice.</p></details>
+  <details><summary>How much GST do I actually pay to the government?</summary><p>Output GST on sales minus eligible input tax credit on purchases. If credit is higher, the balance carries forward.</p></details>
+  <details><summary>Is this GST calculator free and private?</summary><p>Yes. It is free, needs no sign-up and runs in your browser. Nothing you type is sent to a server.</p></details>
+
+  <section class="sources">
+   <h2>Which official websites should I check?</h2>
+   <ul>
+    <li><a href="https://www.gst.gov.in/" target="_blank" rel="noopener">GST Portal</a>: registration, returns, payments</li>
+    <li><a href="https://cbic-gst.gov.in/gst-goods-services-rates.html" target="_blank" rel="noopener">CBIC: GST rates for goods and services</a></li>
+    <li><a href="https://cbic-gst.gov.in/gst-acts.html" target="_blank" rel="noopener">CBIC: CGST, IGST and UTGST Acts</a></li>
+    <li><a href="https://services.gst.gov.in/services/searchhsnsac" target="_blank" rel="noopener">GST Portal: HSN and SAC search</a></li>
+    <li><a href="https://pib.gov.in/" target="_blank" rel="noopener">PIB: GST Council decisions</a></li>
+   </ul>
+  </section>
+
+  <h2>Guides from our blog</h2>
+  <div class="related">
+   <a href="gst-rates-2026.html">GST rates 2026: 5%, 18% and 40% slab list</a>
+   <a href="blog.html#itc-deadline-30-november-2026">Last date to claim ITC for FY 2025-26</a>
+   <a href="blog.html#gstr-9-annual-return-fy-2025-26">GSTR-9 and GSTR-9C for FY 2025-26</a>
+   <a href="blog.html#how-to-reply-gst-notice">How to reply to a GST notice</a>
+   <a href="claim-gst-tcs-amazon-flipkart-meesho.html">Claim GST TCS from Amazon, Flipkart, Meesho</a>
+   <a href="blog.html">All guides on the blog →</a>
   </div>
 
-  <article class="art">
-    <h2>What is GST?</h2>
-    <p>Goods and Services Tax (GST) is an indirect tax charged on the supply of goods and services in India. It replaced older taxes like VAT, excise and service tax. The seller collects GST from the buyer and deposits it with the government.</p>
+  <h2>Which other tools can help?</h2>
+  <div class="related">
+   <a href="invoice-generator.html">GST Invoice Generator</a>
+   <a href="gst-late-fee-calculator.html">GST Late Fee and Interest</a>
+   <a href="gstin-validator.html">GSTIN Validator</a>
+   <a href="gstr-2b-reconciliation.html">GSTR-2B Reconciliation</a>
+   <a href="gst-notice-reply.html">GST Notice Reply</a>
+   <a href="tds-calculator.html">TDS Calculator</a>
+  </div>
 
-    <h2>GST formulas</h2>
-    <h3>1. Adding GST (price is exclusive of GST)</h3>
-    <div class="fx">GST amount = Original price × GST rate ÷ 100<br>Total price = Original price + GST amount</div>
-    <h3>2. Removing GST (price is inclusive of GST)</h3>
-    <div class="fx">Base price = Total price × 100 ÷ (100 + GST rate)<br>GST amount = Total price − Base price</div>
-
-    <h2>Worked examples</h2>
-    <h3>Example 1: Add 18% GST to ₹10,000</h3>
-    <p>GST = 10,000 × 18 ÷ 100 = ₹1,800. Total = 10,000 + 1,800 = ₹11,800. If the sale is within the same state, CGST = ₹900 and SGST = ₹900.</p>
-    <h3>Example 2: Remove 18% GST from ₹11,800</h3>
-    <p>Base price = 11,800 × 100 ÷ 118 = ₹10,000. GST = 11,800 − 10,000 = ₹1,800.</p>
-    <h3>Example 3: Inter-state sale of ₹50,000 at 5%</h3>
-    <p>GST = 50,000 × 5 ÷ 100 = ₹2,500, charged fully as IGST. Total = ₹52,500.</p>
-
-    <h2>CGST, SGST and IGST explained</h2>
-    <table><tr><th>Supply</th><th>Tax charged</th><th>Example at 18%</th></tr>
-    <tr><td>Within the same state</td><td>CGST + SGST (half each)</td><td>9% + 9%</td></tr>
-    <tr><td>To another state</td><td>IGST (full)</td><td>18%</td></tr>
-    <tr><td>Within a Union Territory</td><td>CGST + UTGST</td><td>9% + 9%</td></tr></table>
-
-    <h2>Current GST rates in India (GST 2.0)</h2>
-    <p>From 22 September 2025, GST moved to two main rates, 5% and 18%, with a 40% rate for luxury and sin goods. The 12% and 28% slabs were removed for almost all items. From 1 February 2026, tobacco products and pan masala also moved from 28% plus compensation cess to 40%.</p>
-    <table><tr><th>Rate</th><th>Used for</th></tr>
-    <tr><td>0% (exempt)</td><td>Many essentials such as fresh food items and some basic services</td></tr>
-    <tr><td>5%</td><td>Merit rate: most everyday goods and many services</td></tr>
-    <tr><td>18%</td><td>Standard rate: most goods and services</td></tr>
-    <tr><td>40%</td><td>De-merit rate: luxury and sin goods such as tobacco, pan masala and certain cars</td></tr>
-    <tr><td>3% and 0.25%</td><td>Special rates: gold, silver and jewellery (3%); rough diamonds and precious stones (0.25%)</td></tr></table>
-    <p>Invoices from before these changes may still show 12% or 28%. Use the "Other rate" box above for such cases, and always confirm the rate for your HSN or SAC code on the official <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener">CBIC GST</a> site.</p>
-
-    <h2>Frequently asked questions</h2>
-    <h3>How do I calculate GST on a GST-inclusive price?</h3>
-    <p>Divide the total by (100 + rate) and multiply by 100 to get the base price. The difference is the GST.</p>
-    <h3>Is this GST calculator free?</h3>
-    <p>Yes, it is completely free, needs no login, and runs entirely in your browser.</p>
-    <h3>Are the 12% and 28% GST slabs still there?</h3>
-    <p>For almost all goods and services, no. They were merged into 5%, 18% and 40% under GST 2.0 from 22 September 2025, and tobacco moved to 40% from 1 February 2026. For an old invoice, type 12 or 28 in the Other rate box.</p>
-
-    <h2>Related tools</h2>
-    <div class="related"><a class="card" href="invoice-generator.html">🧾 GST Invoice Generator</a><a class="card" href="income-tax-calculator.html">📊 Income Tax Calculator</a><a class="card" href="tds-calculator.html">✂️ TDS Calculator</a></div>
-    <p class="note">Results are for guidance only. Please verify with a tax professional before filing.</p>
-  </article>
+  <h2>Popular searches</h2>
+  <p class="is-kw">GST calculator · GST calculator India · 18% GST calculator · 5% GST calculator · 40% GST calculator · reverse GST calculator · GST inclusive calculator · remove GST from price · add GST to price · CGST SGST calculator · IGST calculator · GST on gold 3% · GST formula · how to calculate GST · GST calculation online · GST rate finder · multi item GST bill · MRP calculator with GST · GST after ITC · GST 2.0 new rates</p>
+  <p class="note">This calculator gives estimates based on GST rates in force since 22 September 2025. Rates depend on the exact HSN or SAC code and notifications; check the official rate schedule before invoicing.</p>
+ </article>
 </main>
 <div id="site-footer"></div>
+<script src="app.js"></script>
 <script>
-var S={type:'ex',rate:18,sup:'intra'};
-function chip(g,v,b){if(g==='rate')document.getElementById('crate').value='';S[g]=v;b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');calc();}
-function inr(n){return '₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function calc(){
-  var hi=(localStorage.getItem('lang')==='hi'),a=parseFloat(document.getElementById('amt').value)||0,r=S.rate,base,tax,tot,w;
-  if(S.type==='ex'){base=a;tax=a*r/100;tot=a+tax;
-    w='Step 1: GST = '+inr(a)+' × '+r+' ÷ 100 = '+inr(tax)+'\nStep 2: Total = '+inr(a)+' + '+inr(tax)+' = '+inr(tot);}
-  else{tot=a;base=a*100/(100+r);tax=a-base;
-    w='Step 1: Base = '+inr(a)+' × 100 ÷ '+(100+r)+' = '+inr(base)+'\nStep 2: GST = '+inr(a)+' − '+inr(base)+' = '+inr(tax);}
-  var rows='<tr><td>'+(hi?'मूल रकम':'Base amount')+'</td><td>'+inr(base)+'</td></tr>';
-  if(S.sup==='intra'){rows+='<tr><td>CGST ('+r/2+'%)</td><td>'+inr(tax/2)+'</td></tr><tr><td>SGST ('+r/2+'%)</td><td>'+inr(tax/2)+'</td></tr>';
-    w+='\nStep 3: CGST = SGST = '+inr(tax)+' ÷ 2 = '+inr(tax/2);}
-  else{rows+='<tr><td>IGST ('+r+'%)</td><td>'+inr(tax)+'</td></tr>';w+='\nStep 3: '+(hi?'दूसरे राज्य की सप्लाई, पूरा ':'Inter-state supply, full ')+inr(tax)+' = IGST';}
-  rows+='<tr><td>'+(hi?'कुल GST':'Total GST')+'</td><td>'+inr(tax)+'</td></tr><tr class="tot"><td>'+(hi?'कुल रकम':'Total amount')+'</td><td>'+inr(tot)+'</td></tr>';
-  document.getElementById('rows').innerHTML=rows;document.getElementById('big').textContent=inr(tot);document.getElementById('work').textContent=w;
+(function(){
+var $=function(i){return document.getElementById(i);};
+function num(v){v=String(v==null?'':v).replace(/[,₹\s%]/g,'');var x=parseFloat(v);return isFinite(x)&&x>0?x:0;}
+function r2(x){return Math.round((x+Number.EPSILON)*100)/100;}
+function inr(x){var n=r2(x),s=Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});return (n<0?'−':'')+'₹'+s;}
+function words(x){x=Math.round(x);if(x>=1e7)return (x/1e7).toFixed(2).replace(/\.?0+$/,'')+' crore';if(x>=1e5)return (x/1e5).toFixed(2).replace(/\.?0+$/,'')+' lakh';if(x>=1e3)return (x/1e3).toFixed(1).replace(/\.0$/,'')+' thousand';return String(x);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var MODE='add',SUP='intra',RATE=18;
+var ITEMS=[['Fresh fruits and vegetables',0],['Milk, curd, buttermilk',0],['Eggs',0],['Unbranded atta, rice, pulses',0],['Notebooks, pencils, erasers',0],['Individual health insurance',0],['Individual life insurance',0],['Education and most healthcare services',0],
+['Butter, ghee, paneer, cheese',5],['Packaged namkeen, bhujia',5],['Biscuits, chocolates, jams',5],['Edible oils',5],['Soap, shampoo, toothpaste, hair oil',5],['Bicycles',5],['Tractors and farm machinery',5],['Fertilisers',5],['Most medicines',5],['Hotel room up to ₹7,500 a night',5],['Restaurant (not in a premium hotel)',5],['Beauty, salon and fitness services',5],['Tableware and kitchenware',5],
+['Air conditioner',18],['Television',18],['Washing machine, dishwasher',18],['Refrigerator',18],['Mobile phone',18],['Laptop, computer',18],['Small car',18],['Motorcycle up to 350cc',18],['Auto parts',18],['Cement',18],['Coal',18],['Steel, iron products',18],['Furniture',18],['CA, consultancy and professional services',18],['Software and IT services',18],['Telecom and internet',18],['Bank charges and fees',18],['Rent of commercial property',18],['Courier services',18],['Advertising services',18],['Event management',18],
+['Pan masala, gutkha',40],['Cigarettes and tobacco',40],['Aerated drinks (cola, soda)',40],['Caffeinated and energy drinks',40],['Motorcycle above 350cc',40],['Large cars and SUVs',40],['Yachts and personal aircraft',40],['Betting, casinos, online money gaming',40],['Lottery',40],
+['Gold, silver and jewellery',3],['Rough diamonds and unworked precious stones',0.25]];
+function rateMsg(r){return r===0?'Nil rate: no GST charged.':r===0.25?'Used for rough diamonds and unworked precious stones.':r===3?'Used for gold, silver and jewellery.':r===5?'Lower slab: daily-use goods, many foods, medicines, some services.':r===18?'Standard slab for most goods and services.':r===40?'Special rate for luxury and sin goods.':(r===12||r===28)?'12% and 28% were removed on 22 September 2025. Check the current rate for your item.':'Custom rate.';}
+function calc(o){
+ var amt=o.amt,qty=o.qty||1,disc=o.disc||0,r=o.rate/100,c=(o.cess||0)/100,mode=o.mode,base,tax,cess,gross,discAmt=0;
+ if(mode==='add'){gross=amt*qty;discAmt=gross*disc/100;base=gross-discAmt;tax=base*r;cess=base*c;}
+ else{var tot=amt*qty;base=tot/(1+r+c);tax=base*r;cess=base*c;gross=base;}
+ base=r2(base);var half=r2(tax/2),igst=r2(tax),t=o.sup==='inter'?igst:r2(half*2);cess=r2(cess);
+ var total=r2(base+t+cess),ro=0;if(o.round){var rt=Math.round(total);ro=r2(rt-total);total=rt;}
+ if(mode==='rem'&&!o.round){total=r2(amt*qty);}
+ return {base:base,tax:t,half:half,igst:igst,cess:cess,total:total,ro:ro,disc:r2(discAmt),gross:r2(gross),rate:o.rate};
 }
-document.getElementById('amt').addEventListener('input',calc);
-document.getElementById('crate').addEventListener('input',function(){var v=parseFloat(this.value);if(v>=0&&v<=100){S.rate=v;document.querySelectorAll('#rates button').forEach(function(x){x.classList.remove('on')});calc();}});
-document.addEventListener('langchange',calc);
-document.addEventListener('DOMContentLoaded',calc);
+function st(){return {amt:num($('amt').value),qty:num($('qty').value)||1,disc:Math.min(100,num($('disc').value)),cess:num($('cess').value),rate:RATE,mode:MODE,sup:SUP,round:$('rnd').checked};}
+var tip=$('tip');
+function render(){
+ var s=st(),R=calc(s),lab=SUP==='inter'?'IGST':SUP==='ut'?'UTGST':'SGST';
+ $('amtL').textContent=MODE==='add'?'Amount before GST, ₹':'Amount including GST, ₹';
+ $('amtW').textContent=s.amt?'₹'+words(s.amt)+(s.qty>1?' × '+s.qty+' units':''):'Enter any amount';
+ $('heroL').textContent=MODE==='add'?'Total including GST':'Price before GST';
+ $('hero').textContent=inr(MODE==='add'?R.total:R.base);
+ $('heroSub').textContent=MODE==='add'?('GST '+inr(R.tax)+' on '+inr(R.base)+' at '+s.rate+'%'):('GST included: '+inr(R.tax)+' out of '+inr(R.total)+' at '+s.rate+'%');
+ $('chip').innerHTML=SUP==='inter'?'🚚 Inter-state sale: charge IGST '+s.rate+'%':SUP==='ut'?'🏝️ Union territory: CGST '+s.rate/2+'% + UTGST '+s.rate/2+'%':'🏪 Same state: CGST '+s.rate/2+'% + SGST '+s.rate/2+'%';
+ $('cmp').innerHTML=SUP==='inter'?'<div class="best"><small>IGST @ '+s.rate+'%</small><b>'+inr(R.igst)+'</b></div><div><small>Price before GST</small><b>'+inr(R.base)+'</b></div>':'<div><small>CGST @ '+s.rate/2+'%</small><b>'+inr(R.half)+'</b></div><div><small>'+lab+' @ '+s.rate/2+'%</small><b>'+inr(R.half)+'</b></div>';
+ var parts=[['Price before GST',R.base,'var(--s3)'],['GST',R.tax,'var(--s1)'],['Cess',R.cess,'var(--s4)']].filter(function(p){return p[1]>0;}),tot=parts.reduce(function(a,p){return a+p[1];},0)||1;
+ $('bar').innerHTML=parts.map(function(p){return '<div style="flex:'+p[1]+';background:'+p[2]+'" data-t="'+p[0]+': '+inr(p[1])+' ('+(p[1]/tot*100).toFixed(1)+'%)"></div>';}).join('');
+ $('leg').innerHTML=parts.map(function(p){return '<span><i style="background:'+p[2]+'"></i>'+p[0]+'<b>'+inr(p[1])+'</b></span>';}).join('');
+ var T=['<tr><th>Breakup</th><th>Amount</th></tr>'],row=function(a,b,c){T.push('<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td'+(b<0?' class="neg"':'')+'>'+inr(b)+'</td></tr>');};
+ if(MODE==='add'){if(s.qty>1||s.disc){row(s.qty>1?inr(s.amt)+' × '+s.qty:'Gross amount',R.gross);if(R.disc)row('Discount '+s.disc+'%',-R.disc);}row('Taxable value',R.base,'t');}else row('Taxable value (price before GST)',R.base,'t');
+ if(SUP==='inter')row('IGST @ '+s.rate+'%',R.igst);else{row('CGST @ '+s.rate/2+'%',R.half);row(lab+' @ '+s.rate/2+'%',R.half);}
+ if(R.cess)row('Cess @ '+s.cess+'%',R.cess);row('Total GST',R.tax+R.cess,'t');if(R.ro)row('Round off',R.ro);row(MODE==='add'?'Invoice total':'Total paid',R.total,'ih');
+ $('tbl').innerHTML=T.join('');
+ $('per').innerHTML=s.rate?'<b>Quick check:</b> at '+s.rate+'%, every ₹100 before GST becomes <b class="k">'+inr(100+s.rate)+'</b>. To remove GST, divide the total by <b>'+(1+s.rate/100).toFixed(s.rate%1?4:2).replace(/0+$/,'').replace(/\.$/,'')+'</b>, so GST is '+(s.rate/(100+s.rate)*100).toFixed(2)+'% of the GST-inclusive price.':'No GST applies at a nil rate.';
+ var w=MODE==='add'?'Taxable value = '+inr(R.base)+'\nGST = '+inr(R.base)+' × '+s.rate+'% = '+inr(R.tax)+'\n':'Taxable value = '+inr(s.amt*s.qty)+' ÷ (1 + '+s.rate/100+(s.cess?' + '+s.cess/100:'')+') = '+inr(R.base)+'\nGST = '+inr(s.amt*s.qty)+' − '+inr(R.base)+(R.cess?' − cess '+inr(R.cess):'')+' = '+inr(R.tax)+'\n';
+ w+=SUP==='inter'?'IGST = '+inr(R.igst)+'\n':'CGST = '+inr(R.half)+' and '+lab+' = '+inr(R.half)+' (half each)\n';if(R.cess)w+='Cess = '+inr(R.cess)+'\n';w+='Total = '+inr(R.total)+(R.ro?' (round off '+inr(R.ro)+')':'');
+ $('work').textContent=w;
+ $('allr').innerHTML='<table class="is-tbl"><tr><th>Rate</th><th>GST</th><th>'+(MODE==='add'?'Total':'Price before GST')+'</th></tr>'+[0,0.25,3,5,18,40].map(function(r){var x=calc({amt:s.amt,qty:s.qty,disc:s.disc,cess:0,rate:r,mode:MODE,sup:SUP,round:false});return '<tr'+(r===s.rate?' class="ih"':'')+'><td>'+r+'%</td><td>'+inr(x.tax)+'</td><td>'+inr(MODE==='add'?x.total:x.base)+'</td></tr>';}).join('')+'</table>';
+ $('rateMsg').textContent=rateMsg(s.rate);
+ window.__gc=R;
+ if(typeof bill==='function'&&window.__billReady)bill();
+}
+/* mode, supply, rates */
+function seg(id,cb){[].forEach.call($(id).querySelectorAll('button'),function(b){b.addEventListener('click',function(){[].forEach.call($(id).querySelectorAll('button'),function(x){x.classList.remove('on');});b.classList.add('on');cb(b.dataset.v);render();});});}
+seg('mode',function(v){MODE=v;});seg('sup',function(v){SUP=v;});
+function setRate(r){RATE=r;var hit=false;[].forEach.call($('rates').querySelectorAll('button'),function(b){var on=+b.dataset.r===r;b.classList.toggle('on',on);if(on)hit=true;});$('own').value=hit?'':String(r);$('own').parentNode.classList.toggle('on',!hit);render();}
+$('rates').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setRate(+b.dataset.r);});
+$('own').addEventListener('input',function(){var r=num(this.value);if(r>100)r=100;if(this.value.trim()==='')return setRate(18);RATE=r;[].forEach.call($('rates').querySelectorAll('button'),function(b){b.classList.remove('on');});this.parentNode.classList.add('on');render();});
+$('qa').addEventListener('click',function(e){var b=e.target.closest('button');if(b){$('amt').value=b.dataset.a;render();}});
+/* finder */
+function find(){var q=$('fq').value.toLowerCase().trim(),out='';if(q.length<2){$('fres').innerHTML='';$('fres').classList.remove('on');return;}
+ var hits=ITEMS.filter(function(i){return i[0].toLowerCase().indexOf(q)>-1||q.split(/\s+/).every(function(w){return i[0].toLowerCase().indexOf(w)>-1;});}).slice(0,6);
+ out=hits.length?hits.map(function(i){return '<button type="button" data-r="'+i[1]+'"><span>'+esc(i[0])+'</span><b>'+i[1]+'%</b></button>';}).join(''):'<div class="gc-none">Not in our quick list. Check the HSN or SAC rate on the CBIC rate finder.</div>';
+ $('fres').innerHTML=out;$('fres').classList.add('on');}
+$('fq').addEventListener('input',find);
+$('fres').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setRate(+b.dataset.r);$('fq').value=b.querySelector('span').textContent;$('fres').classList.remove('on');});
+document.addEventListener('click',function(e){if(!e.target.closest('.gc-find'))$('fres').classList.remove('on');});
+['amt','qty','disc','cess','rnd'].forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render);});
+/* bar tooltip */
+$('bar').addEventListener('mousemove',function(e){var d=e.target.closest('[data-t]');if(!d){tip.style.opacity=0;return;}tip.textContent=d.dataset.t;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-34)+'px';tip.style.opacity=1;});
+$('bar').addEventListener('mouseleave',function(){tip.style.opacity=0;});
+/* buttons */
+function flash(b,t){var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o;},1500);}
+function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){flash(b,'✓ Copied');});}catch(e){prompt('Copy',t);}}
+function summary(){var s=st(),R=window.__gc,lab=SUP==='inter'?'IGST':SUP==='ut'?'UTGST':'SGST';return 'GST calculation ('+s.rate+'%, '+(MODE==='add'?'added':'removed')+')\nTaxable value: '+inr(R.base)+'\n'+(SUP==='inter'?'IGST: '+inr(R.igst):'CGST: '+inr(R.half)+'\n'+lab+': '+inr(R.half))+(R.cess?'\nCess: '+inr(R.cess):'')+'\nTotal: '+inr(R.total)+'\n\nCalculated at https://www.cooridorstore.in/gst-calculator';}
+$('cp').onclick=function(){copy(summary(),this);};
+$('wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(summary()),'_blank','noopener');};
+$('sh').onclick=function(){var s=st(),q='?amt='+s.amt+'&rate='+s.rate+'&mode='+MODE+'&sup='+SUP+(s.qty>1?'&qty='+s.qty:'')+(s.disc?'&disc='+s.disc:'')+(s.cess?'&cess='+s.cess:'');copy(location.origin+location.pathname+q,this);};
+$('pr').onclick=function(){window.print();};
+$('rs').onclick=function(){$('fq').value='';$('amt').value=10000;$('qty').value=1;$('disc').value=0;$('cess').value=0;$('rnd').checked=false;MODE='add';SUP='intra';['mode','sup'].forEach(function(id){[].forEach.call($(id).querySelectorAll('button'),function(x,k){x.classList.toggle('on',k===0);});});setRate(18);};
+/* tabs */
+[].forEach.call($('tabs').querySelectorAll('button'),function(b){b.addEventListener('click',function(){[].forEach.call($('tabs').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});[].forEach.call($('tabs').parentNode.querySelectorAll(':scope > .is-pane'),function(p){p.classList.toggle('on',p.dataset.p===b.dataset.p);});});});
+/* multi-item bill */
+var ROWS=[{n:'Item 1',q:2,p:1500,r:18},{n:'Item 2',q:5,p:240,r:5}];
+function drawRows(){$('rows').innerHTML='<div class="gc-row gc-hd"><span>Item</span><span>Qty</span><span>Price/unit ₹</span><span>GST</span><span></span></div>'+ROWS.map(function(r,i){return '<div class="gc-row" data-i="'+i+'"><input data-k="n" value="'+esc(r.n)+'" aria-label="Item name"><input data-k="q" inputmode="decimal" value="'+r.q+'" aria-label="Quantity"><input data-k="p" inputmode="decimal" value="'+r.p+'" aria-label="Price per unit"><select data-k="r" aria-label="GST rate">'+[0,0.25,3,5,18,40].map(function(x){return '<option value="'+x+'"'+(x===+r.r?' selected':'')+'>'+x+'%</option>';}).join('')+'</select><button type="button" class="x" aria-label="Remove">×</button></div>';}).join('');}
+function bill(){var g={},tb=0,tt=0;ROWS.forEach(function(r){var v=r2(num(r.q)*num(r.p));if(!v)return;var k=String(r.r);g[k]=g[k]||{v:0};g[k].v=r2(g[k].v+v);});
+ var lab=SUP==='inter'?'IGST':SUP==='ut'?'UTGST':'SGST',h='<table class="is-tbl"><tr><th>Rate</th><th>Taxable</th>'+(SUP==='inter'?'<th>IGST</th>':'<th>CGST</th><th>'+lab+'</th>')+'<th>Total</th></tr>';
+ Object.keys(g).sort(function(a,b){return a-b;}).forEach(function(k){var v=g[k].v,t=SUP==='inter'?r2(v*k/100):r2(r2(v*k/200)*2);tb+=v;tt+=t;h+='<tr><td>'+k+'%</td><td>'+inr(v)+'</td>'+(SUP==='inter'?'<td>'+inr(t)+'</td>':'<td>'+inr(t/2)+'</td><td>'+inr(t/2)+'</td>')+'<td>'+inr(v+t)+'</td></tr>';});
+ h+='<tr class="ih"><td>Total</td><td>'+inr(tb)+'</td>'+(SUP==='inter'?'<td>'+inr(tt)+'</td>':'<td>'+inr(tt/2)+'</td><td>'+inr(tt/2)+'</td>')+'<td>'+inr(tb+tt)+'</td></tr></table><p class="is-sub" style="margin:8px 0 0">Supply type follows your choice above ('+(SUP==='inter'?'IGST':'CGST + '+lab)+'). Grand total rounded: <b>'+inr(Math.round(tb+tt))+'</b>.</p>';
+ $('billOut').innerHTML=h;window.__bill={tb:tb,tt:tt,g:g};}
+$('rows').addEventListener('input',function(e){var row=e.target.closest('.gc-row');if(!row||row.classList.contains('gc-hd'))return;ROWS[+row.dataset.i][e.target.dataset.k]=e.target.value;bill();});
+$('rows').addEventListener('change',function(e){var row=e.target.closest('.gc-row');if(!row||row.classList.contains('gc-hd'))return;ROWS[+row.dataset.i][e.target.dataset.k]=e.target.value;bill();});
+$('rows').addEventListener('click',function(e){if(!e.target.classList.contains('x'))return;ROWS.splice(+e.target.closest('.gc-row').dataset.i,1);drawRows();bill();});
+$('addRow').onclick=function(){ROWS.push({n:'Item '+(ROWS.length+1),q:1,p:'',r:RATE});drawRows();bill();var ins=$('rows').querySelectorAll('[data-k="p"]');ins[ins.length-1].focus();};
+$('billCp').onclick=function(){var b=window.__bill,t='Bill summary\n'+ROWS.filter(function(r){return num(r.q)*num(r.p);}).map(function(r){return r.n+': '+r.q+' × '+inr(num(r.p))+' @ '+r.r+'%';}).join('\n')+'\nTaxable: '+inr(b.tb)+'\nGST: '+inr(b.tt)+'\nTotal: '+inr(b.tb+b.tt);copy(t,this);};
+/* mrp */
+function mrp(){var c=num($('cp1').value),m=num($('mg').value),r=+$('mr').value,sp=r2(c*(1+m/100)),g=r2(sp*r/100);
+ $('mrpOut').innerHTML='Selling price before GST <b>'+inr(sp)+'</b> (profit '+inr(sp-c)+')<br>GST at '+r+'%: '+inr(g)+'<br>Price to customer: <b class="k">'+inr(sp+g)+'</b>, or about '+inr(Math.ceil((sp+g)/10)*10-1)+' as a retail price.';
+ var M=num($('mrp2').value),c2=num($('cp2').value),r2v=r,b=r2(M/(1+r2v/100)),p=r2(b-c2);
+ $('mrpOut2').innerHTML='At '+r2v+'% GST, MRP '+inr(M)+' = price '+inr(b)+' + GST '+inr(M-b)+'<br>Your profit per unit: <b class="k">'+inr(p)+'</b> ('+(c2?(p/c2*100).toFixed(1):0)+'% on cost, '+(b?(p/b*100).toFixed(1):0)+'% of selling price)'+(p<0?'<br>⚠️ You are selling below cost.':'');}
+['cp1','mg','mr','mrp2','cp2'].forEach(function(i){$(i).addEventListener('input',mrp);$(i).addEventListener('change',mrp);});
+/* net payable */
+function net(){var o=num($('outT').value),i=num($('inT').value),t=num($('tcs').value),n=o-i;
+ $('netOut').innerHTML=n>=0?'GST payable after ITC: <b>'+inr(n)+'</b>'+(t?'<br>Less TCS/TDS credit in cash ledger: '+inr(Math.min(t,n))+'<br>Cash to pay: <b class="k">'+inr(Math.max(0,n-t))+'</b>':'<br>Cash to pay: <b class="k">'+inr(n)+'</b>')+'<br><small>ITC must be used head by head: IGST credit first, then CGST and SGST as per the set-off rules. Your GSTR-3B works this out.</small>':'Input credit is more than output tax. <b class="k">'+inr(-n)+'</b> carries forward in your electronic credit ledger. No cash payment needed.';}
+['outT','inT','tcs'].forEach(function(i){$(i).addEventListener('input',net);});
+/* rate change */
+function chg(){var p=num($('op').value),o=+$('or').value,n=+$('nr').value,b=r2(p/(1+o/100)),np=r2(b*(1+n/100)),d=r2(p-np);
+ $('chgOut').innerHTML='Price before GST: '+inr(b)+'<br>New price at '+n+'%: <b class="k">'+inr(np)+'</b><br>'+(d>0?'Customer saves '+inr(d)+' ('+(d/p*100).toFixed(1)+'%)':d<0?'Price goes up by '+inr(-d):'No change')+'<br><small>Assumes the seller passes on the full rate change, as the anti-profiteering principle expects.</small>';}
+['op','or','nr'].forEach(function(i){$(i).addEventListener('input',chg);$(i).addEventListener('change',chg);});
+/* load from URL */
+try{var Q=new URLSearchParams(location.search);if(Q.get('amt'))$('amt').value=Q.get('amt');if(Q.get('qty'))$('qty').value=Q.get('qty');if(Q.get('disc'))$('disc').value=Q.get('disc');if(Q.get('cess'))$('cess').value=Q.get('cess');
+ if(Q.get('mode')==='rem'){MODE='rem';[].forEach.call($('mode').querySelectorAll('button'),function(x){x.classList.toggle('on',x.dataset.v==='rem');});}
+ if(Q.get('sup')){SUP=Q.get('sup');[].forEach.call($('sup').querySelectorAll('button'),function(x){x.classList.toggle('on',x.dataset.v===SUP);});}
+ if(Q.get('rate')!==null)RATE=num(Q.get('rate'));}catch(e){}
+window.addEventListener('langchange',render);
+drawRows();window.__billReady=true;bill();mrp();net();chg();setRate(RATE);
+['sup'].forEach(function(id){$(id).addEventListener('click',bill);});
+window.__gcCalc=calc;
+})();
 </script>
+
 </body>
 </html>
