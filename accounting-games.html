@@ -3,222 +3,468 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Accounting Games: Debit Credit &amp; GST Practice</title>
-<meta name="description" content="Free accounting games for students and accountants: Debit or Credit, Journal Entry, GST speed maths and Memory Match. Learn the basics while having fun.">
+<title>Accounting Games Online: 8 Free Games for Students</title>
+<meta name="description" content="Free accounting games: run a chai stall, sort debit and credit, reconcile a bank statement, spot GST invoice errors and build journal entries. Play on mobile.">
+<meta name="keywords" content="accounting games, accounting games online, debit credit game, journal entry game, bank reconciliation practice, GST practice game, business simulation game, accounting games for students, golden rules of accounting game">
 <link rel="canonical" href="https://www.cooridorstore.in/accounting-games">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Cooridor Store"><meta property="og:locale" content="en_IN">
-<meta property="og:title" content="Accounting Games: Debit Credit &amp; GST Practice"><meta property="og:description" content="Practise debit and credit, journal entries and GST maths with quick games. Free."><meta property="og:url" content="https://www.cooridorstore.in/accounting-games">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Accounting Games: Debit Credit &amp; GST Practice"><meta name="twitter:description" content="Practise debit and credit, journal entries and GST maths with quick games. Free.">
- <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calc.css">
+<meta property="og:title" content="Accounting Games Online: 8 Free Games for Students"><meta property="og:description" content="Free accounting games: run a chai stall, sort debit and credit, reconcile a bank statement, spot GST invoice errors and build journal entries. Play on mobile."><meta property="og:url" content="https://www.cooridorstore.in/accounting-games">
+<meta property="og:image" content="https://www.cooridorstore.in/og-image.jpg">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Accounting Games Online: 8 Free Games for Students"><meta name="twitter:description" content="Free accounting games: run a chai stall, sort debit and credit, reconcile a bank statement, spot GST invoice errors and build journal entries. Play on mobile.">
+<link rel="stylesheet" href="style.css">
 <style>
-.gpick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
-.gc{padding:20px;cursor:pointer;transition:.15s;text-align:left;border:1px solid var(--line);font:inherit;color:var(--txt);background:var(--sur)}
-.gc:hover,.gc.on{border-color:var(--pri);transform:translateY(-2px)}
-.gc .e{font-size:2rem}
-.gc b{display:block;font-size:1.02rem;margin:8px 0 4px}
-.gc span{display:block;color:var(--mut);font-size:.86rem}
-.gc small{display:block;margin-top:10px;font-size:.78rem;color:var(--acc);font-weight:700}
-#arena{margin-top:20px;padding:28px;min-height:360px}
-.gtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.9rem;margin-bottom:10px}
-.gtop b{color:var(--txt)}
-.tbar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:22px}
-.tbar i{display:block;height:100%;background:var(--acc);transition:width 1s linear}
-.q{font-size:1.45rem;font-weight:700;text-align:center;margin:20px auto 26px;max-width:640px;line-height:1.35;letter-spacing:-.3px}
-.dcb{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:auto}
-.dcb button{padding:22px;border-radius:14px;border:none;font:inherit;font-size:1.2rem;font-weight:800;color:#fff;cursor:pointer;transition:.1s}
-.dcb button:active{transform:scale(.97)}
-.dcb .dr{background:var(--pri)}.dcb .cr{background:var(--acc)}
-.dcb small{display:block;font-size:.72rem;font-weight:600;opacity:.85}
-.fb{min-height:46px;text-align:center;margin-top:18px;font-size:.95rem}
-.fb.ok{color:var(--acc);font-weight:600}.fb.no{color:#e5484d;font-weight:600}
-.opts{display:grid;gap:10px;max-width:640px;margin:auto}
-.opt{text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--sur);color:var(--txt);font:inherit;font-weight:500;cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--pri)}
-.opt.ok{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--sur))}
-.opt.bad{border-color:#e5484d;background:color-mix(in srgb,#e5484d 10%,var(--sur))}
-.g4{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:auto}
-.g4 .opt{text-align:center;font-size:1.1rem;font-weight:700;padding:16px}
-.exp{max-width:640px;margin:16px auto 0;padding:14px 16px;border-radius:10px;background:var(--soft);font-size:.93rem}
-.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:620px;margin:auto}
-.mc{aspect-ratio:4/3;border-radius:12px;border:1px solid var(--line);background:var(--pri);color:#fff;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;padding:8px;display:grid;place-items:center;text-align:center;transition:.2s}
-.mc.open{background:var(--sur);color:var(--txt);border-color:var(--pri)}
-.mc.done{background:color-mix(in srgb,var(--acc) 14%,var(--sur));color:var(--txt);border-color:var(--acc);cursor:default}
-.res{text-align:center;padding:20px 0}
-.res .big{font-size:3.2rem;margin:6px 0}
-.ra{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.center{text-align:center}
-@media(max-width:900px){.gpick{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.q{font-size:1.2rem}.mc{font-size:.7rem}.gpick{grid-template-columns:1fr 1fr}}
+:root{--ag-pri:#0B3D91;--ag-acc:#10B981;--ag-sur:var(--sur,#fff);--ag-line:var(--line,#E5E7EB);--ag-txt:var(--txt,#0F172A);--ag-soft:var(--soft,#F1F5F9);--ag-mut:#64748B}
+[data-theme=dark]{--ag-pri:#60A5FA;--ag-mut:#94A3B8}
+.ag-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;margin:8px 0 22px}
+.ag-hero h1{font-size:2.2rem;line-height:1.15;margin:0 0 10px}
+.ag-hero p{margin:0;color:var(--ag-mut);font-size:1.05rem;line-height:1.6}
+.ag-me{background:var(--ag-sur);border:1px solid var(--ag-line);border-radius:18px;padding:18px}
+.ag-lv{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.ag-lv span{font-weight:800;font-size:1.15rem}.ag-lv small{color:var(--ag-mut);font-size:.8rem;text-align:right}
+.ag-xp{height:10px;background:var(--ag-soft);border-radius:99px;margin:10px 0 12px;overflow:hidden}.ag-xp i{display:block;height:100%;background:linear-gradient(90deg,var(--ag-acc),var(--ag-pri));border-radius:99px;transition:width .6s}
+.ag-stats{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:.88rem;color:var(--ag-mut)}.ag-stats b{color:var(--ag-txt)}
+.ag-mini{border:1px solid var(--ag-line);background:var(--ag-sur);color:var(--ag-txt);border-radius:10px;padding:6px 10px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+.ag-daily{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#0B3D91,#1D4ED8);color:#fff;border-radius:18px;padding:18px 22px;margin:0 0 26px}
+.ag-daily small{display:block;font-weight:700;letter-spacing:.04em;color:#A7F3D0}.ag-daily b{display:block;font-size:1.25rem;margin:4px 0}.ag-daily span{font-size:.92rem;color:#DBE4F5}
+.ag-h2{font-size:1.5rem;margin:0 0 14px}
+.ag-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.ag-card{background:var(--ag-sur);border:1px solid var(--ag-line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.ag-card:hover{transform:translateY(-3px);border-color:#93A8D6;box-shadow:0 14px 30px -18px rgba(11,61,145,.5)}
+.ag-card.big{grid-column:span 2;background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border-color:#FCD34D}
+[data-theme=dark] .ag-card.big{background:linear-gradient(135deg,#3b2a12,#2a2210);border-color:#92400e}
+.ag-card h3{margin:0;font-size:1.12rem}.ag-card p{margin:0;color:var(--ag-mut);font-size:.9rem;line-height:1.5;flex:1}
+.ag-ct{display:flex;justify-content:space-between;align-items:center}.ag-ico{font-size:2rem}.ag-card.big .ag-ico{font-size:2.6rem}
+.ag-tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--ag-soft);color:var(--ag-pri);padding:4px 9px;border-radius:99px}
+.ag-cf{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--ag-mut)}
+.ag-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ag-line);background:var(--ag-sur);color:var(--ag-txt);border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none}
+.ag-btn.pri{background:var(--ag-acc);border-color:var(--ag-acc);color:#fff}.ag-btn.pri:hover{background:#059669}
+.ag-btn.wa{background:#25D366;border-color:#25D366;color:#fff}.ag-btn.sm{padding:7px 14px;font-size:.85rem}
+.ag-arena{background:var(--ag-sur);border:2px solid var(--ag-pri);border-radius:20px;margin:0 0 26px;overflow:hidden;scroll-margin-top:80px}
+.ag-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--ag-pri);color:#fff;padding:12px 18px}
+.ag-gt{font-weight:800;font-size:1.1rem}.ag-hud{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.92rem}.ag-sc b{font-size:1.15rem}
+.ag-bar .ag-mini{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)}
+.ag-dim{opacity:.35}
+.ag-stage{padding:20px;min-height:340px}
+.ag-intro,.ag-end{text-align:center;max-width:620px;margin:10px auto}.ag-intro h3{font-size:1.5rem;margin:8px 0}.ag-intro p{color:var(--ag-mut);line-height:1.6;margin:0 0 18px}.ag-ic{font-size:3.4rem}
+.ag-big{font-size:1.4rem;font-weight:800}.ag-final{font-size:3.4rem;font-weight:900;color:var(--ag-pri);line-height:1.1;margin:6px 0}.ag-sub{color:var(--ag-mut);font-size:.92rem;margin:6px 0}
+.ag-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.ag-stars{font-size:2rem;margin:8px 0}.ag-warn{background:#FEF3C7;color:#92400E;border-radius:12px;padding:10px 14px}
+.ag-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0F172A;color:#fff;padding:12px 18px;border-radius:12px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}.ag-toast.on{opacity:1;transform:translateX(-50%)}
+/* catcher */
+.cz{position:relative;height:380px;background:linear-gradient(#EEF4FF,#F8FAFC);border-radius:16px;overflow:hidden;border:1px solid var(--ag-line)}
+[data-theme=dark] .cz{background:linear-gradient(#0f1b33,#111827)}
+.cz-card{position:absolute;top:0;padding:12px 18px;background:#fff;color:#0F172A;border:2px solid #0B3D91;border-radius:14px;font-weight:800;font-size:1.05rem;box-shadow:0 10px 20px -12px rgba(0,0,0,.4);white-space:nowrap}
+.cz-card.ok{border-color:#10B981;background:#ECFDF5}.cz-card.bad{border-color:#DC2626;background:#FEF2F2}
+.cz-msg{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);background:#0F172A;color:#fff;padding:14px 18px;border-radius:14px;max-width:85%;text-align:center;opacity:0;transition:.2s}.cz-msg.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cz-b{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.cz-b button{border:none;border-radius:14px;padding:16px 4px;font:inherit;font-weight:800;font-size:.95rem;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cz-b small{opacity:.7;font-size:.7rem}.cz-b .tA{background:#2563EB}.cz-b .tL{background:#DC2626}.cz-b .tC{background:#7C3AED}.cz-b .tI{background:#059669}.cz-b .tE{background:#D97706}
+.cz-b button:active{transform:scale(.96)}
+/* tycoon */
+.ty-ev{background:linear-gradient(135deg,#FFF7ED,#FEF3C7);color:#7C2D12;border-radius:16px;padding:16px 18px;margin-bottom:14px}.ty-et{font-weight:800;font-size:1.2rem;margin-bottom:4px}
+.ty-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.ty-k{background:var(--ag-soft);border-radius:12px;padding:10px 12px}.ty-k small{display:block;color:var(--ag-mut);font-size:.78rem}.ty-k b{font-size:1.15rem}
+.ty-f{margin:0 0 14px}.ty-f label{font-weight:700;display:block;margin-bottom:6px}.ty-f input{width:100%;accent-color:var(--ag-acc)}.ty-f small{color:var(--ag-mut)}
+.ty-o{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;font-size:.92rem}.ty-o input{accent-color:var(--ag-acc);margin-right:6px}
+.ty-r{font-size:.85rem;color:var(--ag-mut);margin-bottom:12px}
+.ty-j{margin-top:16px;font-size:.88rem}.ty-j summary{cursor:pointer;font-weight:700}
+.ty-t,.ty-fs table,.iv-t{width:100%;border-collapse:collapse;font-size:.9rem}.ty-t th,.ty-t td,.ty-fs td,.ty-fs th,.iv-t td,.iv-t th{padding:7px 9px;border-bottom:1px solid var(--ag-line);text-align:left}.ty-t td:last-child,.ty-fs td:last-child,.iv-t td:last-child,.iv-t th:last-child{text-align:right}
+.ty-fs{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left;margin:12px 0}.ty-fs.one{grid-template-columns:1fr}.ty-fs th{background:var(--ag-soft)}.ty-fs tr.s td,.iv-t tr.s td{font-weight:800}
+/* bank reco */
+.br{display:grid;grid-template-columns:1fr 1fr;gap:14px}.br h4{margin:0 0 8px;font-size:.95rem}
+.br-i{display:flex;align-items:center;gap:8px;border:1px solid var(--ag-line);border-radius:12px;padding:9px 10px;margin-bottom:7px;cursor:pointer;font-size:.86rem;background:var(--ag-sur);transition:.15s}
+.br-i span{flex:1}.br-i b{white-space:nowrap}.br-i .pos{color:#059669}.br-i .neg{color:#DC2626}
+.br-i.sel{border-color:var(--ag-pri);box-shadow:0 0 0 3px rgba(37,99,235,.25)}.br-i.done{opacity:.4;cursor:default;background:var(--ag-soft)}
+.br-f{border:none;background:transparent;cursor:pointer;font-size:1rem;padding:2px;opacity:.6}.br-f:hover{opacity:1}.br-i.done .br-f{display:none}
+/* invoice */
+.iv{border:1px solid var(--ag-line);border-radius:14px;padding:16px;background:var(--ag-sur);margin-bottom:12px;font-size:.9rem;line-height:1.7}
+.iv-h{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ag-pri);padding-bottom:10px;margin-bottom:10px}.iv-r{text-align:right}.iv-b{margin-bottom:10px}
+.iv-f{border-bottom:2px dashed #94A3B8;cursor:pointer;padding:1px 3px;border-radius:4px}.iv-f:hover{background:var(--ag-soft)}.iv-f i{color:#94A3B8}
+.iv-f.fl{background:#FEE2E2;border-color:#DC2626;color:#991B1B}.iv-f.good{background:#DCFCE7;border-color:#16A34A;color:#166534}.iv-f.miss{background:#FEF3C7;border-color:#D97706;color:#92400E}.iv-f.wrong{background:#E5E7EB;border-color:#6B7280;text-decoration:line-through}
+.iv-w{margin:0 0 12px;padding-left:4px;list-style:none;font-size:.9rem}.iv-w li{margin:4px 0}
+/* rush */
+.ru{text-align:center;max-width:560px;margin:0 auto}.ru-c{background:var(--ag-soft);border:2px solid var(--ag-line);border-radius:20px;padding:34px 20px;margin-bottom:16px;min-height:120px;display:flex;flex-direction:column;gap:8px;justify-content:center;transition:.15s}
+.ru-c b{font-size:1.6rem}.ru-c span{color:var(--ag-mut);font-size:1.05rem}.ru-c em{font-style:normal;font-weight:800;color:#DC2626}.ru-c.ok{border-color:#10B981;background:#ECFDF5}.ru-c.bad{border-color:#DC2626;background:#FEF2F2}
+[data-theme=dark] .ru-c.ok,[data-theme=dark] .ru-c.bad{color:#0F172A}
+.ru-b{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ru-b button{border:none;border-radius:16px;padding:20px;font:inherit;font-weight:800;font-size:1.2rem;color:#fff;cursor:pointer}.ru-b .dr{background:#2563EB}.ru-b .cr{background:#D97706}
+/* journal */
+.jb-q{font-size:1.3rem;font-weight:800;background:var(--ag-soft);border-radius:14px;padding:16px;margin:8px 0 14px}
+.jb-s{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.jb-s h4{margin:0 0 6px}.jb-s>div{border:2px dashed var(--ag-line);border-radius:14px;padding:12px;min-height:80px}
+.jb-d{border-color:#93C5FD!important}.jb-c{border-color:#FCD34D!important}.jb-s span{display:block;font-weight:700;margin:3px 0}.jb-s i{color:var(--ag-mut)}
+.jb-ch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.jb-ch button{border:1px solid var(--ag-line);background:var(--ag-sur);color:var(--ag-txt);border-radius:99px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.jb-ch button.d{background:#2563EB;border-color:#2563EB;color:#fff}.jb-ch button.c{background:#D97706;border-color:#D97706;color:#fff}.dtx{color:#2563EB}.ctx{color:#D97706}
+.jb-a{border-radius:12px;padding:12px 14px;margin-bottom:12px;font-weight:600}.jb-a.ok{background:#DCFCE7;color:#166534}.jb-a.no{background:#FEE2E2;color:#991B1B}
+/* gst math */
+.gm{max-width:560px;margin:0 auto;text-align:center}.gm-q{font-size:1.45rem;font-weight:800;background:var(--ag-soft);border-radius:18px;padding:30px 18px;margin-bottom:16px}
+.gm-o{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gm-o button{border:2px solid var(--ag-line);background:var(--ag-sur);color:var(--ag-txt);border-radius:14px;padding:16px;font:inherit;font-weight:800;font-size:1.15rem;cursor:pointer}.gm-o button:hover{border-color:var(--ag-pri)}.gm-o button.bad{border-color:#DC2626;color:#DC2626;opacity:.6}
+/* memory */
+.mm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:720px;margin:0 auto}
+.mm-c{aspect-ratio:4/3;border:none;border-radius:14px;background:linear-gradient(135deg,#0B3D91,#2563EB);color:transparent;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;padding:6px;transition:transform .2s}
+.mm-c span{visibility:hidden}.mm-c.up{background:var(--ag-sur);border:2px solid var(--ag-pri);color:var(--ag-txt);transform:rotateY(0)}.mm-c.up span{visibility:visible}.mm-c.got{border-color:#10B981;background:#ECFDF5;color:#065F46}
+.ag-kw{font-size:.88rem;line-height:1.9;color:var(--ag-mut)}
+@media(max-width:1000px){.ag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-hero{grid-template-columns:1fr}}
+@media(max-width:620px){.ag-grid{grid-template-columns:1fr}.ag-card.big{grid-column:auto}.ag-hero h1{font-size:1.7rem}.ty-g{grid-template-columns:1fr 1fr}.ty-fs,.br{grid-template-columns:1fr}.cz-b button{font-size:.72rem;padding:14px 2px}.mm{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mm-c{font-size:.68rem}.ag-stage{padding:14px}.cz{height:340px}.gm-q{font-size:1.15rem}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.cooridorstore.in/#organization", "name": "Cooridor Store", "url": "https://www.cooridorstore.in/", "logo": {"@type": "ImageObject", "url": "https://www.cooridorstore.in/og-image.jpg"}}, {"@type": "WebSite", "@id": "https://www.cooridorstore.in/#website", "url": "https://www.cooridorstore.in/", "name": "Cooridor Store", "inLanguage": "en-IN", "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "WebPage", "@id": "https://www.cooridorstore.in/accounting-games#webpage", "url": "https://www.cooridorstore.in/accounting-games", "name": "Accounting Games: Play, Learn and Beat Your Best", "inLanguage": "en-IN", "isPartOf": {"@id": "https://www.cooridorstore.in/#website"}, "dateModified": "2026-11-29", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.cooridorstore.in/"}, {"@type": "ListItem", "position": 2, "name": "Accounting Games", "item": "https://www.cooridorstore.in/accounting-games"}]}}, {"@type": "ItemList", "name": "Free accounting games", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Chai Stall Tycoon", "url": "https://www.cooridorstore.in/accounting-games#tycoon"}, {"@type": "ListItem", "position": 2, "name": "Account Catcher", "url": "https://www.cooridorstore.in/accounting-games#catcher"}, {"@type": "ListItem", "position": 3, "name": "Bank Reco Detective", "url": "https://www.cooridorstore.in/accounting-games#bankreco"}, {"@type": "ListItem", "position": 4, "name": "Invoice Inspector", "url": "https://www.cooridorstore.in/accounting-games#inspector"}, {"@type": "ListItem", "position": 5, "name": "Journal Builder", "url": "https://www.cooridorstore.in/accounting-games#journal"}, {"@type": "ListItem", "position": 6, "name": "Debit or Credit Rush", "url": "https://www.cooridorstore.in/accounting-games#rush"}, {"@type": "ListItem", "position": 7, "name": "GST Speed Math", "url": "https://www.cooridorstore.in/accounting-games#gstmath"}, {"@type": "ListItem", "position": 8, "name": "Tax Memory Match", "url": "https://www.cooridorstore.in/accounting-games#memory"}]}, {"@type": "SoftwareApplication", "name": "Cooridor Store Accounting Games", "applicationCategory": "GameApplication", "applicationSubCategory": "EducationalGame", "operatingSystem": "Web", "url": "https://www.cooridorstore.in/accounting-games", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these accounting games free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All eight games are free, with no sign-up, no ads inside the games and no download."}}, {"@type": "Question", "name": "Who are these games for?", "acceptedAnswer": {"@type": "Answer", "text": "Class 11 and 12 commerce students, B.Com and BBA students, CA, CMA and CS aspirants, junior accountants, and business owners who want to understand their books better."}}, {"@type": "Question", "name": "Do the games work on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every game works with touch. On a computer you can also use the keyboard: keys 1 to 5 in Account Catcher and the arrow keys in Debit or Credit Rush."}}, {"@type": "Question", "name": "How is my score saved?", "acceptedAnswer": {"@type": "Answer", "text": "Best scores, XP, level and streak are saved in your browser on this device. Clearing browser data resets them."}}, {"@type": "Question", "name": "What is the daily challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Each day one game is picked as the daily challenge. Playing it gives double XP, which helps you level up faster and keeps your streak going."}}, {"@type": "Question", "name": "How does Chai Stall Tycoon teach accounting?", "acceptedAnswer": {"@type": "Answer", "text": "Every decision you make, such as buying stock on credit, selling, paying rent or buying a kettle, is posted as a journal entry. At the end, the game builds your profit and loss account and balance sheet from those entries, so you see exactly how business decisions flow into financial statements, and why profit and cash are not the same thing."}}, {"@type": "Question", "name": "Is the GST in the games up to date?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. GST Speed Math uses the current main rates of 5% and 18%, the 40% rate for luxury and sin goods and 3% for gold and silver, which apply since 22 September 2025."}}, {"@type": "Question", "name": "Can I challenge my friends?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After each game, tap \"Challenge a friend on WhatsApp\" to send your score with a link that opens the same game."}}]}]}</script>
 </head>
 <body>
 <div id="site-header"></div>
 <main class="container page">
  <div class="crumb"><a href="index.html">Home</a> › <span data-en="Accounting Games" data-hi="अकाउंटिंग गेम्स">Accounting Games</span></div>
- <div class="ph">
-  <h1 data-en="Accounting Games" data-hi="अकाउंटिंग गेम्स">Accounting Games</h1>
-  <p data-en="Take a short break, refresh your mind and sharpen your accounting basics at the same time." data-hi="एक छोटा ब्रेक लीजिए, दिमाग़ ताज़ा कीजिए, और साथ-साथ अकाउंटिंग की बुनियाद भी पक्की कीजिए।">Take a short break, refresh your mind and sharpen your accounting basics at the same time.</p>
+ <div class="ag-hero">
+  <div>
+   <h1 data-en="Accounting Games: Play, Learn and Beat Your Best" data-hi="अकाउंटिंग गेम्स: खेलें, सीखें और अपना रिकॉर्ड तोड़ें">Accounting Games: Play, Learn and Beat Your Best</h1>
+   <p data-en="Run a chai stall, catch falling accounts, crack a bank reconciliation and spot errors in GST invoices. Eight free games for commerce students, accountants and CA aspirants." data-hi="चाय की दुकान चलाएं, गिरते अकाउंट पकड़ें, बैंक रिकंसिलिएशन सुलझाएं और GST इनवॉइस में गलती पकड़ें। कॉमर्स स्टूडेंट्स, अकाउंटेंट्स और CA की तैयारी करने वालों के लिए 8 फ्री गेम्स।">Run a chai stall, catch falling accounts, crack a bank reconciliation and spot errors in GST invoices. Eight free games for commerce students, accountants and CA aspirants.</p>
+  </div>
+  <div class="ag-me" id="me">
+   <div class="ag-lv"><span id="lvName">Trainee</span><small id="lvNext">0 XP</small></div>
+   <div class="ag-xp"><i id="xpBar"></i></div>
+   <div class="ag-stats"><span>🔥 <b id="streak">0</b> day streak</span><span>🏆 <b id="played">0</b> games played</span><button type="button" id="snd" class="ag-mini" aria-pressed="true">🔊 Sound on</button></div>
+  </div>
  </div>
- <div class="gpick" id="pick"></div>
- <div class="card" id="arena"></div>
+
+ <section id="arena" class="ag-arena" hidden aria-live="polite">
+  <div class="ag-bar"><div class="ag-gt" id="gTitle"></div><div class="ag-hud"><span id="gInfo"></span><span class="ag-sc">Score <b id="gScore">0</b></span><button type="button" class="ag-mini" id="gQuit">✕ Close</button></div></div>
+  <div id="stage" class="ag-stage"></div>
+ </section>
+
+ <div class="ag-daily" id="daily"></div>
+ <h2 class="ag-h2" data-en="Choose a game" data-hi="गेम चुनें">Choose a game</h2>
+ <div class="ag-grid" id="hub"></div>
+ <div class="ag-toast" id="toast" role="status"></div>
 
  <article class="art">
-  <h2>Learn accounting the fun way</h2>
-  <p>These free accounting games turn the basics into quick challenges. They are useful for commerce students, accounts staff, and anyone who wants a short, useful break from work.</p>
-  <h2>The games</h2>
-  <ul>
-   <li><b>Debit or Credit:</b> a 60-second speed game on the golden rules of accounting. Assets and expenses increase on the debit side; liabilities, capital and income increase on the credit side.</li>
-   <li><b>Journal Entry:</b> pick the correct journal entry for everyday transactions such as rent, credit sales, purchases with GST, contra entries and depreciation.</li>
-   <li><b>GST Speed Math:</b> add GST, find GST and extract GST from inclusive amounts against the clock. Remember: GST inside an inclusive amount = Total × Rate ÷ (100 + Rate).</li>
-   <li><b>Memory Match:</b> a relaxing card game that pairs tax short forms like ITC, TDS and IRN with their full forms.</li>
-  </ul>
+  <h2>Why play accounting games?</h2>
+  <p>Accounting sticks when you use it. Reading that "assets increase on the debit side" is easy to forget; sorting 40 falling accounts against the clock is not. These free accounting games turn the topics commerce students, accountants and CA, CMA and CS aspirants practise every day into short, replayable challenges: the golden rules of debit and credit, journal entries, GST calculations, bank reconciliation, invoice checks and reading a profit and loss account and balance sheet.</p>
+  <p>Every game saves your best score and XP on your device, so you can climb from Trainee to CFO, keep a daily streak going and challenge friends on WhatsApp. No sign-up, no downloads, and it works on mobile.</p>
+
+  <h2>What will each game teach you?</h2>
+  <table><thead><tr><th>Game</th><th>Type</th><th>What you practise</th></tr></thead><tbody>
+   <tr><td>Chai Stall Tycoon</td><td>Business simulation</td><td>Cash vs credit, stock and wastage, depreciation, creditors, P&amp;L and balance sheet</td></tr>
+   <tr><td>Account Catcher</td><td>Arcade</td><td>Classifying accounts into assets, liabilities, capital, income and expenses</td></tr>
+   <tr><td>Bank Reco Detective</td><td>Puzzle</td><td>Matching the cash book with the bank statement and preparing a BRS</td></tr>
+   <tr><td>Invoice Inspector</td><td>Puzzle</td><td>GST invoice checks: CGST/SGST vs IGST, GSTIN format and state code, HSN, totals</td></tr>
+   <tr><td>Journal Builder</td><td>Skill</td><td>Journal entries, including GST entries with input and output tax</td></tr>
+   <tr><td>Debit or Credit Rush</td><td>Speed</td><td>The golden rules of debit and credit</td></tr>
+   <tr><td>GST Speed Math</td><td>Speed</td><td>Adding, removing and splitting GST at 3%, 5%, 18% and 40%</td></tr>
+   <tr><td>Tax Memory Match</td><td>Memory</td><td>Short forms: ITC, IRN, RCM, TAN, UAN, AIS and more</td></tr></tbody></table>
+
   <h2>Quick rules to remember</h2>
-  <table>
-   <tr><th>Account type</th><th>Increase</th><th>Decrease</th></tr>
-   <tr><td>Assets (cash, bank, debtors, machinery)</td><td>Debit</td><td>Credit</td></tr>
-   <tr><td>Expenses and losses</td><td>Debit</td><td>Credit</td></tr>
-   <tr><td>Liabilities (creditors, loans)</td><td>Credit</td><td>Debit</td></tr>
-   <tr><td>Capital</td><td>Credit</td><td>Debit</td></tr>
-   <tr><td>Income and gains</td><td>Credit</td><td>Debit</td></tr>
-  </table>
-  <h2>Related</h2>
+  <table><thead><tr><th>Account type</th><th>Increase</th><th>Decrease</th><th>Examples</th></tr></thead><tbody>
+   <tr><td>Asset</td><td>Debit</td><td>Credit</td><td>Cash, bank, debtors, stock, machinery, GST input credit</td></tr>
+   <tr><td>Expense</td><td>Debit</td><td>Credit</td><td>Rent, salary, purchases, depreciation, bank charges</td></tr>
+   <tr><td>Liability</td><td>Credit</td><td>Debit</td><td>Creditors, bank loan, outstanding salary, GST payable, TDS payable</td></tr>
+   <tr><td>Capital</td><td>Credit</td><td>Debit</td><td>Owner's capital, share capital, reserves</td></tr>
+   <tr><td>Income</td><td>Credit</td><td>Debit</td><td>Sales, interest received, commission received</td></tr></tbody></table>
+  <p>The traditional golden rules say the same thing in three lines: for <b>real accounts</b>, debit what comes in and credit what goes out; for <b>personal accounts</b>, debit the receiver and credit the giver; for <b>nominal accounts</b>, debit all expenses and losses and credit all incomes and gains.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details><summary>Are these accounting games free?</summary><p>Yes. All eight games are free, with no sign-up, no ads inside the games and no download.</p></details>
+  <details><summary>Who are these games for?</summary><p>Class 11 and 12 commerce students, B.Com and BBA students, CA, CMA and CS aspirants, junior accountants, and business owners who want to understand their books better.</p></details>
+  <details><summary>Do the games work on mobile?</summary><p>Yes. Every game works with touch. On a computer you can also use the keyboard: keys 1 to 5 in Account Catcher and the arrow keys in Debit or Credit Rush.</p></details>
+  <details><summary>How is my score saved?</summary><p>Best scores, XP, level and streak are saved in your browser on this device. Clearing browser data resets them.</p></details>
+  <details><summary>What is the daily challenge?</summary><p>Each day one game is picked as the daily challenge. Playing it gives double XP, which helps you level up faster and keeps your streak going.</p></details>
+  <details><summary>How does Chai Stall Tycoon teach accounting?</summary><p>Every decision you make, such as buying stock on credit, selling, paying rent or buying a kettle, is posted as a journal entry. At the end, the game builds your profit and loss account and balance sheet from those entries, so you see exactly how business decisions flow into financial statements, and why profit and cash are not the same thing.</p></details>
+  <details><summary>Is the GST in the games up to date?</summary><p>Yes. GST Speed Math uses the current main rates of 5% and 18%, the 40% rate for luxury and sin goods and 3% for gold and silver, which apply since 22 September 2025.</p></details>
+  <details><summary>Can I challenge my friends?</summary><p>Yes. After each game, tap "Challenge a friend on WhatsApp" to send your score with a link that opens the same game.</p></details>
+
+  <h2>Guides from our blog</h2>
   <div class="related">
-   <a class="card" href="tax-quiz.html">🎯 GST &amp; Tax Quiz</a>
-   <a class="card" href="gst-calculator.html">🧮 GST Calculator</a>
-   <a class="card" href="tally-import.html">📥 Invoices to Tally</a>
+   <a href="gst-rates-2026.html">GST rates 2026: 5%, 18% and 40% slab list</a>
+   <a href="blog.html#bank-reconciliation-tally-import">Bank reconciliation and Tally import routine</a>
+   <a href="blog.html#how-to-reply-gst-notice">How to reply to a GST notice</a>
+   <a href="tds-rate-chart-2026-27.html">TDS rate chart FY 2026-27</a>
+   <a href="blog.html">All guides on the blog →</a>
   </div>
+
+  <h2>Which other tools can help?</h2>
+  <div class="related">
+   <a href="tax-quiz.html">GST and Tax Quiz</a>
+   <a href="raja-mantri-chor-sipahi.html">Raja Mantri Chor Sipahi</a>
+   <a href="gst-calculator.html">GST Calculator</a>
+   <a href="bank-reconciliation.html">Bank Reconciliation Tool</a>
+   <a href="invoice-generator.html">GST Invoice Generator</a>
+   <a href="tally-import.html">Invoices to Tally</a>
+  </div>
+
+  <h2>Popular searches</h2>
+  <p class="ag-kw">accounting games online · accounting games for students · debit credit game · golden rules of accounting game · journal entry practice game · bank reconciliation practice · GST practice game · GST calculation practice · accounting quiz alternative · business simulation game India · commerce games class 11 · B.Com accounting practice · CA foundation accounts practice · learn accounting free · balance sheet game · profit and loss game</p>
  </article>
 </main>
 <div id="site-footer"></div>
 <script src="app.js"></script>
 <script>
-function T(en,hi){return document.documentElement.lang==='hi'?hi:en;}
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function inr(n){return '₹'+(Math.round(n*100)/100).toLocaleString('en-IN',{maximumFractionDigits:2});}
-function getB(id){try{return +localStorage.getItem('g_best_'+id)||0;}catch(e){return 0;}}
-function setB(id,v,lower){var b=getB(id);if(!b||(lower?v<b:v>b)){try{localStorage.setItem('g_best_'+id,v);}catch(e){}return v;}return b;}
-var A=document.getElementById('arena'),TM=null,KEY=null,CUR=null;
-function stop(){clearInterval(TM);KEY=null;}
-document.addEventListener('keydown',function(e){if(KEY)KEY(e);});
-function timer(sec,tick,end){clearInterval(TM);var left=sec;tick(left);TM=setInterval(function(){left--;tick(left);if(left<=0){clearInterval(TM);end();}},1000);}
+(function(){
+var $=function(i){return document.getElementById(i);};
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function inr(x){var r=Math.round(x);return (r<0?'−':'')+'₹'+Math.abs(r).toLocaleString('en-IN');}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var KEY='cs_acc_games_v2',P={xp:0,best:{},played:0,streak:0,last:'',sound:true};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)for(var k in sv)P[k]=sv[k];}catch(e){}
+function saveP(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
+var LV=[[0,'Trainee'],[400,'Junior Accountant'],[1200,'Accountant'],[3000,'Senior Accountant'],[6000,'Finance Manager'],[10000,'CFO'],[16000,'Accounting Legend']];
+function level(){var i=0;while(i<LV.length-1&&P.xp>=LV[i+1][0])i++;return i;}
+function drawMe(){var i=level(),cur=LV[i][0],nx=LV[i+1]?LV[i+1][0]:cur;$('lvName').textContent=LV[i][1];$('lvNext').textContent=P.xp.toLocaleString('en-IN')+' XP'+(LV[i+1]?' · '+(nx-P.xp).toLocaleString('en-IN')+' to '+LV[i+1][1]:'');$('xpBar').style.width=(LV[i+1]?Math.min(100,(P.xp-cur)/(nx-cur)*100):100)+'%';$('streak').textContent=P.streak;$('played').textContent=P.played;$('snd').textContent=P.sound?'🔊 Sound on':'🔇 Sound off';$('snd').setAttribute('aria-pressed',P.sound);}
+var AC=null;function sfx(t){if(!P.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),f={ok:[660,990],bad:[220,140],tick:[880,880],win:[523,1046]}[t]||[440,440];o.type=t==='bad'?'sawtooth':'sine';o.frequency.setValueAtTime(f[0],AC.currentTime);o.frequency.linearRampToValueAtTime(f[1],AC.currentTime+.15);g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.25);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.26);}catch(e){}}
+var tt;function toast(m,ms){var t=$('toast');t.innerHTML=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},ms||2200);}
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 
-/* ---------- Data ---------- */
-var DC=[
- ['Cash account increases','D','Cash is an asset. Asset ↑ = Debit.'],
- ['Bank balance decreases','C','Bank is an asset. Asset ↓ = Credit.'],
- ['Rent expense incurred','D','Expense ↑ = Debit.'],
- ['Sales revenue earned','C','Income ↑ = Credit.'],
- ['Owner brings in capital','C','Capital ↑ = Credit.'],
- ['Creditors (payables) increase','C','Liability ↑ = Credit.'],
- ['Debtors (receivables) increase','D','Debtors are an asset. Asset ↑ = Debit.'],
- ['Bank loan taken – loan account','C','Loan is a liability. Liability ↑ = Credit.'],
- ['Loan repaid – loan account','D','Liability ↓ = Debit.'],
- ['Machinery purchased – machinery account','D','Asset ↑ = Debit.'],
- ['Owner withdraws cash – drawings account','D','Drawings reduce capital, so Debit.'],
- ['Interest received','C','Income ↑ = Credit.'],
- ['Salary paid – salary account','D','Expense ↑ = Debit.'],
- ['Depreciation charged – depreciation account','D','Depreciation is an expense. Debit.'],
- ['Input GST (ITC) on purchases','D','ITC is an asset (receivable from govt). Debit.'],
- ['Output GST on sales','C','Output GST is a liability. Credit.'],
- ['Discount received','C','Income ↑ = Credit.'],
- ['Discount allowed','D','Expense / loss ↑ = Debit.'],
- ['Bad debts written off – bad debts account','D','Loss ↑ = Debit.'],
- ['Purchase returns','C','Purchases reduce, so Credit.'],
- ['Sales returns','D','Sales reduce, so Debit.'],
- ['Prepaid insurance recorded','D','Prepaid expense is an asset. Debit.'],
- ['Outstanding salary recorded – liability','C','Liability ↑ = Credit.'],
- ['Commission earned','C','Income ↑ = Credit.'],
- ['TDS deducted on contractor payment – TDS payable','C','TDS payable is a liability. Credit.'],
- ['Electricity bill – expense account','D','Expense ↑ = Debit.'],
- ['Customer pays you – debtor account','C','Debtor (asset) ↓ = Credit.'],
- ['You pay a supplier – creditor account','D','Creditor (liability) ↓ = Debit.']];
-var JE=[
- ['Paid rent ₹10,000 in cash',['Rent A/c Dr — To Cash A/c','Cash A/c Dr — To Rent A/c','Rent A/c Dr — To Bank A/c','Landlord A/c Dr — To Cash A/c'],'Rent is an expense (Dr) and cash goes out (Cr).'],
- ['Sold goods on credit to Ravi for ₹25,000',['Ravi A/c Dr — To Sales A/c','Sales A/c Dr — To Ravi A/c','Cash A/c Dr — To Sales A/c','Ravi A/c Dr — To Purchases A/c'],'Ravi becomes a debtor (Dr); sales income (Cr).'],
- ['Bought furniture by cheque',['Furniture A/c Dr — To Bank A/c','Bank A/c Dr — To Furniture A/c','Purchases A/c Dr — To Bank A/c','Furniture A/c Dr — To Cash A/c'],'Furniture is an asset (Dr); paid from bank (Cr). It is not "Purchases", which is only for goods for resale.'],
- ['Owner started business with ₹1,00,000 cash',['Cash A/c Dr — To Capital A/c','Capital A/c Dr — To Cash A/c','Cash A/c Dr — To Sales A/c','Drawings A/c Dr — To Cash A/c'],'Cash comes in (Dr); owner\'s capital rises (Cr).'],
- ['Received ₹5,000 from debtor Mohan into bank',['Bank A/c Dr — To Mohan A/c','Mohan A/c Dr — To Bank A/c','Cash A/c Dr — To Mohan A/c','Bank A/c Dr — To Sales A/c'],'Bank rises (Dr); Mohan owes less (Cr).'],
- ['Withdrew ₹20,000 cash from bank for office use',['Cash A/c Dr — To Bank A/c','Bank A/c Dr — To Cash A/c','Drawings A/c Dr — To Bank A/c','Cash A/c Dr — To Capital A/c'],'A contra entry: cash rises (Dr), bank falls (Cr).'],
- ['Owner took goods for personal use',['Drawings A/c Dr — To Purchases A/c','Purchases A/c Dr — To Drawings A/c','Drawings A/c Dr — To Sales A/c','Capital A/c Dr — To Cash A/c'],'Drawings (Dr); goods leave stock, so Purchases is credited.'],
- ['Salary of ₹30,000 is outstanding at year end',['Salary A/c Dr — To Outstanding Salary A/c','Outstanding Salary A/c Dr — To Salary A/c','Salary A/c Dr — To Cash A/c','Salary A/c Dr — To Bank A/c'],'Expense is booked (Dr) and a liability created (Cr).'],
- ['Charged depreciation on machinery',['Depreciation A/c Dr — To Machinery A/c','Machinery A/c Dr — To Depreciation A/c','Depreciation A/c Dr — To Cash A/c','Machinery A/c Dr — To Bank A/c'],'Depreciation expense (Dr); machinery value falls (Cr).'],
- ['Bought goods ₹10,000 + 18% GST on credit from Shyam (same state)',['Purchases Dr + Input CGST & SGST Dr — To Shyam A/c','Purchases A/c Dr — To Shyam A/c (₹11,800)','Shyam A/c Dr — To Purchases + Output GST','Purchases Dr + Output CGST & SGST Dr — To Shyam A/c'],'Purchases ₹10,000 and Input CGST ₹900 + SGST ₹900 are debited; Shyam is credited ₹11,800.'],
- ['Deposited cash into bank',['Bank A/c Dr — To Cash A/c','Cash A/c Dr — To Bank A/c','Bank A/c Dr — To Capital A/c','Bank A/c Dr — To Sales A/c'],'Contra entry: bank rises (Dr), cash falls (Cr).'],
- ['Paid ₹50,000 to supplier Gupta by NEFT',['Gupta A/c Dr — To Bank A/c','Bank A/c Dr — To Gupta A/c','Purchases A/c Dr — To Bank A/c','Gupta A/c Dr — To Cash A/c'],'Creditor Gupta reduces (Dr); bank falls (Cr).']];
-var MEM=[['ITC','Input Tax Credit'],['TDS','Tax Deducted at Source'],['TCS','Tax Collected at Source'],['IRN','Invoice Reference Number'],['HSN','Harmonized System of Nomenclature'],['BRS','Bank Reconciliation Statement'],['PAN','Permanent Account Number'],['GSTIN','GST Identification Number']];
-var GAMES=[
- {id:'dc',e:'⚡',en:'Debit or Credit?',hi:'Debit या Credit?',den:'60-second speed round on the golden rules.',dhi:'गोल्डन रूल्स पर 60 सेकंड का तेज़ राउंड।',run:dc,unit:'pts'},
- {id:'je',e:'📒',en:'Journal Entry',hi:'जर्नल एंट्री',den:'Pick the right entry for 10 transactions.',dhi:'10 लेन-देन की सही एंट्री चुनिए।',run:je,unit:'/10'},
- {id:'gst',e:'🧮',en:'GST Speed Math',hi:'GST स्पीड मैथ',den:'Solve GST sums in 45 seconds.',dhi:'45 सेकंड में GST के सवाल हल कीजिए।',run:gst,unit:'pts'},
- {id:'mem',e:'🧠',en:'Memory Match',hi:'मेमोरी मैच',den:'Relax and match tax terms with full forms.',dhi:'आराम से टैक्स शब्दों को उनके पूरे नाम से मिलाइए।',run:mem,unit:'moves',lower:1}];
+/* ---------- framework ---------- */
+var CUR=null,STOP=null,score=0;
+var api={
+ setScore:function(n){score=Math.max(0,Math.round(n));$('gScore').textContent=score.toLocaleString('en-IN');},
+ add:function(n){api.setScore(score+n);},
+ info:function(h){$('gInfo').innerHTML=h;},
+ stage:function(){return $('stage');},
+ sfx:sfx,toast:toast,
+ end:function(summary){if(STOP){try{STOP();}catch(e){}STOP=null;}
+  var g=GAMES[CUR],id=CUR,best=P.best[id]||0,isBest=score>best,daily=dailyId()===id,xp=Math.round(score*(g.xp||1)*(daily?2:1)/10);
+  if(isBest)P.best[id]=score;P.xp+=xp;P.played++;var t=today();if(P.last!==t){var y=new Date();y.setDate(y.getDate()-1);P.streak=(P.last===y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate())?P.streak+1:1;P.last=t;}saveP();drawMe();drawHub();sfx(isBest?'win':'ok');
+  var msg='I scored '+score.toLocaleString('en-IN')+' in '+g.name+' on Cooridor Store Accounting Games. Can you beat me? https://www.cooridorstore.in/accounting-games#'+id;
+  $('stage').innerHTML='<div class="ag-end"><div class="ag-big">'+(isBest?'🏆 New best!':'Game over')+'</div><div class="ag-final">'+score.toLocaleString('en-IN')+'</div><div class="ag-sub">Best: '+Math.max(best,score).toLocaleString('en-IN')+' · +'+xp+' XP'+(daily?' (2× daily challenge)':'')+'</div>'+(summary||'')+
+  '<div class="ag-btns"><button type="button" class="ag-btn pri" id="again">↻ Play again</button><a class="ag-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">Challenge a friend on WhatsApp</a><button type="button" class="ag-btn" id="nextG">Next game →</button></div></div>';
+  $('again').onclick=function(){open(id);};var ids=Object.keys(GAMES);$('nextG').onclick=function(){open(ids[(ids.indexOf(id)+1)%ids.length]);};
+ }
+};
+function open(id){if(!GAMES[id])return;if(STOP){try{STOP();}catch(e){}STOP=null;}CUR=id;var g=GAMES[id];$('arena').hidden=false;$('gTitle').innerHTML=g.icon+' '+g.name;api.setScore(0);api.info('');
+ $('stage').innerHTML='<div class="ag-intro"><div class="ag-ic">'+g.icon+'</div><h3>'+g.name+'</h3><p>'+g.how+'</p><button type="button" class="ag-btn pri" id="go">▶ Start</button></div>';
+ $('go').onclick=function(){var o=$('stage'),n=o.cloneNode(false);o.parentNode.replaceChild(n,o);STOP=g.run(api)||null;};$('arena').scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'','#'+id);}catch(e){}}
+$('gQuit').onclick=function(){if(STOP){try{STOP();}catch(e){}STOP=null;}$('arena').hidden=true;CUR=null;try{history.replaceState(null,'',location.pathname);}catch(e){}};
+$('snd').onclick=function(){P.sound=!P.sound;saveP();drawMe();};
 
-/* ---------- Picker & result ---------- */
-function pick(){document.getElementById('pick').innerHTML=GAMES.map(function(g){var b=getB(g.id);
- return '<button type="button" class="card gc'+(CUR===g.id?' on':'')+'" onclick="start(\''+g.id+'\')"><div class="e">'+g.e+'</div><b>'+T(g.en,g.hi)+'</b><span>'+T(g.den,g.dhi)+'</span><small>'+(b?T('Best: ','बेस्ट: ')+b+' '+(g.unit==='/10'?'/ 10':g.unit==='moves'?T('moves','चालें'):T('pts','अंक')):'&nbsp;')+'</small></button>';}).join('');}
-function start(id){stop();CUR=id;pick();var g=GAMES.filter(function(x){return x.id===id;})[0];g.run();A.scrollIntoView({behavior:'smooth',block:'start'});}
-function result(id,score,line){var g=GAMES.filter(function(x){return x.id===id;})[0],b=setB(id,score,g.lower);stop();pick();
- var txt=T('I scored ','मैंने ')+score+(g.unit==='/10'?'/10':g.unit==='moves'?' '+T('moves','चालों'):' '+T('points','अंक'))+T(' in "'+g.en+'" on ',' में "'+g.hi+'" जीता, ')+location.host+T('. Can you beat me? ','। क्या आप मुझे हरा सकते हैं? ')+location.href;
- A.innerHTML='<div class="res"><div class="lbl">'+T(g.en,g.hi)+'</div><div class="big">'+score+(g.unit==='/10'?' / 10':'')+'</div><p>'+line+'</p><p class="lbl">'+T('Your best','आपका बेस्ट')+': '+b+'</p><div class="ra"><button type="button" class="btn btn-p" onclick="start(\''+id+'\')">↻ '+T('Play again','फिर से खेलें')+'</button><a class="btn btn-o" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">💬 '+T('Challenge on WhatsApp','WhatsApp पर चुनौती दें')+'</a></div></div>';
- if(window.gtag)gtag('event','game_end',{game:id,score:score});}
-function intro(){A.innerHTML='<div class="res"><div style="font-size:3rem">🎮</div><h2>'+T('Pick a game above to start','शुरू करने के लिए ऊपर से कोई गेम चुनिए')+'</h2><p class="lbl">'+T('Each game takes 1–2 minutes.','हर गेम 1-2 मिनट का है।')+'</p></div>';}
+/* ---------- data ---------- */
+var ACC=[['Cash','A'],['Bank balance','A'],['Debtors','A'],['Closing stock','A'],['Machinery','A'],['Furniture','A'],['Building','A'],['Computers','A'],['Goodwill','A'],['Patents','A'],['Bills receivable','A'],['Prepaid rent','A','paid in advance, so the benefit is still to come'],['Accrued interest','A','earned but not yet received'],['GST input credit','A','tax you can set off later'],['Investments','A'],['Loan to employee','A','money others owe you'],
+['Creditors','L'],['Bank loan','L'],['Bills payable','L'],['Outstanding salary','L','salary due but not yet paid'],['GST payable','L'],['TDS payable','L','tax deducted that must be paid to the government'],['Debentures','L'],['Bank overdraft','L'],['Advance from customer','L','you still owe the goods or service'],['Unearned income','L','received before it is earned'],['Outstanding rent','L'],
+['Capital','C'],['Share capital','C'],['General reserve','C','part of owners\' equity'],['Retained earnings','C'],['Securities premium','C'],
+['Sales','I'],['Interest received','I'],['Commission received','I'],['Discount received','I'],['Rent received','I'],['Dividend received','I'],['Profit on sale of asset','I'],['Bad debts recovered','I','a loss written off earlier that came back'],
+['Salary','E'],['Rent paid','E'],['Electricity bill','E'],['Depreciation','E','the cost of using up an asset'],['Purchases','E'],['Carriage inwards','E'],['Advertising','E'],['Bank charges','E'],['Bad debts','E'],['Insurance premium','E'],['Audit fees','E'],['Interest on loan','E'],['Repairs','E'],['Telephone and internet','E'],['Discount allowed','E','a reduction you gave a customer']];
+var TN={A:'Asset',L:'Liability',C:'Capital',I:'Income',E:'Expense'};
 
-/* ---------- 1. Debit or Credit ---------- */
-function dc(){var items=shuffle(DC.slice()),i=0,score=0,streak=0,top=0,lock=false,q,SEC=60;
- A.innerHTML='<div class="gtop"><span>⏱ <b id="tl">'+SEC+'</b>s</span><span>'+T('Score','स्कोर')+': <b id="sc">0</b></span><span>🔥 '+T('Streak','लगातार')+': <b id="sk">0</b></span></div><div class="tbar"><i id="tb" style="width:100%"></i></div>'+
-  '<div class="q" id="q"></div><div class="dcb"><button type="button" class="dr" onclick="ans(\'D\')">DEBIT<small>← '+T('key','की')+'</small></button><button type="button" class="cr" onclick="ans(\'C\')">CREDIT<small>'+T('key','की')+' →</small></button></div><div class="fb" id="fb"></div>';
- function next(){q=items[i%items.length];i++;if(i%items.length===0)shuffle(items);document.getElementById('q').textContent=q[0];lock=false;}
- window.ans=function(s){if(lock)return;lock=true;var ok=s===q[1],fb=document.getElementById('fb');
-  if(ok){score++;streak++;top=Math.max(top,streak);fb.className='fb ok';fb.textContent='✓ '+q[2];}else{streak=0;fb.className='fb no';fb.textContent='✗ '+(q[1]==='D'?'DEBIT. ':'CREDIT. ')+q[2];}
-  document.getElementById('sc').textContent=score;document.getElementById('sk').textContent=streak;setTimeout(next,ok?350:1100);};
- KEY=function(e){if(e.key==='ArrowLeft'){e.preventDefault();window.ans('D');}if(e.key==='ArrowRight'){e.preventDefault();window.ans('C');}};
- next();
- timer(SEC,function(l){document.getElementById('tl').textContent=l;document.getElementById('tb').style.width=(l/SEC*100)+'%';},function(){result('dc',score,T('Longest streak: ','सबसे लंबी लगातार: ')+top);});}
+/* ---------- 1. Account Catcher ---------- */
+function catcher(api){
+ var st=api.stage();st.innerHTML='<div class="cz" id="cz"><div class="cz-card" id="cc"></div><div class="cz-msg" id="cm"></div></div><div class="cz-b">'+['A','L','C','I','E'].map(function(t,i){return '<button type="button" data-t="'+t+'" class="t'+t+'"><small>'+(i+1)+'</small>'+TN[t]+'</button>';}).join('')+'</div>';
+ var cz=$('cz'),cc=$('cc'),cm=$('cm'),lives=3,combo=1,y=0,speed=55,item,raf,last=0,busy=false,dead=false,n=0,bag=[];
+ function next(){if(!bag.length)bag=shuffle(ACC);item=bag.pop();y=-10;cc.textContent=item[0];cc.className='cz-card';cc.style.left=rnd(6,58)+'%';busy=false;n++;}
+ function hud(){api.info('❤️'.repeat(lives)+'<span class="ag-dim">'+'🤍'.repeat(3-lives)+'</span> · combo ×'+combo);}
+ function miss(why){lives--;combo=1;api.sfx('bad');cc.classList.add('bad');cm.innerHTML='<b>'+esc(item[0])+'</b> is '+(item[1]==='A'||item[1]==='I'||item[1]==='E'?'an ':'a ')+TN[item[1]]+(item[2]?': '+item[2]:'')+'.';cm.classList.add('on');busy=true;hud();
+  setTimeout(function(){if(dead)return;cm.classList.remove('on');if(lives<=0){dead=true;api.end('<p class="ag-sub">You sorted '+(n-1)+' accounts.</p>');}else next();},1400);}
+ function hit(t){if(busy||dead)return;if(t===item[1]){api.add(10*combo);combo=Math.min(5,combo+1);speed+=3.5;api.sfx('ok');cc.classList.add('ok');busy=true;hud();setTimeout(function(){if(!dead)next();},180);}else miss();}
+ st.querySelector('.cz-b').addEventListener('click',function(e){var b=e.target.closest('button');if(b)hit(b.dataset.t);});
+ function key(e){var i='12345'.indexOf(e.key);if(i>-1){hit('ALCIE'[i]);e.preventDefault();}}document.addEventListener('keydown',key);
+ function loop(ts){if(dead)return;var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;if(!busy){y+=speed*dt;cc.style.top=y+'px';if(y>cz.clientHeight-50)miss();}raf=requestAnimationFrame(loop);}
+ hud();next();raf=requestAnimationFrame(loop);
+ return function(){dead=true;cancelAnimationFrame(raf);document.removeEventListener('keydown',key);};
+}
 
-/* ---------- 2. Journal entry ---------- */
-function je(){var qs=shuffle(JE.slice()).slice(0,10),i=0,score=0;
- function show(){var q=qs[i],opts=shuffle(q[1].map(function(o,k){return {t:o,ok:k===0};}));
-  A.innerHTML='<div class="gtop"><span>'+T('Question','सवाल')+' <b>'+(i+1)+'</b> / 10</span><span>'+T('Score','स्कोर')+': <b>'+score+'</b></span></div><div class="tbar"><i style="width:'+(i*10)+'%"></i></div>'+
-   '<div class="q">'+q[0]+'</div><div class="opts">'+opts.map(function(o,k){return '<button type="button" class="opt" data-ok="'+(o.ok?1:0)+'">'+o.t+'</button>';}).join('')+'</div><div id="ex"></div>';
-  A.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var ok=b.dataset.ok==='1';if(ok)score++;
-   A.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok');else if(x===b)x.classList.add('bad');});
-   document.getElementById('ex').innerHTML='<div class="exp"><b>'+(ok?'✓ '+T('Correct!','सही!'):'✗ '+T('Not quite.','सही नहीं।'))+'</b> '+q[2]+'</div><div class="center" style="margin-top:14px"><button type="button" class="btn btn-p" id="nx">'+(i<9?T('Next →','अगला →'):T('See result →','नतीजा देखें →'))+'</button></div>';
-   document.getElementById('nx').onclick=function(){i++;if(i<10)show();else result('je',score,score>=8?T('Accounting pro! 🏆','अकाउंटिंग प्रो! 🏆'):score>=5?T('Good work! 👏','बढ़िया! 👏'):T('Keep practising! 📘','अभ्यास जारी रखिए! 📘'));};};});}
- show();}
+/* ---------- 2. Chai Stall Tycoon ---------- */
+var EV=[['☀️ A normal day','Business as usual.',{d:1}],['🌧️ Rain all day','Everyone wants hot chai. Demand +45%.',{d:1.45}],['🪔 Festival in the market','Huge crowd today. Demand +80%.',{d:1.8}],['🥵 Heatwave','Nobody wants hot drinks. Demand −40%.',{d:.6}],['📚 Exam week at the college','Students need chai. Demand +25%.',{d:1.25}],['🥛 Milk price went up','Cost per cup +₹2 today.',{c:2}],['🏪 New stall opened nearby','Competition. Demand −25%.',{d:.75}],['📱 A food blogger visited','Reputation +20% from today.',{rep:.2}],['👮 Municipal inspection','Fine of ₹400 for no dustbin.',{fine:400}],['🤝 Office order on credit','A nearby office buys 40 cups now and pays tomorrow.',{order:40}],['🔥 Gas cylinder ran out at noon','Only half the usual capacity today.',{cap:.5}],['🎁 A happy customer tipped you','₹250 extra in cash.',{tip:250}],['🏏 Cricket match on TV','People gather. Demand +35%.',{d:1.35}],['🧊 Cold wave','Chai is the best thing today. Demand +55%.',{d:1.55}]];
+function tycoon(api){
+ var st=api.stage(),S={day:1,rep:1,ads:0,kettle:false,price:15,dead:false,days:14,log:[]},B={},EVd;
+ var A=['Cash','Stock','Debtors','Kettle','Creditors','Capital','Sales','Cost of cups sold','Wastage','Rent','Advertising','Depreciation','Fines','Interest','Other income'];A.forEach(function(a){B[a]=0;});
+ var DR={Cash:1,Stock:1,Debtors:1,Kettle:1,'Cost of cups sold':1,Wastage:1,Rent:1,Advertising:1,Depreciation:1,Fines:1,Interest:1};
+ var cups=0;
+ function post(dr,cr,amt,nar){amt=Math.round(amt);if(amt<=0)return;B[dr]+=DR[dr]?amt:-amt;B[cr]+=DR[cr]?-amt:amt;S.log.push([S.day,dr,cr,amt,nar]);}
+ post('Cash','Capital',5000,'Started the stall with own money');
+ function avg(){return cups>0?B.Stock/cups:0;}
+ function newDay(){EVd=S.day===1?EV[0]:pick(EV.slice(1).concat([EV[0],EV[0]]));render();}
+ function cost(){return 6+(EVd[2].c||0);}
+ function render(){
+  var cash=B.Cash,c=cost();api.info('Day '+S.day+' / '+S.days+' · Cash '+inr(cash));api.setScore(Math.max(0,netWorth()));
+  st.innerHTML='<div class="ty"><div class="ty-ev"><div class="ty-et">'+EVd[0]+'</div><div>'+EVd[1]+'</div></div>'+
+  '<div class="ty-g"><div class="ty-k"><small>Cash</small><b>'+inr(cash)+'</b></div><div class="ty-k"><small>Cups in stock</small><b>'+cups+'</b></div><div class="ty-k"><small>Supplier credit due</small><b>'+inr(B.Creditors)+'</b></div><div class="ty-k"><small>Reputation</small><b>'+Math.round(S.rep*100)+'%</b></div></div>'+
+  '<div class="ty-f"><label>Price per cup: <b id="pv">₹'+S.price+'</b></label><input type="range" id="pr" min="8" max="30" step="1" value="'+S.price+'"><small>Higher price = fewer customers.</small></div>'+
+  '<div class="ty-f"><label>Buy cups of chai mix at ₹'+c+' each: <b id="bv">0</b></label><input type="range" id="by" min="0" max="400" step="10" value="'+Math.max(0,Math.min(400,120-cups))+'"><small>Capacity '+(S.kettle?270:150)+' cups a day. 30% of leftover milk spoils overnight.</small></div>'+
+  '<div class="ty-o"><label><input type="checkbox" id="cr"> Buy on supplier credit (+3%, pay every 7th day, limit ₹3,000)</label><label><input type="checkbox" id="ad"> Put up a banner, ₹400 (reputation +15%)</label>'+(S.kettle?'':'<label><input type="checkbox" id="kt"> Buy a second kettle, ₹3,000 (+120 cups a day, ₹50 a day depreciation)</label>')+'</div>'+
+  '<div class="ty-r">Rent ₹150 a day is paid in cash. If cash runs out, the stall shuts.</div><button type="button" class="ag-btn pri" id="openS">☕ Open the stall for day '+S.day+'</button>'+
+  (S.last?'<details class="ty-j" open><summary>Yesterday\'s journal entries</summary>'+S.last+'</details>':'')+'</div>';
+  var pr=$('pr'),by=$('by');function upd(){$('pv').textContent='₹'+pr.value;$('bv').textContent=by.value+' cups = '+inr(by.value*c*($('cr').checked?1.03:1));}pr.oninput=upd;by.oninput=upd;$('cr').onchange=upd;upd();
+  $('openS').onclick=function(){play(+pr.value,+by.value,$('cr').checked,$('ad').checked,$('kt')&&$('kt').checked);};
+ }
+ function play(price,buy,credit,ads,kettle){
+  S.price=price;var c=cost(),e=EVd[2],start=S.log.length,msgs=[];
+  if(B.Debtors>0){post('Cash','Debtors',B.Debtors,'Office paid yesterday\'s credit order');}
+  if(kettle){if(B.Cash>=3000){post('Kettle','Cash',3000,'Bought a second kettle');S.kettle=true;}else msgs.push('Not enough cash for the kettle.');}
+  if(ads){if(B.Cash>=400){post('Advertising','Cash',400,'Banner advertising');S.rep=Math.min(2,S.rep+.15);}else msgs.push('Not enough cash for the banner.');}
+  if(buy>0){var amt=buy*c;if(credit){amt=Math.round(amt*1.03);if(B.Creditors+amt>3000){buy=Math.floor((3000-B.Creditors)/(c*1.03));amt=Math.round(buy*c*1.03);if(buy<=0)msgs.push('Supplier credit limit reached.');}if(buy>0)post('Stock','Creditors',amt,'Bought '+buy+' cups of mix on credit');}
+   else{if(amt>B.Cash){buy=Math.floor(B.Cash/c);amt=buy*c;msgs.push('Cash was short, so you bought only '+buy+' cups.');}if(buy>0)post('Stock','Cash',amt,'Bought '+buy+' cups of mix for cash');}cups+=buy;}
+  if(e.rep)S.rep=Math.min(2,S.rep+e.rep);
+  var cap=Math.round((S.kettle?270:150)*(e.cap||1)),demand=Math.round(110*Math.pow(15/price,1.6)*(e.d||1)*S.rep*(.85+Math.random()*.3));
+  var order=0;if(e.order){order=Math.min(e.order,cups,cap);if(order>0){var oc=avg()*order;post('Debtors','Sales',order*price,'Credit sale of '+order+' cups to an office');post('Cost of cups sold','Stock',oc,'Cost of cups sold');cups-=order;}}
+  var sold=Math.max(0,Math.min(demand,cups,cap-order));if(sold>0){var sc=avg()*sold;post('Cash','Sales',sold*price,'Cash sale of '+sold+' cups');post('Cost of cups sold','Stock',sc,'Cost of cups sold');cups-=sold;}
+  var spoil=Math.round(cups*.3);if(spoil>0){var wc=avg()*spoil;post('Wastage','Stock',wc,spoil+' cups of milk spoiled');cups-=spoil;}
+  if(cups===0&&Math.abs(B.Stock)<5&&B.Stock!==0){post(B.Stock>0?'Wastage':'Stock',B.Stock>0?'Stock':'Wastage',Math.abs(B.Stock),'Rounding');}
+  if(e.fine)post('Fines','Cash',e.fine,'Municipal fine');if(e.tip)post('Cash','Other income',e.tip,'Tip from a customer');
+  post('Rent','Cash',150,'Daily stall rent');if(S.kettle)post('Depreciation','Kettle',50,'Depreciation on kettle');
+  if(S.day%7===0&&B.Creditors>0){if(B.Cash>=B.Creditors)post('Creditors','Cash',B.Creditors,'Paid the supplier');else{post('Interest','Creditors',B.Creditors*.1,'Late payment charge (10%)');S.rep=Math.max(.5,S.rep-.1);msgs.push('You could not pay the supplier on time. 10% charge added and reputation fell.');}}
+  S.rep=Math.max(.6,S.rep*.99);
+  var lost=Math.max(0,demand-sold-order);
+  S.last='<table class="ty-t"><tr><th>Debit</th><th>Credit</th><th>₹</th></tr>'+S.log.slice(start).map(function(l){return '<tr><td>'+l[1]+'</td><td>'+l[2]+'</td><td>'+l[3].toLocaleString('en-IN')+'</td></tr>';}).join('')+'</table>';
+  toast('Day '+S.day+': sold '+(sold+order)+' cups'+(lost>0?', '+lost+' customers went away':'')+(spoil?', '+spoil+' cups spoiled':'')+'.'+(msgs.length?'<br>'+msgs.join('<br>'):''),3200);
+  if(B.Cash<0){S.dead=true;return finish('💸 Your stall ran out of cash on day '+S.day+'. Profit on paper is not the same as cash in hand.');}
+  S.day++;if(S.day>S.days)return finish();newDay();
+ }
+ function profit(){return B.Sales+B['Other income']-B['Cost of cups sold']-B.Wastage-B.Rent-B.Advertising-B.Depreciation-B.Fines-B.Interest;}
+ function netWorth(){return B.Cash+B.Stock+B.Debtors+B.Kettle-B.Creditors;}
+ function finish(note){var p=profit(),nw=netWorth();api.setScore(Math.max(0,nw));var stars=nw>=18000?3:nw>=13000?2:nw>=9000?1:0;
+  var row=function(a,b,s){return '<tr'+(s?' class="s"':'')+'><td>'+a+'</td><td>'+inr(b)+'</td></tr>';};
+  api.end((note?'<p class="ag-warn">'+note+'</p>':'')+'<div class="ag-stars">'+'⭐'.repeat(stars)+'<span class="ag-dim">'+'☆'.repeat(3-stars)+'</span></div>'+
+  '<div class="ty-fs"><table><tr><th colspan="2">Profit and loss</th></tr>'+row('Sales',B.Sales)+row('Cost of cups sold',-B['Cost of cups sold'])+row('Wastage',-B.Wastage)+row('Rent',-B.Rent)+(B.Advertising?row('Advertising',-B.Advertising):'')+(B.Depreciation?row('Depreciation',-B.Depreciation):'')+(B.Fines?row('Fines',-B.Fines):'')+(B.Interest?row('Late payment charge',-B.Interest):'')+(B['Other income']?row('Tips',B['Other income']):'')+row('Net profit',p,1)+'</table>'+
+  '<table><tr><th colspan="2">Balance sheet</th></tr>'+row('Cash',B.Cash)+row('Stock',B.Stock)+(B.Debtors?row('Debtors',B.Debtors):'')+(B.Kettle?row('Kettle (after depreciation)',B.Kettle):'')+row('Total assets',B.Cash+B.Stock+B.Debtors+B.Kettle,1)+row('Capital',5000)+row('Add: profit',p)+(B.Creditors?row('Supplier (creditor)',B.Creditors):'')+row('Total',5000+p+B.Creditors,1)+'</table></div><p class="ag-sub">Score is your closing net worth. Stars at ₹9,000, ₹13,000 and ₹18,000. Try a better price, a kettle or a banner.</p>');}
+ newDay();
+ return function(){S.dead=true;};
+}
 
-/* ---------- 3. GST speed math ---------- */
-function gst(){var score=0,SEC=45,R=[5,12,18,28],q;
- A.innerHTML='<div class="gtop"><span>⏱ <b id="tl">'+SEC+'</b>s</span><span>'+T('Score','स्कोर')+': <b id="sc">0</b></span></div><div class="tbar"><i id="tb" style="width:100%"></i></div><div class="q" id="q"></div><div class="g4" id="op"></div><div class="fb" id="fb"></div>';
- function gen(){var r=R[Math.floor(Math.random()*R.length)],base=(Math.floor(Math.random()*40)+1)*250,t=Math.floor(Math.random()*3),ans,wr=[],txt;
-  var tot=base*(1+r/100),g=base*r/100;
-  if(t===0){txt='₹'+base.toLocaleString('en-IN')+' + '+r+'% GST = ?';ans=tot;wr=[base*(1+R[(R.indexOf(r)+1)%4]/100),base+r*10,tot+base*0.01];}
-  else if(t===1){txt=T('GST @ ','GST @ ')+r+'% '+T('on','पर')+' ₹'+base.toLocaleString('en-IN')+' = ?';ans=g;wr=[base*R[(R.indexOf(r)+1)%4]/100,g/2,g*1.1];}
-  else{txt='₹'+(Math.round(tot*100)/100).toLocaleString('en-IN')+' '+T('includes','में शामिल')+' '+r+'% GST. GST = ?';ans=g;wr=[tot*r/100,g/2,tot-base*0.9];}
-  var all=[ans];wr.forEach(function(w){w=Math.round(w*100)/100;if(all.every(function(a){return Math.abs(a-w)>0.009;})&&w>0)all.push(w);});
-  while(all.length<4){var w=Math.round(ans*(0.8+Math.random()*0.5)*100)/100;if(all.every(function(a){return Math.abs(a-w)>0.009;}))all.push(w);}
-  q={ans:ans,txt:txt,t:t,r:r};
-  document.getElementById('q').textContent=txt;
-  document.getElementById('op').innerHTML=shuffle(all).map(function(v){return '<button type="button" class="opt" data-v="'+v+'">'+inr(v)+'</button>';}).join('');
-  document.querySelectorAll('#op .opt').forEach(function(b){b.onclick=function(){var ok=Math.abs(+b.dataset.v-q.ans)<0.01,fb=document.getElementById('fb');
-   if(ok){score++;fb.className='fb ok';fb.textContent='✓ '+inr(q.ans);}else{fb.className='fb no';fb.textContent='✗ '+inr(q.ans)+(q.t===2?' — '+T('use Total × '+q.r+' ÷ '+(100+q.r),'Total × '+q.r+' ÷ '+(100+q.r)+' लगाइए'):'');}
-   document.getElementById('sc').textContent=score;setTimeout(gen,ok?250:1200);};});}
- gen();
- timer(SEC,function(l){document.getElementById('tl').textContent=l;document.getElementById('tb').style.width=(l/SEC*100)+'%';},function(){result('gst',score,T('Tip: GST inside an inclusive amount = Total × Rate ÷ (100 + Rate).','टिप: शामिल रकम में GST = Total × Rate ÷ (100 + Rate)।'));});}
+/* ---------- 3. Bank Reco Detective ---------- */
+function bankreco(api){
+ var st=api.stage(),names=['Rahul Traders','Mehta & Sons','Gupta Stores','Shree Ganesh','Kumar Agencies','Patel Bros','Singh Electricals','Om Sai Enterprises','Joshi Paper Mart','Verma Foods'],items=[],id=0,open=[];
+ var pairs=8,ob=rnd(20,60)*1000;
+ shuffle(names).slice(0,pairs).forEach(function(n,i){var r=Math.random()<.5,a=rnd(12,250)*100+(Math.random()<.3?rnd(1,9)*10:0);id++;items.push({s:'L',p:id,a:r?a:-a,t:(r?'Received from ':'Paid to ')+n});items.push({s:'R',p:id,a:r?a:-a,t:(r?'NEFT CR ':'CHQ DR ')+n.toUpperCase().split(' ')[0]+' '+rnd(1000,9999)});});
+ var odd=shuffle([{s:'L',a:-rnd(20,90)*100,t:'Cheque #'+rnd(400000,499999)+' issued, not yet presented',k:'Cheque issued but not presented'},{s:'L',a:rnd(20,90)*100,t:'Cheque deposited, not yet cleared',k:'Cheque deposited but not cleared'},{s:'R',a:-rnd(118,590),t:'BANK CHARGES INCL GST',k:'Bank charges not yet in cash book'},{s:'R',a:rnd(110,690),t:'INT CREDIT SB',k:'Interest credited by bank'},{s:'R',a:rnd(40,150)*100,t:'NEFT CR CUSTOMER DIRECT',k:'Customer paid straight into the bank'},{s:'R',a:-rnd(15,40)*100,t:'ECS INSURANCE PREMIUM',k:'Auto-debit not yet in cash book'}]).slice(0,4);
+ odd.forEach(function(o){o.p=0;items.push(o);});
+ var L=shuffle(items.filter(function(x){return x.s==='L';})),R=shuffle(items.filter(function(x){return x.s==='R';}));items=L.concat(R);items.forEach(function(x,i){x.i=i;x.done=false;});
+ var t=120,sel=null,timer,mistakes=0;
+ function cell(x){return '<div class="br-i'+(x.done?' done':'')+'" data-i="'+x.i+'"><span>'+esc(x.t)+'</span><b class="'+(x.a<0?'neg':'pos')+'">'+(x.a<0?'−':'+')+inr(Math.abs(x.a))+'</b><button type="button" class="br-f" data-f="'+x.i+'" title="Only in this book">🚩</button></div>';}
+ function draw(){st.innerHTML='<p class="ag-sub">Tap an entry on the left, then its match on the right. Tap 🚩 on entries that appear in only one book.</p><div class="br"><div><h4>Cash book (bank column)</h4>'+L.map(cell).join('')+'</div><div><h4>Bank statement</h4>'+R.map(cell).join('')+'</div></div>';}
+ function left(){return items.filter(function(x){return !x.done;}).length;}
+ st.addEventListener('click',function(e){var f=e.target.closest('.br-f');if(f){e.stopPropagation();var x=items[+f.dataset.f];if(x.done)return;if(!x.p){x.done=true;x.flag=true;api.add(60);api.sfx('ok');}else{api.add(-40);mistakes++;api.sfx('bad');toast('That one does have a match in the other book.');}sel=null;draw();check();return;}
+  var el=e.target.closest('.br-i');if(!el)return;var x=items[+el.dataset.i];if(x.done)return;
+  if(!sel||sel.s===x.s){sel=x;draw();st.querySelector('[data-i="'+x.i+'"]').classList.add('sel');return;}
+  if(sel.p&&sel.p===x.p){sel.done=x.done=true;api.add(100);api.sfx('ok');}else{api.add(-20);mistakes++;api.sfx('bad');toast(sel.a!==x.a?'Amounts do not match.':'Same amount, but a different transaction.');}
+  sel=null;draw();check();});
+ function check(){if(left()===0)finish(true);}
+ function finish(all){clearInterval(timer);if(all)api.add(t*5);var cb=ob+L.reduce(function(s,x){return s+x.a;},0),bk=ob+R.reduce(function(s,x){return s+x.a;},0);
+  var lines=odd.map(function(o){var eff=o.s==='L'?-o.a:o.a;return '<tr><td>'+(eff>=0?'Add: ':'Less: ')+o.k+'</td><td>'+inr(Math.abs(eff))+'</td></tr>';}).join('');
+  api.end('<div class="ty-fs one"><table><tr><th colspan="2">Bank reconciliation statement</th></tr><tr><td>Balance as per cash book</td><td>'+inr(cb)+'</td></tr>'+lines+'<tr class="s"><td>Balance as per bank statement</td><td>'+inr(bk)+'</td></tr></table></div><p class="ag-sub">'+(all?'All entries reconciled with '+t+' seconds left.':'Time ran out.')+' Mistakes: '+mistakes+'.</p>');}
+ draw();api.info('⏱️ '+t+'s');timer=setInterval(function(){t--;api.info('⏱️ '+t+'s');if(t<=10)api.sfx('tick');if(t<=0)finish(false);},1000);
+ return function(){clearInterval(timer);};
+}
 
-/* ---------- 4. Memory match ---------- */
-function mem(){var cards=[],open=[],moves=0,done=0,t0=Date.now(),busy=false;
- MEM.forEach(function(p,k){cards.push({k:k,t:p[0]});cards.push({k:k,t:p[1]});});shuffle(cards);
- A.innerHTML='<div class="gtop"><span>'+T('Moves','चालें')+': <b id="mv">0</b></span><span>'+T('Pairs','जोड़े')+': <b id="pr">0</b> / '+MEM.length+'</span><span>⏱ <b id="tl">0</b>s</span></div><div class="tbar"><i id="tb" style="width:0"></i></div><div class="mem">'+cards.map(function(c,i){return '<button type="button" class="mc" data-i="'+i+'">?</button>';}).join('')+'</div>';
- TM=setInterval(function(){document.getElementById('tl').textContent=Math.round((Date.now()-t0)/1000);},1000);
- A.querySelectorAll('.mc').forEach(function(b){b.onclick=function(){var c=cards[+b.dataset.i];if(busy||b.classList.contains('open')||b.classList.contains('done'))return;
-  b.classList.add('open');b.textContent=c.t;open.push(b);
-  if(open.length===2){moves++;document.getElementById('mv').textContent=moves;var a=cards[+open[0].dataset.i],d=cards[+open[1].dataset.i];
-   if(a.k===d.k){open.forEach(function(x){x.classList.remove('open');x.classList.add('done');});open=[];done++;document.getElementById('pr').textContent=done;document.getElementById('tb').style.width=(done/MEM.length*100)+'%';
-    if(done===MEM.length){var s=Math.round((Date.now()-t0)/1000);setTimeout(function(){result('mem',moves,T('Finished in ','पूरा किया ')+s+T(' seconds. Fewer moves is better.',' सेकंड में। कम चालें = बेहतर।'));},500);}}
-   else{busy=true;setTimeout(function(){open.forEach(function(x){x.classList.remove('open');x.textContent='?';});open=[];busy=false;},800);}}};});}
+/* ---------- 4. Invoice Inspector ---------- */
+var STS=[['07','Delhi'],['09','Uttar Pradesh'],['27','Maharashtra'],['29','Karnataka'],['05','Uttarakhand'],['24','Gujarat'],['33','Tamil Nadu'],['19','West Bengal'],['08','Rajasthan'],['06','Haryana']];
+var PRD=[['Steel almirah','9403'],['LED bulb 9W','8539'],['Office chair','9401'],['Printer toner','8443'],['Ceiling fan','8414'],['Water purifier','8421'],['Laptop bag','4202'],['Extension board','8536'],['Wall clock','9105'],['Steel water bottle','7323']];
+function gstin(code,bad){var L='ABCDEFGHJKLMNPQRSTUVWXYZ',p='';for(var i=0;i<5;i++)p+=pick(L.split(''));p+=rnd(1000,9999)+pick(L.split(''));var g=code+p+'1Z'+pick('0123456789ABCDEFGH'.split(''));return bad?g.slice(0,14):g;}
+function inspector(api){
+ var st=api.stage(),round=0,total=5,t,timer,inv,found=0,missed=0,falses=0;
+ var ERR=[['amt','A line amount is not quantity × rate'],['type','Wrong tax type for this supply'],['tax','Tax amount is wrong for the rate'],['tot','Grand total does not add up'],['glen','Buyer GSTIN has 14 characters, it must have 15'],['gcode','Seller GSTIN state code does not match the seller state'],['hsn','HSN code is missing for an item'],['ino','Invoice number is missing']];
+ function make(){var sS=pick(STS),intra=Math.random()<.5,bS=intra?sS:pick(STS.filter(function(x){return x[0]!==sS[0];})),items=shuffle(PRD).slice(0,3),rate=18;
+  var errs=shuffle(ERR).slice(0,rnd(2,3)).map(function(e){return e[0];});if(errs.indexOf('type')>-1&&errs.indexOf('tax')>-1)errs.splice(errs.indexOf('tax'),1);
+  var rows=items.map(function(p,i){var q=rnd(1,12),r=rnd(4,90)*50,a=q*r;return {n:p[0],h:p[1],q:q,r:r,a:a};});
+  var bad={};if(errs.indexOf('amt')>-1){var k=rnd(0,2);rows[k].a=rows[k].q*rows[k].r+rnd(1,4)*100;bad['a'+k]='amt';}
+  if(errs.indexOf('hsn')>-1){var h=rnd(0,2);rows[h].h='';bad['h'+h]='hsn';}
+  var taxable=rows.reduce(function(s,r){return s+r.a;},0),tax=Math.round(taxable*rate/100);if(errs.indexOf('tax')>-1){tax=Math.round(taxable*pick([12,28])/100);bad.tax='tax';}
+  var showIntra=intra;if(errs.indexOf('type')>-1){showIntra=!intra;bad.type='type';}
+  var grand=taxable+tax;if(errs.indexOf('tot')>-1){grand=grand+pick([-1,1])*rnd(1,9)*100;bad.tot='tot';}
+  var sg=gstin(sS[0]),bg=gstin(bS[0],errs.indexOf('glen')>-1);if(errs.indexOf('glen')>-1)bad.bg='glen';
+  if(errs.indexOf('gcode')>-1){var wc=pick(STS.filter(function(x){return x[0]!==sS[0];}))[0];sg=wc+sg.slice(2);bad.sg='gcode';}
+  var ino=errs.indexOf('ino')>-1?'':'INV/26-27/'+rnd(100,999);if(!ino)bad.ino='ino';
+  return {sS:sS,bS:bS,rows:rows,rate:rate,taxable:taxable,tax:tax,showIntra:showIntra,grand:grand,sg:sg,bg:bg,ino:ino,bad:bad,flag:{}};}
+ function f(id,txt,cls){return '<span class="iv-f'+(cls?' '+cls:'')+'" data-f="'+id+'">'+(txt===''?'<i>blank</i>':esc(txt))+'</span>';}
+ function draw(){var v=inv,tx=v.showIntra?'<tr><td colspan="4">'+f('type','CGST @ '+v.rate/2+'% + SGST @ '+v.rate/2+'%')+'</td><td>'+f('tax',inr(v.tax))+'</td></tr>':'<tr><td colspan="4">'+f('type','IGST @ '+v.rate+'%')+'</td><td>'+f('tax',inr(v.tax))+'</td></tr>';
+  st.innerHTML='<p class="ag-sub">Invoice '+(round+1)+' of '+total+'. Tap every field that is wrong, then press Submit.</p><div class="iv"><div class="iv-h"><div><b>Seller: Sunrise Supplies</b><br>State: '+v.sS[1]+'<br>GSTIN: '+f('sg',v.sg)+'</div><div class="iv-r"><b>TAX INVOICE</b><br>No: '+f('ino',v.ino)+'<br>Date: '+new Date().toLocaleDateString('en-IN')+'</div></div>'+
+  '<div class="iv-b">Bill to: <b>Northline Retail</b>, '+v.bS[1]+' · GSTIN: '+f('bg',v.bg)+' · Place of supply: '+v.bS[1]+'</div>'+
+  '<table class="iv-t"><tr><th>Item</th><th>HSN</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>'+v.rows.map(function(r,i){return '<tr><td>'+esc(r.n)+'</td><td>'+f('h'+i,r.h)+'</td><td>'+r.q+'</td><td>'+inr(r.r)+'</td><td>'+f('a'+i,inr(r.a))+'</td></tr>';}).join('')+
+  '<tr class="s"><td colspan="4">Taxable value</td><td>'+inr(v.taxable)+'</td></tr>'+tx+'<tr class="s"><td colspan="4"><b>Grand total</b></td><td>'+f('tot',inr(v.grand))+'</td></tr></table></div><button type="button" class="ag-btn pri" id="sub">✔ Submit invoice</button>';
+  [].forEach.call(st.querySelectorAll('.iv-f'),function(el){if(v.flag[el.dataset.f])el.classList.add('fl');});
+  $('sub').onclick=submit;}
+ st.addEventListener('click',function(e){var el=e.target.closest('.iv-f');if(!el||inv.done)return;var id=el.dataset.f;inv.flag[id]=!inv.flag[id];el.classList.toggle('fl');api.sfx('tick');});
+ function submit(){if(inv.done)return;inv.done=true;clearInterval(timer);var g=0,fl=0,ms=[];
+  Object.keys(inv.bad).forEach(function(k){if(inv.flag[k]){g++;}else ms.push(k);});Object.keys(inv.flag).forEach(function(k){if(inv.flag[k]&&!inv.bad[k])fl++;});
+  found+=g;missed+=ms.length;falses+=fl;api.add(g*100-fl*50+(ms.length===0&&fl===0?t*4:0));api.sfx(ms.length||fl?'bad':'ok');
+  [].forEach.call(st.querySelectorAll('.iv-f'),function(el){var k=el.dataset.f;if(inv.bad[k])el.classList.add(inv.flag[k]?'good':'miss');else if(inv.flag[k])el.classList.add('wrong');});
+  var why=Object.keys(inv.bad).map(function(k){var e=ERR.filter(function(x){return x[0]===inv.bad[k];})[0];return '<li class="'+(inv.flag[k]?'ok':'no')+'">'+(inv.flag[k]?'✅ ':'❌ ')+e[1]+'</li>';}).join('');
+  var b=$('sub');b.insertAdjacentHTML('beforebegin','<ul class="iv-w">'+why+(fl?'<li class="no">⚠️ '+fl+' field'+(fl>1?'s were':' was')+' actually correct</li>':'')+'</ul>');b.textContent=round+1<total?'Next invoice →':'See result';b.onclick=function(){round++;if(round<total)start();else api.end('<p class="ag-sub">Errors found: '+found+' · missed: '+missed+' · wrong flags: '+falses+'</p>');};}
+ function start(){inv=make();t=45;draw();api.info('🧾 '+(round+1)+'/'+total+' · ⏱️ '+t+'s');clearInterval(timer);timer=setInterval(function(){t--;api.info('🧾 '+(round+1)+'/'+total+' · ⏱️ '+t+'s');if(t<=0)submit();},1000);}
+ start();return function(){clearInterval(timer);};
+}
 
-pick();intro();
-document.addEventListener('langchange',function(){pick();if(!CUR)intro();});
+/* ---------- 5. Debit or Credit Rush ---------- */
+var DC=[['Cash A/c','Cash received from a customer','D'],['Sales A/c','Goods sold for cash','C'],['Machinery A/c','Machinery bought','D'],['Bank loan A/c','Loan taken from a bank','C'],['Capital A/c','Owner brings in money','C'],['Rent A/c','Rent paid for the shop','D'],['Creditor A/c','Goods bought on credit from Mohan','C'],['Creditor A/c','Paid Mohan what we owed','D'],['Debtor A/c','Goods sold on credit to Ravi','D'],['Debtor A/c','Ravi paid us','C'],['Drawings A/c','Owner took cash home','D'],['Bank A/c','Cheque issued to a supplier','C'],['Bank A/c','Interest credited by the bank','D'],['Interest received A/c','Interest credited by the bank','C'],['Depreciation A/c','Depreciation charged for the year','D'],['Furniture A/c','Old furniture sold','C'],['Salary A/c','Salary paid to staff','D'],['Outstanding salary A/c','Salary due but unpaid at year end','C'],['Prepaid insurance A/c','Insurance paid in advance','D'],['Commission received A/c','Commission earned','C'],['Purchases A/c','Goods bought for resale','D'],['Purchase returns A/c','Goods returned to a supplier','C'],['Sales returns A/c','Customer returned goods','D'],['Input CGST A/c','CGST paid on a purchase','D'],['Output SGST A/c','SGST charged on a sale','C'],['TDS payable A/c','TDS deducted from a contractor','C'],['TDS payable A/c','TDS deposited with the government','D'],['Discount allowed A/c','Discount given to a customer','D'],['Discount received A/c','Discount received from a supplier','C'],['Bad debts A/c','A customer\'s dues written off','D'],['Electricity A/c','Electricity bill paid','D'],['Bills payable A/c','Bill accepted for a supplier','C'],['Bills receivable A/c','Customer accepted our bill','D'],['Advance from customer A/c','Customer paid in advance','C'],['Goodwill A/c','Goodwill purchased','D'],['Share capital A/c','Shares issued to investors','C'],['Building A/c','Office building bought','D'],['Bank overdraft A/c','Overdraft used to pay a supplier','C']];
+function rush(api){
+ var st=api.stage(),t=45,combo=1,bag=shuffle(DC),it,lock=false,timer,right=0,wrong=0;
+ st.innerHTML='<div class="ru"><div class="ru-c" id="rc"></div><div class="ru-b"><button type="button" class="dr" data-v="D">← Debit</button><button type="button" class="cr" data-v="C">Credit →</button></div><p class="ag-sub">Keyboard: ← for debit, → for credit.</p></div>';
+ function next(){if(!$('rc'))return;if(!bag.length)bag=shuffle(DC);it=bag.pop();$('rc').className='ru-c';$('rc').innerHTML='<b>'+esc(it[0])+'</b><span>'+esc(it[1])+'</span>';lock=false;}
+ function ans(v){if(lock)return;lock=true;if(v===it[2]){right++;api.add(10*combo);combo=Math.min(5,combo+1);api.sfx('ok');$('rc').classList.add('ok');setTimeout(next,150);}else{wrong++;combo=1;api.sfx('bad');$('rc').classList.add('bad');$('rc').insertAdjacentHTML('beforeend','<em>It is '+(it[2]==='D'?'Debit':'Credit')+'</em>');setTimeout(next,900);}hud();}
+ function hud(){api.info('⏱️ '+t+'s · combo ×'+combo);}
+ st.querySelector('.ru-b').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ans(b.dataset.v);});
+ function key(e){if(e.key==='ArrowLeft'){ans('D');e.preventDefault();}if(e.key==='ArrowRight'){ans('C');e.preventDefault();}}document.addEventListener('keydown',key);
+ next();hud();timer=setInterval(function(){t--;hud();if(t<=5)api.sfx('tick');if(t<=0){clearInterval(timer);api.end('<p class="ag-sub">Correct: '+right+' · wrong: '+wrong+' · accuracy '+(right+wrong?Math.round(right/(right+wrong)*100):0)+'%</p><p class="ag-sub">Rule: assets and expenses increase on the debit side; liabilities, capital and income increase on the credit side.</p>');}},1000);
+ return function(){clearInterval(timer);document.removeEventListener('keydown',key);};
+}
+
+/* ---------- 6. Journal Builder ---------- */
+var JT=[['Started business with cash',['Cash'],['Capital']],['Bought goods for cash',['Purchases'],['Cash']],['Bought goods on credit from Mohan',['Purchases'],['Mohan']],['Sold goods for cash',['Cash'],['Sales']],['Sold goods on credit to Ravi',['Ravi'],['Sales']],['Paid rent by bank transfer',['Rent'],['Bank']],['Paid salary in cash',['Salary'],['Cash']],['Deposited cash into the bank',['Bank'],['Cash']],['Withdrew cash from the bank for office use',['Cash'],['Bank']],['Received payment from Ravi in cash',['Cash'],['Ravi']],['Paid Mohan by cheque',['Mohan'],['Bank']],['Bought machinery, paid by bank',['Machinery'],['Bank']],['Owner took cash for personal use',['Drawings'],['Cash']],['Took a loan from the bank',['Bank'],['Bank loan']],['Charged depreciation on machinery',['Depreciation'],['Machinery']],['Bank deducted its charges',['Bank charges'],['Bank']],['Bank credited interest',['Bank'],['Interest received']],['Owner took goods for personal use',['Drawings'],['Purchases']],['Bought goods with CGST and SGST on credit from Mohan',['Purchases','Input CGST','Input SGST'],['Mohan']],['Sold goods for cash, charging CGST and SGST',['Cash'],['Sales','Output CGST','Output SGST']],['Bought goods from another state with IGST, paid by bank',['Purchases','Input IGST'],['Bank']],['Paid the electricity bill by UPI',['Electricity'],['Bank']],['Salary for March is due but unpaid',['Salary'],['Outstanding salary']],['Paid next year\'s insurance in advance by bank',['Prepaid insurance'],['Bank']],['Deposited TDS deducted earlier with the government',['TDS payable'],['Bank']]];
+var JA=['Cash','Bank','Capital','Purchases','Sales','Mohan','Ravi','Rent','Salary','Machinery','Drawings','Bank loan','Depreciation','Bank charges','Interest received','Input CGST','Input SGST','Input IGST','Output CGST','Output SGST','Electricity','Outstanding salary','Prepaid insurance','TDS payable'];
+function journal(api){
+ var st=api.stage(),list=shuffle(JT).slice(0,6),k=0,t=150,timer,sel={},ok=0;
+ function draw(){var j=list[k],chips=shuffle(j[1].concat(j[2]).concat(shuffle(JA.filter(function(a){return j[1].indexOf(a)<0&&j[2].indexOf(a)<0;})).slice(0,4)));sel={};
+  st.innerHTML='<div class="jb"><p class="ag-sub">Entry '+(k+1)+' of '+list.length+'. Tap an account once for <b class="dtx">Debit</b>, twice for <b class="ctx">Credit</b>, three times to clear.</p><div class="jb-q">'+esc(j[0])+'</div><div class="jb-s"><div class="jb-d"><h4>Debit</h4><div id="sd"></div></div><div class="jb-c"><h4>Credit</h4><div id="sc"></div></div></div><div class="jb-ch">'+chips.map(function(c){return '<button type="button" data-a="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div><button type="button" class="ag-btn pri" id="chk">✔ Check entry</button></div>';
+  st.querySelector('.jb-ch').onclick=function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a;sel[a]=sel[a]==='D'?'C':sel[a]==='C'?'':'D';b.className=sel[a]==='D'?'d':sel[a]==='C'?'c':'';slots();api.sfx('tick');};
+  $('chk').onclick=check;slots();}
+ function slots(){var d=[],c=[];for(var a in sel){if(sel[a]==='D')d.push(a);if(sel[a]==='C')c.push(a);}$('sd').innerHTML=d.map(function(a){return '<span>'+esc(a)+' A/c Dr</span>';}).join('')||'<i>empty</i>';$('sc').innerHTML=c.map(function(a){return '<span>To '+esc(a)+' A/c</span>';}).join('')||'<i>empty</i>';}
+ function check(){var j=list[k],d=[],c=[];for(var a in sel){if(sel[a]==='D')d.push(a);if(sel[a]==='C')c.push(a);}
+  var same=function(x,y){return x.length===y.length&&x.every(function(v){return y.indexOf(v)>-1;});},good=same(d,j[1])&&same(c,j[2]);
+  if(good){ok++;api.add(100+(j[1].length+j[2].length>2?50:0));api.sfx('ok');}else api.sfx('bad');
+  $('chk').outerHTML='<div class="jb-a '+(good?'ok':'no')+'">'+(good?'✅ Correct':'❌ Correct entry')+': '+j[1].map(function(a){return a+' A/c Dr';}).join(', ')+' / To '+j[2].map(function(a){return a+' A/c';}).join(', ')+'</div><button type="button" class="ag-btn pri" id="nx">'+(k+1<list.length?'Next entry →':'See result')+'</button>';
+  $('nx').onclick=function(){k++;if(k<list.length)draw();else done();};}
+ function done(){clearInterval(timer);api.add(Math.round(t*3*ok/list.length));api.end('<p class="ag-sub">'+ok+' of '+list.length+' entries correct.</p>');}
+ draw();api.info('⏱️ '+t+'s');timer=setInterval(function(){t--;api.info('⏱️ '+t+'s');if(t<=0){clearInterval(timer);api.end('<p class="ag-sub">Time up. '+ok+' entries correct.</p>');}},1000);
+ return function(){clearInterval(timer);};
+}
+
+/* ---------- 7. GST Speed Math ---------- */
+function gstmath(api){
+ var st=api.stage(),t=60,combo=1,q,timer,right=0;
+ function make(){var r=pick([5,18,18,40,3]),m=pick(['add','rem','gst','half']),b=rnd(2,99)*100;
+  if(m==='add')return {q:'₹'+b.toLocaleString('en-IN')+' + '+r+'% GST = ?',a:b*(1+r/100)};
+  if(m==='gst')return {q:'GST at '+r+'% on ₹'+b.toLocaleString('en-IN')+' = ?',a:b*r/100};
+  if(m==='half'&&r!==40&&r!==3)return {q:'CGST on ₹'+b.toLocaleString('en-IN')+' at '+r+'% GST = ?',a:b*r/200};
+  var tot=Math.round(b*(1+r/100));return {q:'₹'+tot.toLocaleString('en-IN')+' includes '+r+'% GST. Price before GST = ?',a:tot/(1+r/100)};}
+ function fmt(x){return '₹'+(Math.round(x*100)/100).toLocaleString('en-IN',{maximumFractionDigits:2});}
+ function next(){q=make();var opts=[q.a,q.a*1.1,q.a*.9,q.a*(Math.random()<.5?1.18:.82)].map(function(x){return Math.round(x*100)/100;});opts=shuffle(opts.filter(function(x,i){return opts.indexOf(x)===i;}));
+  st.innerHTML='<div class="gm"><div class="gm-q">'+q.q+'</div><div class="gm-o">'+opts.map(function(o){return '<button type="button" data-v="'+o+'">'+fmt(o)+'</button>';}).join('')+'</div></div>';}
+ st.addEventListener('click',function(e){var b=e.target.closest('.gm-o button');if(!b)return;if(Math.abs(+b.dataset.v-Math.round(q.a*100)/100)<.01){right++;api.add(10*combo);combo=Math.min(5,combo+1);api.sfx('ok');next();}else{combo=1;api.sfx('bad');b.classList.add('bad');b.disabled=true;}hud();});
+ function hud(){api.info('⏱️ '+t+'s · combo ×'+combo);}
+ next();hud();timer=setInterval(function(){t--;hud();if(t<=5)api.sfx('tick');if(t<=0){clearInterval(timer);api.end('<p class="ag-sub">'+right+' correct answers. Tip: to remove 18% GST, divide by 1.18.</p>');}},1000);
+ return function(){clearInterval(timer);};
+}
+
+/* ---------- 8. Memory Match ---------- */
+var MM=[['ITC','Input Tax Credit'],['TDS','Tax Deducted at Source'],['TCS','Tax Collected at Source'],['IRN','Invoice Reference Number'],['HSN','Harmonized System of Nomenclature'],['SAC','Services Accounting Code'],['GSTIN','GST Identification Number'],['TAN','Tax Deduction Account Number'],['UAN','Universal Account Number'],['RCM','Reverse Charge Mechanism'],['IGST','Integrated GST'],['AIS','Annual Information Statement'],['BRS','Bank Reconciliation Statement'],['LUT','Letter of Undertaking'],['EPF','Employees\' Provident Fund'],['ESI','Employees\' State Insurance'],['CIN','Corporate Identity Number'],['PAN','Permanent Account Number']];
+function memory(api){
+ var st=api.stage(),pairs=shuffle(MM).slice(0,8),cards=[],open=[],moves=0,got=0,sec=0,timer,lock=false;
+ pairs.forEach(function(p,i){cards.push({k:i,t:p[0],s:1});cards.push({k:i,t:p[1],s:0});});cards=shuffle(cards);
+ st.innerHTML='<div class="mm">'+cards.map(function(c,i){return '<button type="button" class="mm-c" data-i="'+i+'" aria-label="Hidden card"><span>'+esc(c.t)+'</span></button>';}).join('')+'</div>';
+ st.querySelector('.mm').addEventListener('click',function(e){var b=e.target.closest('.mm-c');if(!b||lock||b.classList.contains('up'))return;b.classList.add('up');open.push(b);api.sfx('tick');
+  if(open.length===2){moves++;lock=true;var a=cards[+open[0].dataset.i],c=cards[+open[1].dataset.i];
+   if(a.k===c.k){open.forEach(function(x){x.classList.add('got');});open=[];lock=false;got++;api.sfx('ok');if(got===8)win();}
+   else{api.sfx('bad');setTimeout(function(){open.forEach(function(x){x.classList.remove('up');});open=[];lock=false;},800);}
+   hud();}});
+ function hud(){api.info('⏱️ '+sec+'s · moves '+moves);api.setScore(Math.max(0,1200-moves*25-sec*6));}
+ function win(){clearInterval(timer);hud();api.end('<p class="ag-sub">All 8 pairs in '+moves+' moves and '+sec+' seconds.</p>');}
+ hud();timer=setInterval(function(){sec++;hud();},1000);
+ return function(){clearInterval(timer);};
+}
+
+var GAMES={
+ tycoon:{name:'Chai Stall Tycoon',icon:'☕',tag:'Strategy',xp:.4,run:tycoon,desc:'Run a chai stall for 14 days. Set prices, buy stock, survive rain and inspectors, and see your real P&L and balance sheet.',how:'You start with ₹5,000. Each day brings a new event. Choose your price and how much to buy, on cash or credit. Every move is recorded as a journal entry. At the end you get a profit and loss account and a balance sheet. Your score is your closing net worth. Run out of cash and the stall shuts.'},
+ catcher:{name:'Account Catcher',icon:'🧺',tag:'Arcade',xp:1,run:catcher,desc:'Accounts fall from the sky. Drop each one into Asset, Liability, Capital, Income or Expense before it lands.',how:'Tap the right basket (or press keys 1 to 5) before the card reaches the bottom. Every right answer speeds the game up and builds a combo up to ×5. You have 3 lives.'},
+ bankreco:{name:'Bank Reco Detective',icon:'🕵️',tag:'Puzzle',xp:.5,run:bankreco,desc:'Match the cash book with the bank statement, flag what is missing, and finish with a real BRS.',how:'Tap an entry on the left and its match on the right. Some entries appear in only one book, such as bank charges or a cheque not yet presented: flag those with 🚩. You have 120 seconds. Time left becomes bonus points.'},
+ inspector:{name:'Invoice Inspector',icon:'🔍',tag:'Puzzle',xp:.5,run:inspector,desc:'Five GST invoices, each with hidden mistakes. Find wrong totals, wrong tax type and bad GSTINs.',how:'Each invoice has 2 or 3 errors: wrong amounts, IGST used inside a state, a 14-character GSTIN, a missing HSN and more. Tap the wrong fields and submit. Wrong flags cost points. 45 seconds per invoice.'},
+ journal:{name:'Journal Builder',icon:'📒',tag:'Skill',xp:.6,run:journal,desc:'Build real journal entries, including GST entries with CGST, SGST and IGST.',how:'Read the transaction, then tap accounts to put them on the debit or credit side. Some entries have three accounts. Six entries in 150 seconds.'},
+ rush:{name:'Debit or Credit Rush',icon:'⚡',tag:'Speed',xp:1,run:rush,desc:'45 seconds, one decision per card: debit or credit? Build a combo and beat your best.',how:'Each card shows an account and what happened. Press Debit or Credit (or use the arrow keys). Right answers build a combo up to ×5.'},
+ gstmath:{name:'GST Speed Math',icon:'🧮',tag:'Speed',xp:1,run:gstmath,desc:'Add GST, remove GST, find CGST. 60 seconds to answer as many as you can.',how:'Pick the right amount from four choices. Rates include 3%, 5%, 18% and 40%. Wrong answers break your combo.'},
+ memory:{name:'Tax Memory Match',icon:'🧠',tag:'Memory',xp:1,run:memory,desc:'Flip cards and match short forms like ITC, IRN and RCM with their full forms.',how:'Flip two cards at a time to find matching pairs. Fewer moves and less time give a higher score.'}
+};
+function dailyId(){var ids=Object.keys(GAMES),d=new Date(),n=Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return ids[n%ids.length];}
+function drawHub(){var dd=dailyId(),g=GAMES[dd];
+ $('daily').innerHTML='<div><small>🎯 Today\'s challenge · 2× XP</small><b>'+g.icon+' '+g.name+'</b><span>'+g.desc+'</span></div><button type="button" class="ag-btn pri" data-g="'+dd+'">Play now</button>';
+ $('hub').innerHTML=Object.keys(GAMES).map(function(id,i){var g=GAMES[id],b=P.best[id];return '<article class="ag-card'+(i===0?' big':'')+'" data-g="'+id+'"><div class="ag-ct"><span class="ag-ico">'+g.icon+'</span><span class="ag-tag">'+g.tag+'</span></div><h3>'+g.name+'</h3><p>'+g.desc+'</p><div class="ag-cf"><span>'+(b?'🏆 Best '+b.toLocaleString('en-IN'):'Not played yet')+'</span><button type="button" class="ag-btn pri sm" data-g="'+id+'">▶ Play</button></div></article>';}).join('');}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(b&&(b.tagName==='BUTTON'||b.classList.contains('ag-card'))){open(b.dataset.g);}});
+drawMe();drawHub();
+var h=location.hash.slice(1);if(GAMES[h])setTimeout(function(){open(h);},300);
+window.__ag={GAMES:GAMES,open:open,P:P};
+})();
 </script>
+
 </body>
 </html>
