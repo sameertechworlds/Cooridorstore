@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSTR-9 and 9C Reconciliation Tool: FY 2025-26 Free</title>
+<meta name="description" content="Free GSTR-9 and GSTR-9C reconciliation tool: match GSTR-1, 3B, 2B and books month-wise, find tax and interest due, and get 9C tables 5, 7, 9 and 12.">
+<meta name="keywords" content="GSTR-9 reconciliation, GSTR-9C reconciliation tool, GSTR-9 9C format, GSTR-1 vs 3B reconciliation, GSTR-2B vs 3B, GST annual return FY 2025-26, GSTR-9C table 5 7 9 12, GST audit">
+<link rel="canonical" href="https://www.cooridorstore.in/gstr-9-9c-reconciliation">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cooridor Store"><meta property="og:locale" content="en_IN">
+<meta property="og:title" content="GSTR-9 and 9C Reconciliation Tool: FY 2025-26 Free"><meta property="og:description" content="Free GSTR-9 and GSTR-9C reconciliation tool: match GSTR-1, 3B, 2B and books month-wise, find tax and interest due, and get 9C tables 5, 7, 9 and 12."><meta property="og:url" content="https://www.cooridorstore.in/gstr-9-9c-reconciliation">
+<meta property="og:image" content="https://www.cooridorstore.in/og-image.jpg">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="GSTR-9 and 9C Reconciliation Tool: FY 2025-26 Free"><meta name="twitter:description" content="Free GSTR-9 and GSTR-9C reconciliation tool: match GSTR-1, 3B, 2B and books month-wise, find tax and interest due, and get 9C tables 5, 7, 9 and 12.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calc.css">
+<style>:root{--is-pri:var(--pri,#2563eb);--is-acc:var(--acc,#10b981);--is-sur:var(--sur,#fff);--is-line:var(--line,#e2e8f0);--is-txt:var(--txt,#0f172a);--is-soft:var(--soft,#f1f5f9);--is-mut:#64748b;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac}
+[data-theme=dark]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b}
+.is-new{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.is-new span{font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--is-acc) 14%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-acc) 40%,var(--is-line));color:var(--is-txt)}
+.is-lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.is-card{background:var(--is-sur);border:1px solid var(--is-line);border-radius:18px;padding:22px;position:relative}
+.is-card.top:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--is-pri),var(--is-acc))}
+.is-sec{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--is-mut);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.is-sec:first-child{margin-top:0}
+.is-sec:after{content:"";flex:1;height:1px;background:var(--is-line)}
+.is-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.is-f{margin-bottom:12px}
+.is-f label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px;color:var(--is-txt)}
+.is-f input,.is-f select{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:11px 12px;font:inherit;font-size:.95rem}
+.is-f input:focus,.is-f select:focus{outline:none;border-color:var(--is-pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--is-pri) 20%,transparent)}
+.is-f small{display:block;color:var(--is-mut);font-size:.76rem;margin-top:5px;line-height:1.4}
+.is-f .big{font-size:1.15rem;font-weight:700}
+.is-seg{display:flex;gap:6px;flex-wrap:wrap}
+.is-seg button{flex:1;min-width:90px;border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);padding:9px 10px;border-radius:10px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.is-seg button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.is-tg{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--is-line);font-size:.88rem}
+.is-tg span small{display:block;color:var(--is-mut);font-size:.75rem;margin-top:2px}
+.is-sw{position:relative;width:44px;height:24px;flex:none;margin-top:2px}
+.is-sw input{opacity:0;width:0;height:0}
+.is-sw i{position:absolute;inset:0;background:var(--is-line);border-radius:99px;cursor:pointer;transition:.2s}
+.is-sw i:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.is-sw input:checked+i{background:var(--is-pri)}
+.is-sw input:checked+i:before{transform:translateX(20px)}
+.is-adv{margin-top:6px}
+.is-adv summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--is-pri);padding:8px 0}
+.is-res{position:sticky;top:86px}
+.is-lbl{font-size:.85rem;color:var(--is-mut);font-weight:600}
+.is-hero{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;color:var(--is-pri);line-height:1.1;margin:4px 0}
+.is-sub{font-size:.88rem;color:var(--is-mut)}
+.is-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--is-acc) 14%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-acc) 45%,var(--is-line))}
+.is-warn{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.82rem;line-height:1.5;background:color-mix(in srgb,#f59e0b 12%,var(--is-sur));border:1px solid color-mix(in srgb,#f59e0b 45%,var(--is-line))}
+.is-bar{display:flex;gap:2px;height:30px;margin:18px 0 10px;position:relative}
+.is-bar div{height:100%;min-width:3px;cursor:pointer;transition:filter .15s}
+.is-bar div:first-child{border-radius:4px 0 0 4px}
+.is-bar div:last-child{border-radius:0 4px 4px 0}
+.is-bar div:only-child{border-radius:4px}
+.is-bar div:hover{filter:brightness(1.08) saturate(1.1)}
+.is-leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.82rem}
+.is-leg span{display:flex;align-items:center;gap:7px;color:var(--is-txt)}
+.is-leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.is-leg b{margin-left:auto;font-weight:700}
+.is-tip{position:fixed;pointer-events:none;background:var(--is-txt);color:var(--is-sur);font-size:.8rem;font-weight:600;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:90;white-space:nowrap}
+.is-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:14px}
+.is-tbl th{text-align:right;font-size:.74rem;color:var(--is-mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 4px;border-bottom:1px solid var(--is-line)}
+.is-tbl th:first-child{text-align:left}
+.is-tbl td{padding:8px 4px;border-bottom:1px dashed var(--is-line);text-align:right;font-variant-numeric:tabular-nums}
+.is-tbl td:first-child{text-align:left;color:var(--is-txt)}
+.is-tbl tr.h td{font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--is-mut);border-bottom:none;padding-top:14px}
+.is-tbl tr.t td{font-weight:800;border-bottom:1px solid var(--is-line)}
+.is-tbl tr.ih td{font-weight:800;font-size:1rem;color:var(--is-pri);border-bottom:none}
+.is-tbl td.neg{color:#dc2626}
+.is-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.is-cmp div{border:1px solid var(--is-line);border-radius:12px;padding:12px;background:var(--is-soft)}
+.is-cmp div.best{border-color:var(--is-acc);background:color-mix(in srgb,var(--is-acc) 10%,var(--is-sur))}
+.is-cmp b{display:block;font-size:1.1rem;margin-top:4px}
+.is-cmp small{color:var(--is-mut);font-size:.76rem}
+.is-tools{margin-top:22px}
+.is-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.is-tabs button{border:1px solid var(--is-line);background:var(--is-soft);color:var(--is-txt);padding:10px 14px;border-radius:10px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.is-tabs button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.is-pane{display:none}
+.is-pane.on{display:block}
+.is-pane .is-g3{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.is-out{margin-top:6px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--is-pri) 7%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-pri) 30%,var(--is-line));font-size:.92rem;line-height:1.7}
+.is-out b.k{font-size:1.4rem;color:var(--is-pri)}
+.is-work{margin-top:16px}
+.is-work summary{cursor:pointer;font-weight:700;font-size:.88rem}
+.is-work pre{white-space:pre-wrap;font-size:.8rem;line-height:1.6;background:var(--is-soft);border-radius:10px;padding:12px;margin-top:8px;overflow:auto}
+.is-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.is-btn{border:1px solid var(--is-line);background:var(--is-soft);color:var(--is-txt);padding:9px 14px;border-radius:10px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.is-btn:hover{border-color:var(--is-pri)}
+.art details{background:var(--is-sur);border:1px solid var(--is-line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.art summary{font-weight:600;cursor:pointer;color:var(--is-txt)}
+.art details p{margin:8px 0 0}
+.art table{width:100%;border-collapse:collapse;font-size:.88rem}
+.art td,.art th{border-bottom:1px solid var(--is-line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:900px){.is-lay{grid-template-columns:1fr}.is-res{position:static}.is-pane .is-g3{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.is-g2,.is-cmp,.is-leg{grid-template-columns:1fr}.is-hero{font-size:2.1rem}.is-pane .is-g3{grid-template-columns:1fr}}
+
+.r9-dash{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.r9-k{background:var(--is-sur);border:1px solid var(--is-line);border-left:5px solid #94A3B8;border-radius:14px;padding:12px 14px}
+.r9-k small{display:block;font-size:.75rem;color:var(--is-mut);font-weight:600}.r9-k b{display:block;font-size:1.15rem;margin:3px 0}.r9-k span{font-size:.75rem;color:var(--is-mut)}
+.r9-k.ok{border-left-color:#10B981}.r9-k.bad{border-left-color:#DC2626}.r9-k.warn{border-left-color:#F59E0B}
+.r9-card{padding:18px}.r9-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}.r9-top .is-tabs{margin:0}
+.r9-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.r9-pri{background:var(--is-pri)!important;border-color:var(--is-pri)!important;color:#fff!important}.r9-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
+.r9-file{position:relative;overflow:hidden;cursor:pointer}.r9-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.r9-how{background:var(--is-soft);border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.6;margin-top:6px}
+.r9-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border:1px solid var(--is-line);border-radius:12px}
+.r9-g{width:100%;border-collapse:collapse;font-size:.86rem;min-width:760px}
+.r9-g th,.r9-g td{padding:6px 8px;border-bottom:1px solid var(--is-line);text-align:right;white-space:nowrap}
+.r9-g thead th{background:var(--is-soft);font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:var(--is-mut);position:sticky;top:0;white-space:normal;line-height:1.3}
+.r9-g tbody th,.r9-g tfoot th{text-align:left;font-weight:700}
+.r9-g tfoot td,.r9-g tfoot th{font-weight:800;background:var(--is-soft)}
+.r9-i{width:100%;min-width:96px;box-sizing:border-box;border:1px solid transparent;background:transparent;color:var(--is-txt);border-radius:6px;padding:6px 6px;font:inherit;font-size:.86rem;text-align:right}
+.r9-i:hover{border-color:var(--is-line)}.r9-i:focus{outline:none;border-color:var(--is-pri);background:var(--is-sur);box-shadow:0 0 0 3px color-mix(in srgb,var(--is-pri) 18%,transparent)}
+.r9-d{font-weight:700}.r9-d.z{color:#059669}.r9-d.p{color:#DC2626;background:color-mix(in srgb,#DC2626 7%,transparent)}.r9-d.n{color:#B45309;background:color-mix(in srgb,#F59E0B 9%,transparent)}
+.r9-v{min-width:560px}.r9-v td:nth-child(2){text-align:left;white-space:normal}.r9-v th{width:56px}.r9-v td:last-child{width:190px}
+.r9-v tr.hd th,.r9-v tr.hd td{background:color-mix(in srgb,var(--is-pri) 6%,transparent)}.r9-v tr.tot td,.r9-v tr.tot th,.r9-r tr.tot td{font-weight:800;background:var(--is-soft)}
+.r9-sec{margin-bottom:20px}.r9-sec h3{margin:0 0 6px;font-size:1.05rem}
+.r9-paste{display:flex;gap:8px;flex-wrap:wrap}
+.r9-r{min-width:520px}.r9-r td:first-child{text-align:left;white-space:normal}
+.r9-rh{display:flex;justify-content:space-between;gap:10px;background:var(--is-soft);border-radius:12px;padding:12px 14px;font-size:.9rem;margin-bottom:10px}
+#report h3{font-size:1.05rem;margin:18px 0 6px}
+.r9-fl{display:flex;flex-direction:column;gap:8px}.r9-f{display:flex;gap:10px;border:1px solid var(--is-line);border-radius:12px;padding:10px 12px;background:var(--is-sur)}
+.r9-f p{margin:4px 0 0;font-size:.88rem;color:var(--is-mut);line-height:1.5}.r9-f.h{border-left:4px solid #DC2626}.r9-f.m{border-left:4px solid #F59E0B}.r9-f.l{border-left:4px solid #EAB308}.r9-f.ok{border-left:4px solid #10B981}
+.r9-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}.r9-modal[hidden]{display:none}
+.r9-mbox{background:var(--is-sur);color:var(--is-txt);border-radius:16px;padding:20px;max-width:640px;width:100%}.r9-mbox h3{margin:0 0 6px}
+.r9-mbox textarea{width:100%;box-sizing:border-box;border:1px solid var(--is-line);border-radius:10px;padding:10px;font:inherit;font-size:.85rem;font-family:ui-monospace,monospace;background:var(--is-soft);color:var(--is-txt);margin:8px 0 12px}
+.r9-err{color:#DC2626;display:block;margin-top:6px}
+.r9-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0F172A;color:#fff;padding:12px 18px;border-radius:12px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:90vw;text-align:center}.r9-toast.on{opacity:1;transform:translateX(-50%)}
+.is-kw{font-size:.88rem;line-height:1.9;color:var(--is-mut)}
+@media(max-width:1000px){.r9-dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.r9-dash{grid-template-columns:1fr}.r9-card{padding:12px}}
+@media print{body *{visibility:hidden}#report,#report *,#dash,#dash *{visibility:visible}#dash{position:absolute;left:0;top:0;width:100%}#report{position:absolute;left:0;top:200px;width:100%}.r9-tw{overflow:visible;border:none}.r9-g{min-width:0}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.cooridorstore.in/#organization", "name": "Cooridor Store", "url": "https://www.cooridorstore.in/", "logo": {"@type": "ImageObject", "url": "https://www.cooridorstore.in/og-image.jpg"}}, {"@type": "WebSite", "@id": "https://www.cooridorstore.in/#website", "url": "https://www.cooridorstore.in/", "name": "Cooridor Store", "inLanguage": "en-IN", "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "WebPage", "@id": "https://www.cooridorstore.in/gstr-9-9c-reconciliation#webpage", "url": "https://www.cooridorstore.in/gstr-9-9c-reconciliation", "name": "GSTR-9 and GSTR-9C Reconciliation Tool", "inLanguage": "en-IN", "isPartOf": {"@id": "https://www.cooridorstore.in/#website"}, "datePublished": "2026-12-02", "dateModified": "2026-12-02", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.cooridorstore.in/"}, {"@type": "ListItem", "position": 2, "name": "GSTR-9 and 9C Reconciliation", "item": "https://www.cooridorstore.in/gstr-9-9c-reconciliation"}]}}, {"@type": "SoftwareApplication", "name": "GSTR-9 and GSTR-9C Reconciliation Tool", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://www.cooridorstore.in/gstr-9-9c-reconciliation", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "HowTo", "name": "How to reconcile GSTR-9 and GSTR-9C", "step": [{"@type": "HowToStep", "name": "Enter sales", "text": "Enter month-wise taxable value and tax from GSTR-1, GSTR-3B and books."}, {"@type": "HowToStep", "name": "Enter ITC", "text": "Enter month-wise ITC from GSTR-2B, GSTR-3B Tables 4A and 4B, and books."}, {"@type": "HowToStep", "name": "Enter tax paid", "text": "Enter head-wise tax payable and paid."}, {"@type": "HowToStep", "name": "Fill GSTR-9C", "text": "Enter audited turnover, adjustments, rate-wise turnover and ITC as per books."}, {"@type": "HowToStep", "name": "Review the report", "text": "See mismatches, tax and interest to pay, and GSTR-9C tables 5, 7, 9 and 12."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the due date for GSTR-9 and GSTR-9C for FY 2025-26?", "acceptedAnswer": {"@type": "Answer", "text": "31 December 2026, unless the government extends it."}}, {"@type": "Question", "name": "Is GSTR-9 mandatory if turnover is below ₹2 crore?", "acceptedAnswer": {"@type": "Answer", "text": "No. Filing GSTR-9 is optional for taxpayers with aggregate turnover up to ₹2 crore."}}, {"@type": "Question", "name": "Who has to file GSTR-9C?", "acceptedAnswer": {"@type": "Answer", "text": "Taxpayers whose aggregate turnover is above ₹5 crore. GSTR-9C is self-certified by the taxpayer; a CA or CMA certificate is no longer required."}}, {"@type": "Question", "name": "Which GSTR-9C tables are mandatory?", "acceptedAnswer": {"@type": "Answer", "text": "Tables 5, 7, 9 and 12. Tables 6, 8, 10 and 13, which give reasons, are filled only if there is an unreconciled difference."}}, {"@type": "Question", "name": "How do I pay extra tax found while preparing GSTR-9?", "acceptedAnswer": {"@type": "Answer", "text": "Pay it through Form DRC-03 on the GST portal with interest, and report it in GSTR-9 Table 14 and GSTR-9C Table 11 as applicable."}}, {"@type": "Question", "name": "Can GSTR-9 be revised after filing?", "acceptedAnswer": {"@type": "Answer", "text": "No. GSTR-9 cannot be revised, which is why reconciling before filing is important."}}, {"@type": "Question", "name": "How do I enter data quickly in this tool?", "acceptedAnswer": {"@type": "Answer", "text": "Copy 12 rows (April to March) from your Excel working and use \"Paste from Excel\" on the sales and ITC tabs. You can also download a blank template, fill it and paste it back."}}, {"@type": "Question", "name": "Is my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tool runs in your browser. Figures are saved only on your device, and you can download a backup file and restore it later or on another computer."}}]}]}</script>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container page">
+ <div class="crumb"><a href="index.html">Home</a> › <span data-en="GSTR-9 and 9C Reconciliation" data-hi="GSTR-9 और 9C रिकंसिलिएशन">GSTR-9 and 9C Reconciliation</span></div>
+ <div class="ph">
+  <h1 data-en="GSTR-9 and GSTR-9C Reconciliation Tool" data-hi="GSTR-9 और GSTR-9C रिकंसिलिएशन टूल">GSTR-9 and GSTR-9C Reconciliation Tool</h1>
+  <p data-en="Feed month-wise GSTR-1, GSTR-3B, GSTR-2B and books figures once. Get every mismatch, the extra tax and interest to pay, and ready GSTR-9 and GSTR-9C tables 5, 7, 9 and 12 before you file." data-hi="GSTR-1, GSTR-3B, GSTR-2B और बुक्स के महीनेवार आंकड़े एक बार भरें। हर मिसमैच, देय टैक्स और ब्याज, और GSTR-9 व GSTR-9C की टेबल 5, 7, 9 और 12 फाइल करने से पहले तैयार पाएं।">Feed month-wise GSTR-1, GSTR-3B, GSTR-2B and books figures once. Get every mismatch, the extra tax and interest to pay, and ready GSTR-9 and GSTR-9C tables 5, 7, 9 and 12 before you file.</p>
+  <div class="is-new"><span>✅ GSTR-1 vs 3B vs books</span><span>✅ GSTR-2B vs 3B ITC</span><span>✅ Interest at 18%</span><span>✅ 9C tables 5, 7, 9, 12</span><span>✅ Paste from Excel</span><span>✅ Saved on your device</span></div>
+ </div>
+
+ <div class="r9-dash" id="dash"></div>
+
+ <div class="is-card r9-card">
+  <div class="r9-top">
+   <div class="is-tabs" id="tabs">
+    <button type="button" data-p="basic" class="on">1. Basic details</button>
+    <button type="button" data-p="sales">2. Sales: GSTR-1 vs 3B</button>
+    <button type="button" data-p="itc">3. ITC: GSTR-2B vs 3B</button>
+    <button type="button" data-p="tax">4. Tax paid</button>
+    <button type="button" data-p="c9">5. GSTR-9C</button>
+    <button type="button" data-p="rep">6. Report</button>
+   </div>
+   <div class="r9-acts"><button type="button" class="is-btn" id="sample">📂 Load sample data</button><button type="button" class="is-btn" id="clear">🗑️ Clear all</button></div>
+  </div>
+
+  <div class="is-pane on" data-p="basic">
+   <div class="is-g2">
+    <div class="is-f"><label for="gstin">GSTIN</label><input id="gstin" maxlength="15" placeholder="05ABCDE1234F1Z5" autocomplete="off"><small id="gstinMsg"></small></div>
+    <div class="is-f"><label for="lname">Legal name</label><input id="lname" maxlength="80" placeholder="Business name"></div>
+    <div class="is-f"><label for="fy">Financial year</label><select id="fy"><option value="2025">FY 2025-26 (due 31 December 2026)</option><option value="2024">FY 2024-25</option></select></div>
+    <div class="is-f"><label for="aato">Aggregate turnover for the year, ₹</label><input id="aato" inputmode="decimal" placeholder="All GSTINs on the same PAN"><small id="aatoMsg"></small></div>
+    <div class="is-f"><label for="payd">Date you will pay any shortfall</label><input id="payd" type="date"><small>Used to estimate interest at 18% a year</small></div>
+   </div>
+   <div class="r9-how"><b>How to use:</b> fill tabs 2 to 5 from your returns and books. Every box accepts plain numbers. To save typing, copy 12 rows from Excel (April to March) and use <b>Paste from Excel</b> on each tab. Your data stays in this browser and is saved automatically.</div>
+  </div>
+
+  <div class="is-pane" data-p="sales">
+   <p class="is-sub">Taxable value and total tax (IGST + CGST + SGST + cess) for each month, net of credit and debit notes. GSTR-1: Tables 4 to 11. GSTR-3B: Table 3.1(a) and (b). Books: sales register.</p>
+   <div class="r9-tw"><table class="r9-g" id="gSales"></table></div>
+   <div class="r9-paste"><button type="button" class="is-btn" data-paste="sales">📋 Paste from Excel</button><button type="button" class="is-btn" data-tpl="sales">⬇️ Download template</button></div>
+  </div>
+
+  <div class="is-pane" data-p="itc">
+   <p class="is-sub">Total ITC for each month. GSTR-2B: ITC available. GSTR-3B: Table 4A (availed) and Table 4B (reversed). Books: ITC ledger.</p>
+   <div class="r9-tw"><table class="r9-g" id="gItc"></table></div>
+   <div class="r9-paste"><button type="button" class="is-btn" data-paste="itc">📋 Paste from Excel</button><button type="button" class="is-btn" data-tpl="itc">⬇️ Download template</button></div>
+  </div>
+
+  <div class="is-pane" data-p="tax">
+   <p class="is-sub">Annual totals by tax head. Payable as per books, payable as per GSTR-3B, and how it was paid (from GSTR-3B Table 6.1).</p>
+   <div class="r9-tw"><table class="r9-g" id="gTax"></table></div>
+  </div>
+
+  <div class="is-pane" data-p="c9">
+   <div class="r9-sec"><h3>Table 5: Reconciliation of gross turnover</h3><div class="r9-tw"><table class="r9-g r9-v" id="t5"></table></div><button type="button" class="is-btn" id="fill5Q">⚡ Fill 5Q from your sales data</button></div>
+   <div class="r9-sec"><h3>Table 7: Reconciliation of taxable turnover</h3><div class="r9-tw"><table class="r9-g r9-v" id="t7"></table></div></div>
+   <div class="r9-sec"><h3>Table 9: Rate-wise liability</h3><p class="is-sub">Taxable value at each rate as per books and as declared in GSTR-9. FY 2025-26 has 12% and 28% up to 21 September 2025 and 40% from 22 September 2025.</p><div class="r9-tw"><table class="r9-g" id="t9"></table></div></div>
+   <div class="r9-sec"><h3>Table 12: Reconciliation of net ITC</h3><div class="r9-tw"><table class="r9-g r9-v" id="t12"></table></div></div>
+  </div>
+
+  <div class="is-pane" data-p="rep">
+   <div class="r9-acts" style="margin-bottom:12px"><button type="button" class="is-btn r9-pri" id="prt">🖨️ Print / save PDF</button><button type="button" class="is-btn" id="csv">⬇️ Download report (Excel CSV)</button><button type="button" class="is-btn r9-wa" id="wa">WhatsApp summary</button><button type="button" class="is-btn" id="json">💾 Backup data</button><label class="is-btn r9-file">📥 Restore backup<input type="file" id="jsonIn" accept=".json,application/json"></label></div>
+   <div id="report"></div>
+  </div>
+ </div>
+
+ <div class="r9-modal" id="pm" hidden><div class="r9-mbox"><h3 id="pmT">Paste from Excel</h3><p class="is-sub" id="pmH"></p><textarea id="pmX" rows="10" placeholder="Copy 12 rows from Excel and paste here"></textarea><div class="r9-acts"><button type="button" class="is-btn r9-pri" id="pmOk">Fill the table</button><button type="button" class="is-btn" id="pmNo">Cancel</button></div><small id="pmE" class="r9-err"></small></div></div>
+ <div class="ag-toast r9-toast" id="toast" role="status"></div>
+
+ <article class="art">
+  <h2>What are GSTR-9 and GSTR-9C?</h2>
+  <p><b>GSTR-9</b> is the GST annual return. It summarises everything you reported during the year in GSTR-1 (sales) and GSTR-3B (tax paid and ITC claimed), and gives a last chance to report what was missed. <b>GSTR-9C</b> is the reconciliation statement: it matches the turnover, tax and ITC in your audited financial statements with what you declared in GSTR-9, and explains every difference.</p>
+  <p>This free GSTR-9 and 9C reconciliation tool does the matching that usually takes days in Excel. Enter month-wise figures from GSTR-1, GSTR-3B, GSTR-2B and your books, and it shows each mismatch, the tax and interest you may owe, and ready figures for GSTR-9C Tables 5, 7, 9 and 12.</p>
+
+  <h2>Who has to file GSTR-9 and GSTR-9C?</h2>
+  <table><thead><tr><th>Aggregate turnover in the year</th><th>GSTR-9</th><th>GSTR-9C</th></tr></thead><tbody>
+   <tr><td>Up to ₹2 crore</td><td>Optional (exempt)</td><td>Not required</td></tr>
+   <tr><td>Above ₹2 crore up to ₹5 crore</td><td>Mandatory</td><td>Not required</td></tr>
+   <tr><td>Above ₹5 crore</td><td>Mandatory</td><td>Mandatory, self-certified</td></tr></tbody></table>
+  <p>The due date is <b>31 December</b> after the end of the financial year, so FY 2025-26 returns are due by 31 December 2026. GSTR-9 opens on the portal only after every GSTR-1 and GSTR-3B of the year has been filed.</p>
+
+  <h2>What changed from FY 2024-25?</h2>
+  <ul>
+   <li><b>ITC tables now follow GSTR-2B</b> instead of GSTR-2A, and figures in Tables 4, 5, 6, 8 and 9 are auto-filled from returns already filed.</li>
+   <li><b>New Table 6A1 and 6A2</b> separate ITC of the previous year that was claimed in this year, so 6A2 shows only this year's ITC.</li>
+   <li><b>Tables 12 and 13</b> now capture ITC of the year reversed or claimed in the next year.</li>
+   <li>In GSTR-9C, Tables 5, 7, 9 and 12 are mandatory. The tables that give reasons (6, 8, 10 and 13) are filled only when there is an unreconciled difference.</li>
+  </ul>
+  <p>For FY 2025-26 there is one more wrinkle: GST rates changed on 22 September 2025, so the rate-wise Table 9 of GSTR-9C will usually show 12% and 28% for the first half of the year and 5%, 18% and 40% after that.</p>
+
+  <h2>Which reconciliations should you do before filing?</h2>
+  <table><thead><tr><th>Reconciliation</th><th>Why it matters</th><th>Where it goes</th></tr></thead><tbody>
+   <tr><td>GSTR-1 vs GSTR-3B tax, month by month</td><td>Tax declared in GSTR-1 but not paid in 3B is a short payment. It triggers DRC-01B notices.</td><td>GSTR-9 Table 4 vs Table 9</td></tr>
+   <tr><td>GSTR-2B vs GSTR-3B ITC</td><td>ITC claimed above 2B must be explained or reversed. It triggers DRC-01C notices.</td><td>GSTR-9 Table 8A to 8D</td></tr>
+   <tr><td>Books vs returns (sales and ITC)</td><td>Sales or ITC in books but not in returns means tax to pay or credit to check.</td><td>GSTR-9 Tables 10 to 13</td></tr>
+   <tr><td>Audited turnover vs GSTR-9 turnover</td><td>Unbilled revenue, advances and credit notes cause timing differences.</td><td>GSTR-9C Table 5</td></tr>
+   <tr><td>Taxable turnover and rate-wise tax</td><td>Wrong rates or missed taxable sales show up here.</td><td>GSTR-9C Tables 7 and 9</td></tr>
+   <tr><td>ITC in books vs ITC in GSTR-9</td><td>Shows ITC claimed without books support, or credit not yet claimed.</td><td>GSTR-9C Table 12</td></tr></tbody></table>
+
+  <h2>How do GSTR-9C Tables 5, 7, 9 and 12 work?</h2>
+  <h3>Table 5: Gross turnover</h3>
+  <p>Starts with turnover in the audited financial statements (5A), adds or subtracts timing and valuation items such as unbilled revenue, unadjusted advances, deemed supplies and credit notes, and arrives at the adjusted turnover (5P). This is compared with the turnover declared in GSTR-9 (5Q); the gap is 5R, which must be explained in Table 6.</p>
+  <h3>Table 7: Taxable turnover</h3>
+  <p>From the adjusted turnover it removes exempt, nil-rated and non-GST supplies, zero-rated supplies made without tax, and supplies taxed under reverse charge. The result (7E) is compared with taxable turnover in GSTR-9 (7F). Any gap (7G) is explained in Table 8.</p>
+  <h3>Table 9: Rate-wise tax</h3>
+  <p>Shows taxable value and tax at each rate as per books, against the tax declared in GSTR-9. A shortfall here usually means tax is payable, reported in Table 11.</p>
+  <h3>Table 12: Net ITC</h3>
+  <p>Takes ITC as per books, adjusts for credit booked in one year and claimed in another, and compares it with net ITC in GSTR-9 Table 7J. The gap (12F) is explained in Table 13.</p>
+
+  <h2>Common mismatches and how to fix them</h2>
+  <table><thead><tr><th>Mismatch</th><th>Usual reason</th><th>Fix</th></tr></thead><tbody>
+   <tr><td>GSTR-1 tax more than GSTR-3B</td><td>Invoices added to GSTR-1 late, or 3B filed with lower figures</td><td>Pay through DRC-03 with interest at 18% a year</td></tr>
+   <tr><td>GSTR-3B tax more than GSTR-1</td><td>Invoices missed in GSTR-1, or tax paid twice</td><td>Report missed invoices in GSTR-9; claim refund of a genuine excess</td></tr>
+   <tr><td>3B ITC more than 2B</td><td>Supplier filed late, or ITC claimed on provisional basis</td><td>Check later 2Bs; otherwise reverse through DRC-03 with interest</td></tr>
+   <tr><td>2B ITC more than 3B</td><td>ITC not claimed, or ineligible credit</td><td>Claim by 30 November of the next year; report ineligible credit in Table 8E/8F</td></tr>
+   <tr><td>Books turnover more than GSTR-9</td><td>Sales not reported, wrong period, or non-GST income in sales</td><td>Pay tax on taxable sales; explain timing differences in 9C Table 6</td></tr>
+   <tr><td>Wrong tax head (IGST instead of CGST + SGST)</td><td>Place of supply error</td><td>Pay under the correct head and claim refund of the wrong one</td></tr></tbody></table>
+
+  <h2>What happens if you file late?</h2>
+  <p>A late fee applies for each day of delay in filing GSTR-9, with a cap linked to turnover: smaller taxpayers pay a lower daily fee and a lower cap. Interest at 18% a year applies separately on any tax paid late. Filing GSTR-9 also closes the window to claim pending ITC for the year, so claim eligible credit before you file.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details><summary>What is the due date for GSTR-9 and GSTR-9C for FY 2025-26?</summary><p>31 December 2026, unless the government extends it.</p></details>
+  <details><summary>Is GSTR-9 mandatory if turnover is below ₹2 crore?</summary><p>No. Filing GSTR-9 is optional for taxpayers with aggregate turnover up to ₹2 crore.</p></details>
+  <details><summary>Who has to file GSTR-9C?</summary><p>Taxpayers whose aggregate turnover is above ₹5 crore. GSTR-9C is self-certified by the taxpayer; a CA or CMA certificate is no longer required.</p></details>
+  <details><summary>Which GSTR-9C tables are mandatory?</summary><p>Tables 5, 7, 9 and 12. Tables 6, 8, 10 and 13, which give reasons, are filled only if there is an unreconciled difference.</p></details>
+  <details><summary>How do I pay extra tax found while preparing GSTR-9?</summary><p>Pay it through Form DRC-03 on the GST portal with interest, and report it in GSTR-9 Table 14 and GSTR-9C Table 11 as applicable.</p></details>
+  <details><summary>Can GSTR-9 be revised after filing?</summary><p>No. GSTR-9 cannot be revised, which is why reconciling before filing is important.</p></details>
+  <details><summary>How do I enter data quickly in this tool?</summary><p>Copy 12 rows (April to March) from your Excel working and use "Paste from Excel" on the sales and ITC tabs. You can also download a blank template, fill it and paste it back.</p></details>
+  <details><summary>Is my data safe?</summary><p>Yes. The tool runs in your browser. Figures are saved only on your device, and you can download a backup file and restore it later or on another computer.</p></details>
+
+  <section class="sources">
+   <h2>Which official websites should I check?</h2>
+   <ul>
+    <li><a href="https://www.gst.gov.in/" target="_blank" rel="noopener">GST Portal</a>: file GSTR-9 and GSTR-9C, download GSTR-2B</li>
+    <li><a href="https://tutorial.gst.gov.in/userguide/returns/index.htm" target="_blank" rel="noopener">GST Portal user guide: returns</a></li>
+    <li><a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener">CBIC GST: notifications and rules</a></li>
+    <li><a href="https://cbic-gst.gov.in/gst-acts.html" target="_blank" rel="noopener">CBIC: CGST Act, section 44 (annual return)</a></li>
+   </ul>
+  </section>
+
+  <h2>Guides from our blog</h2>
+  <div class="related">
+   <a href="blog.html#gstr-9-annual-return-fy-2025-26">GSTR-9 and GSTR-9C for FY 2025-26: due 31 December 2026</a>
+   <a href="blog.html#itc-deadline-30-november-2026">Last date to claim ITC for FY 2025-26</a>
+   <a href="blog.html#how-to-reply-gst-notice">How to reply to a GST notice: ASMT-10, DRC-01B, DRC-01C</a>
+   <a href="gst-rates-2026.html">GST rates 2026: 5%, 18% and 40%</a>
+   <a href="blog.html">All guides on the blog →</a>
+  </div>
+
+  <h2>Which other tools can help?</h2>
+  <div class="related">
+   <a href="gstr-2b-reconciliation.html">GSTR-2B Reconciliation</a>
+   <a href="gstr-1-einvoice-reconciliation.html">GSTR-1 vs E-invoice Reconciliation</a>
+   <a href="gst-notice-reply.html">GST Notice Reply Generator</a>
+   <a href="gst-late-fee-calculator.html">GST Late Fee and Interest Calculator</a>
+   <a href="gst-calculator.html">GST Calculator</a>
+   <a href="bank-reconciliation.html">Bank Reconciliation</a>
+  </div>
+
+  <h2>Popular searches</h2>
+  <p class="is-kw">GSTR-9 reconciliation · GSTR-9C reconciliation tool · GSTR-9 and 9C format · GSTR-9C table 5 7 9 12 · GSTR-1 vs GSTR-3B reconciliation · GSTR-2B vs 3B reconciliation · GST annual return FY 2025-26 · GSTR-9 due date 31 December 2026 · GSTR-9 Excel utility · GSTR-9C self certification · DRC-01B reply · DRC-01C ITC mismatch · GST turnover reconciliation · ITC reconciliation with books · GSTR-9 table 8A 8D · GST audit checklist</p>
+ </article>
+</main>
+<div id="site-footer"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+function num(v){if(v==null)return 0;var s=String(v).replace(/[,₹\s]/g,'');if(/^\(.*\)$/.test(s))s='-'+s.slice(1,-1);var x=parseFloat(s);return isFinite(x)?x:0;}
+function r2(x){return Math.round((x+Number.EPSILON)*100)/100;}
+function inr(x){var n=Math.round(x);return (n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var KEY='cs_gstr9_reco_v1',TOL=100;
+var MON=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+var SC=[['g1t','GSTR-1 taxable'],['g1x','GSTR-1 tax'],['b3t','GSTR-3B taxable'],['b3x','GSTR-3B tax'],['bkt','Books taxable'],['bkx','Books tax']];
+var IC=[['b2','GSTR-2B ITC'],['a3','3B ITC availed (4A)'],['r3','3B ITC reversed (4B)'],['bk','Books ITC']];
+var HEADS=['IGST','CGST','SGST/UTGST','Cess'],HC=[['bk','Payable as per books'],['pay','Payable as per GSTR-3B'],['cash','Paid in cash'],['itc','Paid through ITC']];
+var ADJ=[['ub0','Unbilled revenue at the beginning of the year',1],['ua1','Unadjusted advances at the end of the year',1],['ds','Deemed supply under Schedule I',1],['cnA','Credit notes issued after year end but shown in the annual return',-1],['td','Trade discounts in books but not allowed under GST',1],['comp','Turnover while under the composition scheme',-1],['s15','Adjustments under section 15 (valuation)',1],['ub1','Unbilled revenue at the end of the year',-1],['ua0','Unadjusted advances at the beginning of the year',-1],['cnB','Credit notes in books but not allowed under GST',1],['sez','Supplies by SEZ units to DTA units',-1],['fx','Foreign exchange fluctuation adjustments',1],['oth','Other adjustments (+ or −)',1]];
+var RATES=['0.25','3','5','12','18','28','40'];
+function blank(){var s={gstin:'',lname:'',fy:'2025',aato:'',payd:'',sales:[],itc:[],tax:{},t5:{afs:'',q:''},t7:{ex:'',zr:'',rc:''},t9:{},t12:{afs:'',pr:'',nx:''}};
+ for(var i=0;i<12;i++){var a={},b={};SC.forEach(function(c){a[c[0]]='';});IC.forEach(function(c){b[c[0]]='';});s.sales.push(a);s.itc.push(b);}
+ HEADS.forEach(function(h){s.tax[h]={};HC.forEach(function(c){s.tax[h][c[0]]='';});});ADJ.forEach(function(a){s.t5[a[0]]='';});RATES.forEach(function(r){s.t9[r]={bk:'',gr:''};});s.t9.rcm={bk:'',gr:''};return s;}
+var S=blank();
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.sales&&sv.sales.length===12){var b=blank();for(var k in b){if(sv[k]!==undefined)b[k]=sv[k];}S=b;}}catch(e){}
+var st;function flush(){clearTimeout(st);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}function save(){clearTimeout(st);st=setTimeout(flush,300);}window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush();});
+function monLabel(i){var y=+S.fy+(i>=9?1:0);return MON[i]+' '+String(y).slice(2);}
+function fyLabel(){return 'FY '+S.fy+'-'+String(+S.fy+1).slice(2);}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+var tt;function toast(m){var t=$('toast');t.innerHTML=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},2600);}
+function inp(path,val,cls){return '<input class="r9-i'+(cls?' '+cls:'')+'" data-p="'+path+'" inputmode="decimal" value="'+esc(val)+'" autocomplete="off">';}
+function dcell(v){var c=Math.abs(v)<=TOL?'z':v>0?'p':'n';return '<td class="r9-d '+c+'">'+(Math.abs(v)<=TOL?'✓':inr(v))+'</td>';}
+
+/* ---------- grids ---------- */
+function drawSales(){var h='<thead><tr><th>Month</th>'+SC.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'<th>Tax: GSTR-1 − 3B</th><th>Tax: books − 3B</th></tr></thead><tbody>';
+ S.sales.forEach(function(r,i){h+='<tr><th>'+monLabel(i)+'</th>'+SC.map(function(c){return '<td>'+inp('sales.'+i+'.'+c[0],r[c[0]])+'</td>';}).join('')+'<td class="r9-d" data-c="s1'+i+'"></td><td class="r9-d" data-c="s2'+i+'"></td></tr>';});
+ h+='</tbody><tfoot><tr><th>Total</th>'+SC.map(function(c){return '<td data-c="st'+c[0]+'"></td>';}).join('')+'<td class="r9-d" data-c="s1t"></td><td class="r9-d" data-c="s2t"></td></tr></tfoot>';$('gSales').innerHTML=h;}
+function drawItc(){var h='<thead><tr><th>Month</th>'+IC.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'<th>Net ITC in 3B</th><th>3B availed − 2B</th><th>Books − net 3B</th></tr></thead><tbody>';
+ S.itc.forEach(function(r,i){h+='<tr><th>'+monLabel(i)+'</th>'+IC.map(function(c){return '<td>'+inp('itc.'+i+'.'+c[0],r[c[0]])+'</td>';}).join('')+'<td data-c="in'+i+'"></td><td class="r9-d" data-c="i1'+i+'"></td><td class="r9-d" data-c="i2'+i+'"></td></tr>';});
+ h+='</tbody><tfoot><tr><th>Total</th>'+IC.map(function(c){return '<td data-c="it'+c[0]+'"></td>';}).join('')+'<td data-c="int"></td><td class="r9-d" data-c="i1t"></td><td class="r9-d" data-c="i2t"></td></tr></tfoot>';$('gItc').innerHTML=h;}
+function drawTax(){var h='<thead><tr><th>Tax head</th>'+HC.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'<th>Books − 3B payable</th><th>Unpaid (payable − paid)</th></tr></thead><tbody>';
+ HEADS.forEach(function(hd){h+='<tr><th>'+hd+'</th>'+HC.map(function(c){return '<td>'+inp('tax.'+hd+'.'+c[0],S.tax[hd][c[0]])+'</td>';}).join('')+'<td class="r9-d" data-c="x1'+hd+'"></td><td class="r9-d" data-c="x2'+hd+'"></td></tr>';});
+ h+='</tbody><tfoot><tr><th>Total</th>'+HC.map(function(c){return '<td data-c="xt'+c[0]+'"></td>';}).join('')+'<td class="r9-d" data-c="x1t"></td><td class="r9-d" data-c="x2t"></td></tr></tfoot>';$('gTax').innerHTML=h;}
+function drawT5(){var h='<tbody><tr class="hd"><th>5A</th><td>Turnover (including exports) as per audited financial statements for this GSTIN</td><td>'+inp('t5.afs',S.t5.afs)+'</td></tr>';
+ ADJ.forEach(function(a){h+='<tr><th>'+(a[2]>0?'Add':'Less')+'</th><td>'+a[1]+'</td><td>'+inp('t5.'+a[0],S.t5[a[0]])+'</td></tr>';});
+ h+='<tr class="tot"><th>5P</th><td>Annual turnover after adjustments</td><td data-c="t5p"></td></tr><tr class="hd"><th>5Q</th><td>Turnover as declared in GSTR-9 (Table 5N + 10 − 11)</td><td>'+inp('t5.q',S.t5.q)+'</td></tr><tr class="tot"><th>5R</th><td>Unreconciled turnover (5P − 5Q)</td><td class="r9-d" data-c="t5r"></td></tr></tbody>';$('t5').innerHTML=h;}
+function drawT7(){$('t7').innerHTML='<tbody><tr class="tot"><th>7A</th><td>Annual turnover after adjustments (from 5P)</td><td data-c="t7a"></td></tr><tr><th>7B</th><td>Exempt, nil rated, non-GST and no-supply turnover</td><td>'+inp('t7.ex',S.t7.ex)+'</td></tr><tr><th>7C</th><td>Zero-rated supplies without payment of tax</td><td>'+inp('t7.zr',S.t7.zr)+'</td></tr><tr><th>7D</th><td>Supplies on which the recipient pays tax under reverse charge</td><td>'+inp('t7.rc',S.t7.rc)+'</td></tr><tr class="tot"><th>7E</th><td>Taxable turnover as per adjustments (A − B − C − D)</td><td data-c="t7e"></td></tr><tr><th>7F</th><td>Taxable turnover as per liability declared in GSTR-9 (from GSTR-1 total)</td><td data-c="t7f"></td></tr><tr class="tot"><th>7G</th><td>Unreconciled taxable turnover (E − F)</td><td class="r9-d" data-c="t7g"></td></tr></tbody>';}
+function drawT9(){var h='<thead><tr><th>Rate</th><th>Taxable value as per books</th><th>Tax as per books</th><th>Taxable value in GSTR-9</th><th>Tax in GSTR-9</th><th>Tax difference</th></tr></thead><tbody>';
+ RATES.concat(['rcm']).forEach(function(r){h+='<tr><th>'+(r==='rcm'?'Reverse charge (tax paid by you)':r+'%')+'</th><td>'+inp('t9.'+r+'.bk',S.t9[r].bk)+'</td><td data-c="t9b'+r+'"></td><td>'+inp('t9.'+r+'.gr',S.t9[r].gr)+'</td><td data-c="t9g'+r+'"></td><td class="r9-d" data-c="t9d'+r+'"></td></tr>';});
+ h+='</tbody><tfoot><tr><th>Total</th><td data-c="t9tb"></td><td data-c="t9tx"></td><td data-c="t9tg"></td><td data-c="t9ty"></td><td class="r9-d" data-c="t9td"></td></tr></tfoot>';$('t9').innerHTML=h;}
+function drawT12(){$('t12').innerHTML='<tbody><tr class="hd"><th>12A</th><td>ITC availed as per audited financial statements</td><td>'+inp('t12.afs',S.t12.afs)+'</td></tr><tr><th>Add</th><td>ITC booked in earlier years, claimed this year</td><td>'+inp('t12.pr',S.t12.pr)+'</td></tr><tr><th>Less</th><td>ITC booked this year, to be claimed in later years</td><td>'+inp('t12.nx',S.t12.nx)+'</td></tr><tr class="tot"><th>12D</th><td>ITC as per books after adjustments</td><td data-c="t12d"></td></tr><tr><th>12E</th><td>Net ITC claimed in GSTR-9 (Table 7J = 3B availed − reversed)</td><td data-c="t12e"></td></tr><tr class="tot"><th>12F</th><td>Unreconciled ITC (D − E)</td><td class="r9-d" data-c="t12f"></td></tr></tbody>';}
+function drawAll(){$('gstin').value=S.gstin;$('lname').value=S.lname;$('fy').value=S.fy;$('aato').value=S.aato;$('payd').value=S.payd||today();drawSales();drawItc();drawTax();drawT5();drawT7();drawT9();drawT12();calc();}
+
+/* ---------- calculation ---------- */
+function setc(id,html,cls){var el=document.querySelector('[data-c="'+id+'"]');if(!el)return;if(cls!==undefined){el.className='r9-d '+cls;}el.innerHTML=html;}
+function dset(id,v){var c=Math.abs(v)<=TOL?'z':v>0?'p':'n';setc(id,Math.abs(v)<=TOL?'✓':inr(v),c);}
+function days(a,b){return Math.max(0,Math.round((b-a)/864e5));}
+function C(){var R={sm:[],it:[],tot:{},itot:{},xt:{},fy:+S.fy};var pay=new Date((S.payd||today())+'T00:00:00');if(isNaN(pay))pay=new Date();
+ SC.forEach(function(c){R.tot[c[0]]=0;});IC.forEach(function(c){R.itot[c[0]]=0;});
+ var intS=0,intI=0,shortS=0,excI=0;
+ S.sales.forEach(function(r,i){var v={};SC.forEach(function(c){v[c[0]]=num(r[c[0]]);R.tot[c[0]]+=v[c[0]];});v.d1=v.g1x-v.b3x;v.d2=v.bkx-v.b3x;
+  var due=new Date(+S.fy+(i>=9?1:0),(i+4)%12,20);if(i===11)due=new Date(+S.fy+1,3,20);
+  var sh=Math.max(0,Math.max(v.g1x,v.bkx)-v.b3x);v.short=sh>TOL?sh:0;v.int=v.short*.18*days(due,pay)/365;intS+=v.int;shortS+=v.short;R.sm.push(v);});
+ S.itc.forEach(function(r,i){var v={};IC.forEach(function(c){v[c[0]]=num(r[c[0]]);R.itot[c[0]]+=v[c[0]];});v.net=v.a3-v.r3;v.d1=v.a3-v.b2;v.d2=v.bk-v.net;
+  var due=new Date(+S.fy+(i>=9?1:0),(i+4)%12,20);if(i===11)due=new Date(+S.fy+1,3,20);var ex=Math.max(0,v.net-v.b2);v.exc=ex>TOL?ex:0;v.int=v.exc*.18*days(due,pay)/365;intI+=v.int;excI+=v.exc;R.it.push(v);});
+ R.itot.net=R.itot.a3-R.itot.r3;R.sd1=R.tot.g1x-R.tot.b3x;R.sd2=R.tot.bkx-R.tot.b3x;R.std=R.tot.g1t-R.tot.b3t;R.id1=R.itot.a3-R.itot.b2;R.id2=R.itot.bk-R.itot.net;
+ HC.forEach(function(c){R.xt[c[0]]=0;});R.xh={};HEADS.forEach(function(h){var v={};HC.forEach(function(c){v[c[0]]=num(S.tax[h][c[0]]);R.xt[c[0]]+=v[c[0]];});v.d1=v.bk-v.pay;v.d2=v.pay-v.cash-v.itc;R.xh[h]=v;});
+ R.x1=R.xt.bk-R.xt.pay;R.x2=R.xt.pay-R.xt.cash-R.xt.itc;
+ var p=num(S.t5.afs);ADJ.forEach(function(a){p+=a[2]*num(S.t5[a[0]]);});R.t5p=p;R.t5q=num(S.t5.q);R.t5r=p-R.t5q;
+ R.t7e=p-num(S.t7.ex)-num(S.t7.zr)-num(S.t7.rc);R.t7f=R.tot.g1t;R.t7g=R.t7e-R.t7f;
+ R.t9={};var tb=0,tx=0,tg=0,ty=0;RATES.concat(['rcm']).forEach(function(r){var rt=r==='rcm'?null:+r/100,bk=num(S.t9[r].bk),gr=num(S.t9[r].gr),bx=rt===null?bk:bk*rt,gx=rt===null?gr:gr*rt;R.t9[r]={bk:bk,gr:gr,bx:bx,gx:gx,d:bx-gx};if(rt!==null){tb+=bk;tg+=gr;}tx+=bx;ty+=gx;});R.t9t={tb:tb,tx:tx,tg:tg,ty:ty,d:tx-ty};
+ R.t12d=num(S.t12.afs)+num(S.t12.pr)-num(S.t12.nx);R.t12e=R.itot.net;R.t12f=R.t12d-R.t12e;
+ R.intS=intS;R.intI=intI;R.shortS=shortS;R.excI=excI;R.pay=pay;return R;}
+function calc(){var R=C();
+ R.sm.forEach(function(v,i){dset('s1'+i,v.d1);dset('s2'+i,v.d2);});SC.forEach(function(c){setc('st'+c[0],inr(R.tot[c[0]]));});dset('s1t',R.sd1);dset('s2t',R.sd2);
+ R.it.forEach(function(v,i){setc('in'+i,inr(v.net));dset('i1'+i,v.d1);dset('i2'+i,v.d2);});IC.forEach(function(c){setc('it'+c[0],inr(R.itot[c[0]]));});setc('int',inr(R.itot.net));dset('i1t',R.id1);dset('i2t',R.id2);
+ HEADS.forEach(function(h){dset('x1'+h,R.xh[h].d1);dset('x2'+h,R.xh[h].d2);});HC.forEach(function(c){setc('xt'+c[0],inr(R.xt[c[0]]));});dset('x1t',R.x1);dset('x2t',R.x2);
+ setc('t5p',inr(R.t5p));dset('t5r',R.t5r);setc('t7a',inr(R.t5p));setc('t7e',inr(R.t7e));setc('t7f',inr(R.t7f));dset('t7g',R.t7g);
+ RATES.concat(['rcm']).forEach(function(r){var v=R.t9[r];setc('t9b'+r,inr(v.bx));setc('t9g'+r,inr(v.gx));dset('t9d'+r,v.d);});setc('t9tb',inr(R.t9t.tb));setc('t9tx',inr(R.t9t.tx));setc('t9tg',inr(R.t9t.tg));setc('t9ty',inr(R.t9t.ty));dset('t9td',R.t9t.d);
+ setc('t12d',inr(R.t12d));setc('t12e',inr(R.t12e));dset('t12f',R.t12f);
+ var a=num(S.aato);$('aatoMsg').textContent=!a?'Decides whether GSTR-9 and 9C apply':a<=2e7?'Up to ₹2 crore: GSTR-9 is optional and GSTR-9C is not required':a<=5e7?'Above ₹2 crore: GSTR-9 is mandatory; GSTR-9C is not required':'Above ₹5 crore: GSTR-9 and self-certified GSTR-9C are both required';
+ var g=S.gstin.trim().toUpperCase();$('gstinMsg').textContent=g&&!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g)?'GSTIN format looks wrong (15 characters, like 05ABCDE1234F1Z5)':'';
+ dash(R);report(R);window.__r9=R;}
+function anyData(){return S.sales.some(function(r){return SC.some(function(c){return num(r[c[0]]);});})||S.itc.some(function(r){return IC.some(function(c){return num(r[c[0]]);});});}
+function findings(R){var F=[],add=function(sev,t,a){F.push([sev,t,a]);};
+ if(!anyData())return [['i','Start by entering your monthly figures in tabs 2 and 3, or load the sample data to see how it works.','']];
+ if(R.sd1>TOL)add('h','Tax in GSTR-1 is '+inr(R.sd1)+' more than tax paid in GSTR-3B.','Pay the shortfall through DRC-03 with interest, and report it in GSTR-9 Table 9 (paid through DRC-03). This is the most common reason for DRC-01B notices.');
+ else if(R.sd1<-TOL)add('m','Tax paid in GSTR-3B is '+inr(-R.sd1)+' more than tax in GSTR-1.','Check for invoices missing in GSTR-1. If they were missed, report them in GSTR-9 Table 4 or 10. If the tax was paid twice, consider a refund claim under the excess payment category.');
+ if(R.sd2>TOL)add('h','Tax as per books is '+inr(R.sd2)+' more than GSTR-3B.','Find the sales not reported in returns. Pay the tax with interest through DRC-03 and disclose it in GSTR-9C Table 11.');
+ else if(R.sd2<-TOL)add('m','GSTR-3B shows '+inr(-R.sd2)+' more tax than books.','Check for wrong rates, duplicate invoices or entries missing in books.');
+ if(Math.abs(R.std)>TOL)add('m','Taxable value differs between GSTR-1 and GSTR-3B by '+inr(R.std)+'.','Match the two month by month; the GSTR-9 Table 4 figure comes from GSTR-1 and Table 9 from GSTR-3B.');
+ if(R.id1>TOL)add('h','ITC availed in GSTR-3B is '+inr(R.id1)+' more than GSTR-2B.','Reverse the excess ITC through DRC-03 with interest at 18% if it was used, unless the invoices appeared in a later GSTR-2B. Explain in GSTR-9 Table 8D. This is what DRC-01C notices pick up.');
+ else if(R.id1<-TOL)add('l','GSTR-2B shows '+inr(-R.id1)+' more ITC than you availed.','ITC for FY '+S.fy+'-'+String(+S.fy+1).slice(2)+' can be claimed only until 30 November of the next year (or the GSTR-9 filing date, if earlier). Unclaimed eligible ITC lapses; ineligible ITC goes in Table 8E/8F.');
+ if(Math.abs(R.id2)>TOL)add(R.id2<0?'h':'m','ITC as per books differs from net ITC in GSTR-3B by '+inr(R.id2)+'.',R.id2<0?'ITC claimed in returns is more than in books. Check for ITC claimed without an invoice in books, or blocked credits under section 17(5).':'Books show more ITC than claimed. Check whether it can still be claimed before the time limit.');
+ if(R.x2>TOL)add('h','Tax payable in GSTR-3B is '+inr(R.x2)+' more than tax paid in cash and ITC.','Pay the balance through DRC-03 with interest.');
+ if(Math.abs(R.x1)>TOL)add('m','Tax payable as per books and as per GSTR-3B differ by '+inr(R.x1)+' (head-wise).','Check head-wise; a wrong head (IGST instead of CGST + SGST) needs payment under the correct head and a refund of the wrong one.');
+ if(num(S.t5.afs)||R.t5q){if(Math.abs(R.t5r)>TOL)add('m','Table 5R: unreconciled gross turnover of '+inr(R.t5r)+'.','Explain each reason in GSTR-9C Table 6.');else add('ok','Table 5: gross turnover reconciles with GSTR-9.','');}
+ if(num(S.t5.afs)){if(Math.abs(R.t7g)>TOL)add('m','Table 7G: unreconciled taxable turnover of '+inr(R.t7g)+'.','Explain in GSTR-9C Table 8. If books show more taxable turnover, the tax on it may be payable.');else add('ok','Table 7: taxable turnover reconciles.','');}
+ if(Math.abs(R.t9t.d)>TOL)add(R.t9t.d>0?'h':'m','Table 9: rate-wise tax as per books differs from GSTR-9 by '+inr(R.t9t.d)+'.',R.t9t.d>0?'Books show more tax. Pay the difference and report it in GSTR-9C Table 11.':'Check whether items were taxed at a higher rate in returns.');
+ if(num(S.t12.afs)){if(Math.abs(R.t12f)>TOL)add(R.t12f<0?'h':'m','Table 12F: unreconciled ITC of '+inr(R.t12f)+'.',R.t12f<0?'More ITC claimed than in books. Explain in GSTR-9C Table 13; reverse it if it was not eligible.':'Explain in GSTR-9C Table 13.');else add('ok','Table 12: ITC reconciles with books.','');}
+ if(!F.some(function(f){return f[0]==='h'||f[0]==='m';}))add('ok','No major mismatch above ₹'+TOL+'. Your returns and books agree.','Check Table 8A to 8D on the portal and file GSTR-9 before 31 December.');
+ return F;}
+function dash(R){var due=Math.max(0,R.sd1,R.sd2)+Math.max(0,R.id1),intr=R.intS+R.intI,F=findings(R),hi=F.filter(function(f){return f[0]==='h';}).length,me=F.filter(function(f){return f[0]==='m';}).length;
+ var k=function(l,v,s,c){return '<div class="r9-k '+(c||'')+'"><small>'+l+'</small><b>'+v+'</b>'+(s?'<span>'+s+'</span>':'')+'</div>';};
+ $('dash').innerHTML=k('Sales tax: GSTR-1 − 3B',Math.abs(R.sd1)<=TOL?'✓ Matched':inr(R.sd1),'Books − 3B: '+(Math.abs(R.sd2)<=TOL?'matched':inr(R.sd2)),Math.abs(R.sd1)<=TOL&&Math.abs(R.sd2)<=TOL?'ok':'bad')+
+ k('ITC: 3B availed − 2B',Math.abs(R.id1)<=TOL?'✓ Matched':inr(R.id1),'Books − net 3B: '+(Math.abs(R.id2)<=TOL?'matched':inr(R.id2)),R.id1>TOL||Math.abs(R.id2)>TOL?'bad':'ok')+
+ k('9C unreconciled','5R '+(Math.abs(R.t5r)<=TOL?'✓':inr(R.t5r)),'7G '+(Math.abs(R.t7g)<=TOL?'✓':inr(R.t7g))+' · 12F '+(Math.abs(R.t12f)<=TOL?'✓':inr(R.t12f)),Math.abs(R.t5r)>TOL||Math.abs(R.t7g)>TOL||Math.abs(R.t12f)>TOL?'warn':'ok')+
+ k('Likely extra tax + interest',inr(due+intr),'Tax '+inr(due)+' + interest '+inr(intr)+' till '+R.pay.toLocaleDateString('en-IN'),due>TOL?'bad':'ok')+
+ k('Issues found',hi+me===0?'0':hi+' high · '+me+' medium','See the Report tab',hi?'bad':me?'warn':'ok');}
+function report(R){var F=findings(R),icon={h:'🔴',m:'🟠',l:'🟡',ok:'🟢',i:'ℹ️'};
+ var h='<div class="r9-rh"><div><b>'+esc(S.lname||'Your business')+'</b> · GSTIN '+esc(S.gstin||'—')+'<br>'+fyLabel()+' · Prepared on '+new Date().toLocaleDateString('en-IN')+'</div></div>';
+ h+='<h3>Findings and what to do</h3><div class="r9-fl">'+F.map(function(f){return '<div class="r9-f '+f[0]+'"><span>'+icon[f[0]]+'</span><div><b>'+f[1]+'</b>'+(f[2]?'<p>'+f[2]+'</p>':'')+'</div></div>';}).join('')+'</div>';
+ var t=function(rows,head){return '<div class="r9-tw"><table class="r9-g r9-r">'+(head?'<thead><tr>'+head.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead>':'')+'<tbody>'+rows.map(function(r){return '<tr'+(r[2]?' class="tot"':'')+'><td>'+r[0]+'</td><td>'+(typeof r[1]==='number'?inr(r[1]):r[1])+'</td></tr>';}).join('')+'</tbody></table></div>';};
+ h+='<h3>GSTR-9 snapshot (from your figures)</h3>'+t([['Outward taxable value as per GSTR-1 (Table 4)',R.tot.g1t],['Tax on outward supplies as per GSTR-1',R.tot.g1x],['Tax payable as per GSTR-3B (Table 9)',R.tot.b3x],['Difference to be paid through DRC-03',Math.max(0,R.sd1),1],['ITC availed in GSTR-3B (Table 6A)',R.itot.a3],['ITC reversed (Table 7)',R.itot.r3],['Net ITC available (Table 7J)',R.itot.net,1],['ITC as per GSTR-2B (Table 8A)',R.itot.b2],['8D: 8A − 8B (positive = ITC not availed, negative = excess availed)',R.itot.b2-R.itot.a3,1]]);
+ h+='<h3>GSTR-9C Table 5: Gross turnover</h3>'+t([['5A Turnover as per audited financial statements',num(S.t5.afs)]].concat(ADJ.filter(function(a){return num(S.t5[a[0]]);}).map(function(a){return [(a[2]>0?'Add: ':'Less: ')+a[1],a[2]*num(S.t5[a[0]])];})).concat([['5P Annual turnover after adjustments',R.t5p,1],['5Q Turnover as declared in GSTR-9',R.t5q],['5R Unreconciled turnover',R.t5r,1]]));
+ h+='<h3>GSTR-9C Table 7: Taxable turnover</h3>'+t([['7A Annual turnover after adjustments',R.t5p],['7B Exempt, nil, non-GST, no supply',-num(S.t7.ex)],['7C Zero-rated without tax',-num(S.t7.zr)],['7D Reverse charge supplies',-num(S.t7.rc)],['7E Taxable turnover after adjustments',R.t7e,1],['7F Taxable turnover as per GSTR-9',R.t7f],['7G Unreconciled',R.t7g,1]]);
+ var t9=RATES.concat(['rcm']).filter(function(r){return R.t9[r].bk||R.t9[r].gr;}).map(function(r){var v=R.t9[r];return '<tr><td>'+(r==='rcm'?'RCM':r+'%')+'</td><td>'+inr(v.bk)+'</td><td>'+inr(v.bx)+'</td><td>'+inr(v.gr)+'</td><td>'+inr(v.gx)+'</td><td>'+inr(v.d)+'</td></tr>';}).join('');
+ h+='<h3>GSTR-9C Table 9: Rate-wise liability</h3><div class="r9-tw"><table class="r9-g r9-r"><thead><tr><th>Rate</th><th>Books taxable</th><th>Books tax</th><th>GSTR-9 taxable</th><th>GSTR-9 tax</th><th>Difference</th></tr></thead><tbody>'+(t9||'<tr><td colspan="6">No rate-wise figures entered yet</td></tr>')+'<tr class="tot"><td>Total</td><td>'+inr(R.t9t.tb)+'</td><td>'+inr(R.t9t.tx)+'</td><td>'+inr(R.t9t.tg)+'</td><td>'+inr(R.t9t.ty)+'</td><td>'+inr(R.t9t.d)+'</td></tr></tbody></table></div>';
+ h+='<h3>GSTR-9C Table 12: Net ITC</h3>'+t([['12A ITC as per audited financial statements',num(S.t12.afs)],['Add: ITC of earlier years claimed this year',num(S.t12.pr)],['Less: ITC to be claimed in later years',-num(S.t12.nx)],['12D ITC after adjustments',R.t12d,1],['12E Net ITC in GSTR-9 (7J)',R.t12e],['12F Unreconciled ITC',R.t12f,1]]);
+ var mrows=R.sm.map(function(v,i){var w=R.it[i];return (v.short||w.exc)?'<tr><td>'+monLabel(i)+'</td><td>'+inr(v.short)+'</td><td>'+inr(v.int)+'</td><td>'+inr(w.exc)+'</td><td>'+inr(w.int)+'</td></tr>':'';}).join('');
+ h+='<h3>Month-wise shortfall and interest (18% a year)</h3>'+(mrows?'<div class="r9-tw"><table class="r9-g r9-r"><thead><tr><th>Month</th><th>Output tax short</th><th>Interest</th><th>Excess ITC (3B over 2B)</th><th>Interest</th></tr></thead><tbody>'+mrows+'<tr class="tot"><td>Total</td><td>'+inr(R.shortS)+'</td><td>'+inr(R.intS)+'</td><td>'+inr(R.excI)+'</td><td>'+inr(R.intI)+'</td></tr></tbody></table></div><p class="is-sub">Interest runs from the 20th of the following month to the payment date you chose. Short payment of a month that was covered in a later month carries interest only up to that later month, so treat this as the upper estimate. Interest on excess ITC applies only if it was actually used.</p>':'<p class="is-sub">No month has a shortfall above ₹'+TOL+'.</p>');
+ h+='<p class="note">This tool is a working aid for preparing GSTR-9 and GSTR-9C. Figures on the GST portal are auto-filled from your returns; check them, and take professional advice before paying tax or filing.</p>';
+ $('report').innerHTML=h;}
+
+/* ---------- events ---------- */
+document.querySelector('.r9-card').addEventListener('input',function(e){var t=e.target;if(t.classList.contains('r9-i')){var p=t.dataset.p.split('.'),o=S;for(var i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=t.value;calc();save();}});
+['gstin','lname','fy','aato','payd'].forEach(function(id){$(id).addEventListener('input',function(){S[id]=id==='gstin'?this.value.toUpperCase():this.value;if(id==='gstin'){var c=this.selectionStart;this.value=S.gstin;this.setSelectionRange(c,c);}if(id==='fy'){drawSales();drawItc();}calc();save();});$(id).addEventListener('change',function(){S[id]=id==='gstin'?this.value.toUpperCase():this.value;if(id==='fy'){drawSales();drawItc();}calc();save();});});
+[].forEach.call($('tabs').querySelectorAll('button'),function(b){b.addEventListener('click',function(){[].forEach.call($('tabs').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});[].forEach.call(document.querySelectorAll('.r9-card > .is-pane'),function(p){p.classList.toggle('on',p.dataset.p===b.dataset.p);});});});
+/* paste */
+var PT=null;
+document.addEventListener('click',function(e){var b=e.target.closest('[data-paste]');if(b){PT=b.dataset.paste;var cols=PT==='sales'?SC:IC;$('pmT').textContent='Paste '+(PT==='sales'?'sales':'ITC')+' figures from Excel';$('pmH').textContent='Copy 12 rows (April to March) with these '+cols.length+' columns in this order: '+cols.map(function(c){return c[1];}).join(', ')+'. A first column with month names is fine; it is ignored.';$('pmX').value='';$('pmE').textContent='';$('pm').hidden=false;setTimeout(function(){$('pmX').focus();},50);}
+ var t=e.target.closest('[data-tpl]');if(t){var cols=t.dataset.tpl==='sales'?SC:IC,csv='Month,'+cols.map(function(c){return c[1];}).join(',')+'\n'+MON.map(function(m,i){return monLabel(i)+','+cols.map(function(){return '';}).join(',');}).join('\n');dl(new Blob(['﻿'+csv],{type:'text/csv'}),'gstr9-'+t.dataset.tpl+'-template.csv');}});
+$('pmNo').onclick=function(){$('pm').hidden=true;};
+$('pmOk').onclick=function(){var cols=PT==='sales'?SC:IC,lines=$('pmX').value.split(/\r?\n/).filter(function(l){return l.trim();}),rows=[];
+ lines.forEach(function(l){var c=l.split(l.indexOf('\t')>-1?'\t':/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(function(x){return x.replace(/^"|"$/g,'').trim();});if(c.length&&/[a-z]/i.test(c[0]))c=c.slice(1);if(c.some(function(x){return /\d/.test(x);}))rows.push(c.slice(0,cols.length));});
+ if(rows.length<1){$('pmE').textContent='No numbers found. Copy the cells from Excel and paste them here.';return;}
+ if(rows.length>12)rows=rows.slice(rows.length-12);
+ rows.forEach(function(r,i){cols.forEach(function(c,j){S[PT][i][c[0]]=r[j]!==undefined?String(num(r[j])||''):'';});});
+ $('pm').hidden=true;PT==='sales'?drawSales():drawItc();calc();save();toast('Filled '+rows.length+' month'+(rows.length>1?'s':'')+'.');};
+/* 5Q */
+$('fill5Q').onclick=function(){var R=C(),v=R.tot.g1t+num(S.t7.ex)+num(S.t7.zr)+num(S.t7.rc);if(!v){toast('Enter sales figures first (tab 2)');return;}S.t5.q=String(Math.round(v));drawT5();calc();save();toast('5Q filled: GSTR-1 taxable value + exempt, zero-rated and reverse charge turnover from Table 7.');};
+/* sample */
+$('sample').onclick=function(){if(anyData()&&!confirmBox())return;var s=blank();s.gstin='05ABCDE1234F1Z5';s.lname='Himalayan Traders Pvt Ltd';s.fy='2025';s.aato='62000000';s.payd=today();
+ var base=[42,45,40,48,51,47,60,58,49,44,46,52];base.forEach(function(b,i){var t=b*100000,x=Math.round(t*.16);s.sales[i]={g1t:t,g1x:x,b3t:t,b3x:x,bkt:t,bkx:x};var it=Math.round(t*.11);s.itc[i]={b2:it,a3:it,r3:i===5?18000:0,bk:it-(i===5?18000:0)};});
+ s.sales[6].b3x-=42000;s.sales[6].b3t-=233333;s.sales[10].bkt+=150000;s.sales[10].bkx+=27000;s.itc[3].a3+=35000;s.itc[8].b2+=22000;
+ var tx=0;s.sales.forEach(function(r){tx+=r.b3x;});
+ s.tax={'IGST':{bk:Math.round(tx*.4)+27000,pay:Math.round(tx*.4),cash:Math.round(tx*.4*.3),itc:Math.round(tx*.4*.7)},'CGST':{bk:Math.round(tx*.3),pay:Math.round(tx*.3),cash:Math.round(tx*.3*.3),itc:Math.round(tx*.3*.7)},'SGST/UTGST':{bk:Math.round(tx*.3),pay:Math.round(tx*.3),cash:Math.round(tx*.3*.3),itc:Math.round(tx*.3*.7)},'Cess':{bk:0,pay:0,cash:0,itc:0}};
+ var g1=0;s.sales.forEach(function(r){g1+=r.g1t;});s.t5.afs=String(g1+1250000);s.t5.ub1='300000';s.t7={ex:'800000',zr:'0',rc:'0'};s.t5.q=String(g1+800000);
+ s.t9['5']={bk:'9800000',gr:'9800000'};s.t9['18']={bk:String(g1-9800000+150000),gr:String(g1-9800000)};
+ var ib=0;s.itc.forEach(function(r){ib+=r.bk;});s.t12={afs:String(ib+60000),pr:'0',nx:'60000'};
+ S=s;drawAll();save();toast('Sample data loaded. Open the Report tab to see the findings.');};
+function confirmBox(){return window.confirm('This replaces the figures you entered. Continue?');}
+$('clear').onclick=function(){if(!window.confirm('Clear all figures? This cannot be undone.'))return;S=blank();drawAll();save();toast('All figures cleared.');};
+/* exports */
+function dl(blob,name){var a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);}
+$('prt').onclick=function(){[].forEach.call($('tabs').querySelectorAll('button'),function(x){x.classList.toggle('on',x.dataset.p==='rep');});[].forEach.call(document.querySelectorAll('.r9-card > .is-pane'),function(p){p.classList.toggle('on',p.dataset.p==='rep');});setTimeout(function(){window.print();},100);};
+$('csv').onclick=function(){var R=C(),q=function(x){x=String(x);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;},L=[];
+ L.push(['GSTR-9 and 9C reconciliation',S.lname,S.gstin,fyLabel()]);L.push([]);L.push(['Month'].concat(SC.map(function(c){return c[1];})).concat(['Tax GSTR-1 - 3B','Tax books - 3B']));
+ R.sm.forEach(function(v,i){L.push([monLabel(i)].concat(SC.map(function(c){return v[c[0]];})).concat([r2(v.d1),r2(v.d2)]));});L.push(['Total'].concat(SC.map(function(c){return r2(R.tot[c[0]]);})).concat([r2(R.sd1),r2(R.sd2)]));L.push([]);
+ L.push(['Month'].concat(IC.map(function(c){return c[1];})).concat(['Net 3B','3B - 2B','Books - net 3B']));R.it.forEach(function(v,i){L.push([monLabel(i)].concat(IC.map(function(c){return v[c[0]];})).concat([r2(v.net),r2(v.d1),r2(v.d2)]));});L.push([]);
+ L.push(['GSTR-9C','Amount']);[['5A',num(S.t5.afs)],['5P',R.t5p],['5Q',R.t5q],['5R',R.t5r],['7E',R.t7e],['7F',R.t7f],['7G',R.t7g],['9 books tax',R.t9t.tx],['9 GSTR-9 tax',R.t9t.ty],['12D',R.t12d],['12E',R.t12e],['12F',R.t12f]].forEach(function(r){L.push([r[0],r2(r[1])]);});L.push([]);
+ L.push(['Findings']);findings(R).forEach(function(f){L.push([f[1],f[2]]);});
+ dl(new Blob(['﻿'+L.map(function(r){return r.map(q).join(',');}).join('\n')],{type:'text/csv'}),'GSTR9-9C-reconciliation-'+(S.gstin||'report')+'.csv');};
+$('wa').onclick=function(){var R=C(),F=findings(R).filter(function(f){return f[0]==='h'||f[0]==='m';});var m='GSTR-9/9C reconciliation '+fyLabel()+(S.lname?' – '+S.lname:'')+'\nSales tax GSTR-1 vs 3B: '+(Math.abs(R.sd1)<=TOL?'matched':inr(R.sd1))+'\nITC 3B vs 2B: '+(Math.abs(R.id1)<=TOL?'matched':inr(R.id1))+'\n9C 5R: '+inr(R.t5r)+' · 7G: '+inr(R.t7g)+' · 12F: '+inr(R.t12f)+'\nIssues: '+F.length+'\n\nMade with https://www.cooridorstore.in/gstr-9-9c-reconciliation';window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener');};
+$('json').onclick=function(){dl(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),'gstr9-reco-'+(S.gstin||'data')+'-'+fyLabel().replace(/\s/g,'')+'.json');};
+$('jsonIn').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d.sales||d.sales.length!==12)throw 0;var b=blank();for(var k in b)if(d[k]!==undefined)b[k]=d[k];S=b;drawAll();save();toast('Backup restored.');}catch(e){toast('This file is not a valid backup.');}};rd.readAsText(f);this.value='';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('pm').hidden=true;
+ if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('r9-i')){var all=[].slice.call(document.querySelectorAll('.is-pane.on .r9-i')),i=all.indexOf(e.target),cols=e.target.closest('tr').querySelectorAll('.r9-i').length,n=all[i+cols]||all[i+1];if(n){n.focus();n.select();}e.preventDefault();}});
+window.addEventListener('langchange',calc);
+drawAll();
+window.__r9api={C:C,S:function(){return S;},findings:findings};
+})();
+</script>
+
+</body>
+</html>
