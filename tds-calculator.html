@@ -1,90 +1,474 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HRA Calculator: Exempt &amp; Taxable HRA (FY 2026-27)</title>
-<meta name="description" content="Free HRA exemption calculator. Find exempt and taxable HRA from basic salary, rent paid and city using the three-limit rule, with full working for FY 2026-27.">
-<link rel="canonical" href="https://www.cooridorstore.in/hra-calculator">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TDS Calculator FY 2026-27: Rates, Section 393 and Due Dates</title>
+<meta name="description" content="Free TDS calculator for FY 2026-27: rates under section 393 with old 194 sections, threshold check, TDS on rent, fees and contractors, due dates and interest.">
+<meta name="keywords" content="TDS calculator, TDS rate chart 2026-27, section 393 TDS, TDS on rent, TDS on professional fees, TDS on contractor, TDS without PAN, TDS on GST, TDS due date, TDS interest calculator, 234E late fee">
+<link rel="canonical" href="https://www.cooridorstore.in/tds-calculator">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Cooridor Store"><meta property="og:locale" content="en_IN">
-<meta property="og:title" content="HRA Calculator: Exempt &amp; Taxable HRA (FY 2026-27)"><meta property="og:description" content="Find how much of your HRA is tax-free using the three-limit rule. Free, with full working."><meta property="og:url" content="https://www.cooridorstore.in/hra-calculator">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="HRA Calculator: Exempt &amp; Taxable HRA (FY 2026-27)"><meta name="twitter:description" content="Find how much of your HRA is tax-free using the three-limit rule. Free, with full working.">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="calc.css"><script src="app.js"></script>
+<meta property="og:title" content="TDS Calculator FY 2026-27: Rates, Section 393 and Due Dates"><meta property="og:description" content="Free TDS calculator for FY 2026-27: rates under section 393 with old 194 sections, threshold check, TDS on rent, fees and contractors, due dates and interest."><meta property="og:url" content="https://www.cooridorstore.in/tds-calculator">
+<meta property="og:image" content="https://www.cooridorstore.in/og-image.jpg">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="TDS Calculator FY 2026-27: Rates, Section 393 and Due Dates"><meta name="twitter:description" content="Free TDS calculator for FY 2026-27: rates under section 393 with old 194 sections, threshold check, TDS on rent, fees and contractors, due dates and interest.">
+<meta property="article:tag" content="TDS calculator"><meta property="article:tag" content="TDS rate chart 2026-27"><meta property="article:tag" content="Section 393"><meta property="article:tag" content="TDS on rent">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calc.css">
+<style>
+:root{--is-pri:var(--pri,#2563eb);--is-acc:var(--acc,#10b981);--is-sur:var(--sur,#fff);--is-line:var(--line,#e2e8f0);--is-txt:var(--txt,#0f172a);--is-soft:var(--soft,#f1f5f9);--is-mut:#64748b;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac}
+[data-theme=dark]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b}
+.is-new{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.is-new span{font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--is-acc) 14%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-acc) 40%,var(--is-line));color:var(--is-txt)}
+.is-lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.is-card{background:var(--is-sur);border:1px solid var(--is-line);border-radius:18px;padding:22px;position:relative}
+.is-card.top:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--is-pri),var(--is-acc))}
+.is-sec{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--is-mut);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.is-sec:first-child{margin-top:0}
+.is-sec:after{content:"";flex:1;height:1px;background:var(--is-line)}
+.is-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.is-f{margin-bottom:12px}
+.is-f label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px;color:var(--is-txt)}
+.is-f input,.is-f select{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:11px 12px;font:inherit;font-size:.95rem}
+.is-f input:focus,.is-f select:focus{outline:none;border-color:var(--is-pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--is-pri) 20%,transparent)}
+.is-f small{display:block;color:var(--is-mut);font-size:.76rem;margin-top:5px;line-height:1.4}
+.is-f .big{font-size:1.15rem;font-weight:700}
+.is-seg{display:flex;gap:6px;flex-wrap:wrap}
+.is-seg button{flex:1;min-width:90px;border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);padding:9px 10px;border-radius:10px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.is-seg button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.is-tg{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--is-line);font-size:.88rem}
+.is-tg span small{display:block;color:var(--is-mut);font-size:.75rem;margin-top:2px}
+.is-sw{position:relative;width:44px;height:24px;flex:none;margin-top:2px}
+.is-sw input{opacity:0;width:0;height:0}
+.is-sw i{position:absolute;inset:0;background:var(--is-line);border-radius:99px;cursor:pointer;transition:.2s}
+.is-sw i:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.is-sw input:checked+i{background:var(--is-pri)}
+.is-sw input:checked+i:before{transform:translateX(20px)}
+.is-adv{margin-top:6px}
+.is-adv summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--is-pri);padding:8px 0}
+.is-res{position:sticky;top:86px}
+.is-lbl{font-size:.85rem;color:var(--is-mut);font-weight:600}
+.is-hero{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;color:var(--is-pri);line-height:1.1;margin:4px 0}
+.is-sub{font-size:.88rem;color:var(--is-mut)}
+.is-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--is-acc) 14%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-acc) 45%,var(--is-line))}
+.is-warn{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.82rem;line-height:1.5;background:color-mix(in srgb,#f59e0b 12%,var(--is-sur));border:1px solid color-mix(in srgb,#f59e0b 45%,var(--is-line))}
+.is-bar{display:flex;gap:2px;height:30px;margin:18px 0 10px;position:relative}
+.is-bar div{height:100%;min-width:3px;cursor:pointer;transition:filter .15s}
+.is-bar div:first-child{border-radius:4px 0 0 4px}
+.is-bar div:last-child{border-radius:0 4px 4px 0}
+.is-bar div:only-child{border-radius:4px}
+.is-bar div:hover{filter:brightness(1.08) saturate(1.1)}
+.is-leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.82rem}
+.is-leg span{display:flex;align-items:center;gap:7px;color:var(--is-txt)}
+.is-leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.is-leg b{margin-left:auto;font-weight:700}
+.is-tip{position:fixed;pointer-events:none;background:var(--is-txt);color:var(--is-sur);font-size:.8rem;font-weight:600;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:90;white-space:nowrap}
+.is-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:14px}
+.is-tbl th{text-align:right;font-size:.74rem;color:var(--is-mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 4px;border-bottom:1px solid var(--is-line)}
+.is-tbl th:first-child{text-align:left}
+.is-tbl td{padding:8px 4px;border-bottom:1px dashed var(--is-line);text-align:right;font-variant-numeric:tabular-nums}
+.is-tbl td:first-child{text-align:left;color:var(--is-txt)}
+.is-tbl tr.h td{font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--is-mut);border-bottom:none;padding-top:14px}
+.is-tbl tr.t td{font-weight:800;border-bottom:1px solid var(--is-line)}
+.is-tbl tr.ih td{font-weight:800;font-size:1rem;color:var(--is-pri);border-bottom:none}
+.is-tbl td.neg{color:#dc2626}
+.is-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.is-cmp div{border:1px solid var(--is-line);border-radius:12px;padding:12px;background:var(--is-soft)}
+.is-cmp div.best{border-color:var(--is-acc);background:color-mix(in srgb,var(--is-acc) 10%,var(--is-sur))}
+.is-cmp b{display:block;font-size:1.1rem;margin-top:4px}
+.is-cmp small{color:var(--is-mut);font-size:.76rem}
+.is-tools{margin-top:22px}
+.is-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.is-tabs button{border:1px solid var(--is-line);background:var(--is-soft);color:var(--is-txt);padding:10px 14px;border-radius:10px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.is-tabs button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.is-pane{display:none}
+.is-pane.on{display:block}
+.is-pane .is-g3{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.is-out{margin-top:6px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--is-pri) 7%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-pri) 30%,var(--is-line));font-size:.92rem;line-height:1.7}
+.is-out b.k{font-size:1.4rem;color:var(--is-pri)}
+.is-work{margin-top:16px}
+.is-work summary{cursor:pointer;font-weight:700;font-size:.88rem}
+.is-work pre{white-space:pre-wrap;font-size:.8rem;line-height:1.6;background:var(--is-soft);border-radius:10px;padding:12px;margin-top:8px;overflow:auto}
+.is-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.is-btn{border:1px solid var(--is-line);background:var(--is-soft);color:var(--is-txt);padding:9px 14px;border-radius:10px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.is-btn:hover{border-color:var(--is-pri)}
+.art details{background:var(--is-sur);border:1px solid var(--is-line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.art summary{font-weight:600;cursor:pointer;color:var(--is-txt)}
+.art details p{margin:8px 0 0}
+.art table{width:100%;border-collapse:collapse;font-size:.88rem}
+.art td,.art th{border-bottom:1px solid var(--is-line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:900px){.is-lay{grid-template-columns:1fr}.is-res{position:static}.is-pane .is-g3{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.is-g2,.is-cmp,.is-leg{grid-template-columns:1fr}.is-hero{font-size:2.1rem}.is-pane .is-g3{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden}#isRes,#isRes *{visibility:visible}#isRes{position:absolute;left:0;top:0;width:100%;border:none}.is-btns,.is-work,.is-tools{display:none}}
+
+.is-seg button small{display:block;font-size:.72rem;font-weight:500;opacity:.75;margin-top:2px}.is-seg button.on small{opacity:.9;color:#fff}a.is-btn{text-decoration:none}
+.gc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gc-chips button{border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);border-radius:99px;padding:5px 11px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}.gc-chips button:hover{border-color:var(--is-pri)}
+.gc-rates{display:flex;flex-wrap:wrap;gap:8px}.gc-rates>button{min-width:62px;border:1.5px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);border-radius:12px;padding:11px 12px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+.gc-rates>button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff;box-shadow:0 8px 18px -10px var(--is-pri)}
+.gc-own{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--is-line);border-radius:12px;padding:4px 10px;font-weight:700;font-size:.9rem;color:var(--is-mut)}.gc-own.on{border-style:solid;border-color:var(--is-pri);color:var(--is-pri)}
+.gc-own input{width:58px;border:none;background:transparent;font:inherit;font-weight:800;font-size:1rem;color:var(--is-txt);padding:6px 0;outline:none;text-align:center}
+.gc-find{position:relative}.gc-res{display:none;position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--is-sur);border:1px solid var(--is-line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(15,23,42,.45);overflow:hidden}.gc-res.on{display:block}
+.gc-res button{display:flex;justify-content:space-between;gap:10px;width:100%;border:none;border-bottom:1px solid var(--is-line);background:transparent;color:var(--is-txt);text-align:left;padding:11px 14px;font:inherit;font-size:.92rem;cursor:pointer}.gc-res button:hover{background:var(--is-soft)}.gc-res button b{color:var(--is-pri)}
+.gc-none{padding:12px 14px;font-size:.88rem;color:var(--is-mut)}
+.gc-more{margin-top:6px;border-top:1px solid var(--is-line);padding-top:12px}.gc-more summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--is-pri)}
+.gc-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
+.gc-row{display:grid;grid-template-columns:minmax(0,2fr) 70px minmax(0,1fr) 90px 34px;gap:8px;margin-bottom:8px;align-items:center}
+.gc-row input,.gc-row select{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:9px 10px;font:inherit;font-size:.9rem}
+.gc-hd{font-size:.75rem;font-weight:700;color:var(--is-mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.gc-row .x{border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-mut);border-radius:10px;font-size:1.15rem;cursor:pointer;height:38px}
+.gc-add{border:1px dashed var(--is-line);background:transparent;color:var(--is-pri);font:inherit;font-weight:700;padding:9px 12px;border-radius:10px;cursor:pointer;width:100%;margin:2px 0 12px}
+.is-tools .is-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.is-kw{font-size:.88rem;line-height:1.9;color:var(--is-mut)}
+@media(max-width:620px){.gc-row{grid-template-columns:minmax(0,1fr) 54px 80px 70px 30px;gap:5px}.gc-row input,.gc-row select{padding:8px 6px;font-size:.82rem}.is-tools .is-g3{grid-template-columns:1fr}.gc-rates>button{min-width:54px;padding:10px 8px}}
+.em-types{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.em-types button{border:1.5px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}.em-types button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.em-lab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.em-lab label{margin:0}.em-v{width:150px!important;text-align:right;font-weight:800!important;font-size:1.05rem!important;padding:8px 10px!important}
+.em-tw{display:flex;gap:6px;align-items:center}.em-tw .em-v{width:80px!important}.em-u{margin:0}.em-u button{padding:7px 10px!important;font-size:.8rem!important}
+.is-f input[type=range]{width:100%;accent-color:var(--is-pri);margin:4px 0 2px}
+.em-more{margin-top:6px;border-top:1px solid var(--is-line);padding-top:12px}.em-more summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--is-pri)}
+.is-seg button small{display:block;font-size:.72rem;font-weight:500;opacity:.75;margin-top:2px}.is-seg button.on small{opacity:.9;color:#fff}
+.em-chart{position:relative;margin:14px 0 6px}.em-chart svg{width:100%;height:190px;display:block;background:var(--is-soft);border-radius:12px}
+.em-a{fill:color-mix(in srgb,var(--is-pri) 22%,transparent);stroke:var(--is-pri);stroke-width:2;vector-effect:non-scaling-stroke}.em-i{fill:none;stroke:#F59E0B;stroke-width:2.5;vector-effect:non-scaling-stroke}.em-p{fill:none;stroke:#94A3B8;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.em-g{stroke:var(--is-line);stroke-width:1;vector-effect:non-scaling-stroke}.em-x{stroke:var(--is-txt);stroke-width:1;opacity:.5;vector-effect:non-scaling-stroke}
+.em-ct{position:absolute;top:8px;background:#0F172A;color:#fff;font-size:.78rem;line-height:1.45;padding:8px 10px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .15s;width:160px}
+.em-cl{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--is-mut);margin-top:6px}.em-cl i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}.em-cl .b{background:var(--is-pri)}.em-cl .i{background:#F59E0B}.em-cl .p{background:#94A3B8}
+.em-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
+.em-sch{margin-top:18px}.em-sh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.em-sh h2{margin:0;font-size:1.2rem}.r9-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.r9-acts .is-seg{margin:0}
+.em-tw{overflow-x:auto}.em-sch .em-tw{max-height:460px;overflow:auto;border:1px solid var(--is-line);border-radius:12px;display:block}
+.em-t{width:100%;border-collapse:collapse;font-size:.86rem;min-width:720px}.em-t th,.em-t td{padding:8px 10px;border-bottom:1px solid var(--is-line);text-align:right;white-space:nowrap}.em-t th:first-child,.em-t td:first-child,.em-t td:nth-child(2),.em-t th:nth-child(2){text-align:left}
+.em-t thead th{position:sticky;top:0;background:var(--is-soft);font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:var(--is-mut)}
+.em-pb{display:inline-block;width:60px;height:6px;background:var(--is-soft);border-radius:99px;margin-right:6px;vertical-align:middle;overflow:hidden}.em-pb i{display:block;height:100%;background:var(--is-acc,#10B981)}
+.em-of{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.em-of input{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:9px 10px;font:inherit;font-size:.9rem}.em-oh{font-size:.75rem;font-weight:700;color:var(--is-mut);text-transform:uppercase}
+.is-tools .is-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.em-f{font-size:1.1rem;font-weight:700;background:var(--is-soft);padding:12px 14px;border-radius:12px;text-align:center}
+.em-tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.em-tags a{border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-pri);border-radius:99px;padding:6px 12px;font-size:.85rem;font-weight:600;text-decoration:none}.em-tags a:hover{border-color:var(--is-pri);background:color-mix(in srgb,var(--is-pri) 8%,transparent)}
+@media(max-width:620px){.is-tools .is-g3{grid-template-columns:1fr}.em-v{width:120px!important}.em-of{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:5px}}
+.tds-row{cursor:pointer}.tds-row:hover td{background:var(--is-soft)}.tds-b{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 34px!important}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.cooridorstore.in/#organization", "name": "Cooridor Store", "url": "https://www.cooridorstore.in/", "logo": {"@type": "ImageObject", "url": "https://www.cooridorstore.in/og-image.jpg"}}, {"@type": "WebSite", "@id": "https://www.cooridorstore.in/#website", "url": "https://www.cooridorstore.in/", "name": "Cooridor Store", "inLanguage": "en-IN", "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "WebPage", "@id": "https://www.cooridorstore.in/tds-calculator#webpage", "url": "https://www.cooridorstore.in/tds-calculator", "name": "TDS Calculator FY 2026-27: Rate, Amount and Due Date", "inLanguage": "en-IN", "isPartOf": {"@id": "https://www.cooridorstore.in/#website"}, "dateModified": "2026-12-12", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.cooridorstore.in/"}, {"@type": "ListItem", "position": 2, "name": "TDS Calculator", "item": "https://www.cooridorstore.in/tds-calculator"}]}}, {"@type": "SoftwareApplication", "name": "TDS Calculator India", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "url": "https://www.cooridorstore.in/tds-calculator", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "HowTo", "name": "How to calculate TDS", "step": [{"@type": "HowToStep", "name": "Choose the payment", "text": "Search or pick the nature of payment, such as professional fees, contractor, rent or interest."}, {"@type": "HowToStep", "name": "Enter the amount", "text": "Enter the payment amount and, for yearly limits, what was already paid to the payee this year."}, {"@type": "HowToStep", "name": "Set payee details", "text": "Choose individual or company and whether the payee has a PAN; add GST shown separately if any."}, {"@type": "HowToStep", "name": "Read the result", "text": "See the TDS rate, TDS amount, net payable and deposit due date."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is section 393 of the Income-tax Act, 2025?", "acceptedAnswer": {"@type": "Answer", "text": "It is the single section that covers TDS on almost all non-salary payments from 1 April 2026, replacing sections 193 to 194T of the 1961 Act. Rates and limits largely stay the same."}}, {"@type": "Question", "name": "What is the TDS rate on professional fees in FY 2026-27?", "acceptedAnswer": {"@type": "Answer", "text": "10%, if payments to one professional exceed ₹50,000 in the year. Fees for technical services attract 2%."}}, {"@type": "Question", "name": "What is the TDS rate on rent?", "acceptedAnswer": {"@type": "Answer", "text": "10% on land, building or furniture and 2% on plant and machinery when rent exceeds ₹50,000 a month. Individuals and HUFs not under audit, such as salaried tenants, deduct 2% when monthly rent exceeds ₹50,000."}}, {"@type": "Question", "name": "What is the TDS limit for contractors?", "acceptedAnswer": {"@type": "Answer", "text": "TDS applies if a single bill is above ₹30,000 or the total paid in the year is above ₹1 lakh. The rate is 1% for individuals and HUFs and 2% for others."}}, {"@type": "Question", "name": "Is TDS deducted on the GST amount?", "acceptedAnswer": {"@type": "Answer", "text": "No, if GST is shown separately on the invoice. TDS is calculated on the amount excluding GST."}}, {"@type": "Question", "name": "What is the TDS limit on bank FD interest?", "acceptedAnswer": {"@type": "Answer", "text": "₹50,000 a year for most people and ₹1 lakh for senior citizens. Above that, the bank deducts 10%. Form 15G or 15H can stop TDS if your total income is below the taxable limit."}}, {"@type": "Question", "name": "What happens if TDS is deposited late?", "acceptedAnswer": {"@type": "Answer", "text": "Interest at 1.5% a month or part of a month from the date of deduction until it is deposited, which must be paid before filing the TDS statement."}}, {"@type": "Question", "name": "Do I need to deduct TDS when buying a flat?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the price is ₹50 lakh or more: deduct 1% of the full amount (or of the stamp duty value, if higher) and deposit it within 30 days from the end of the month. No TAN is needed."}}, {"@type": "Question", "name": "What is the TDS rate if the payee has no PAN?", "acceptedAnswer": {"@type": "Answer", "text": "20% or the normal rate, whichever is higher; 5% for e-commerce payments and purchase of goods."}}, {"@type": "Question", "name": "How does the payee get credit for TDS?", "acceptedAnswer": {"@type": "Answer", "text": "Once the deductor files the quarterly statement, the TDS shows in the payee's Form 26AS and AIS, and they claim it in their income tax return. The deductor also issues a TDS certificate."}}]}]}</script>
 </head>
 <body>
 <div id="site-header"></div>
 <main class="container page">
-  <div class="crumb"><a href="/">Home</a> › <span data-en="TDS Calculator" data-hi="TDS कैलकुलेटर">TDS Calculator</span></div>
-  <div class="ph">
-    <h1 data-en="TDS Calculator" data-hi="TDS कैलकुलेटर">TDS Calculator</h1>
-    <p data-en="Choose the payment type, enter the amount and see how much TDS to deduct and the net amount payable." data-hi="पेमेंट का प्रकार चुनिए, रकम डालिए और देखिए कितना TDS काटना है और कितना भुगतान करना है।">Choose the payment type, enter the amount and see how much TDS to deduct and the net amount payable.</p>
-  </div>
-  <div class="lay">
-    <div class="card box">
-      <div class="f"><label data-en="Nature of payment" data-hi="पेमेंट का प्रकार">Nature of payment</label><select id="sec"></select></div>
-      <div class="f"><label data-en="Payment amount (₹)" data-hi="पेमेंट की रकम (₹)">Payment amount (₹)</label><input type="number" id="amt" value="100000"></div>
-      <div class="f"><label data-en="Payee type" data-hi="पाने वाले का प्रकार">Payee type</label>
-        <div class="chips"><button class="on" onclick="chip('who','ind',this)" data-en="Individual / HUF" data-hi="व्यक्ति / HUF">Individual / HUF</button><button onclick="chip('who','oth',this)" data-en="Company / Firm" data-hi="कंपनी / फ़र्म">Company / Firm</button></div></div>
-      <div class="f"><label data-en="Does payee have PAN?" data-hi="क्या PAN है?">Does payee have PAN?</label>
-        <div class="chips"><button class="on" onclick="chip('pan',1,this)" data-en="Yes" data-hi="हाँ">Yes</button><button onclick="chip('pan',0,this)" data-en="No" data-hi="नहीं">No</button></div></div>
+ <div class="crumb"><a href="index.html">Home</a> › <a href="index.html#browse">Calculators</a> › <span data-en="TDS Calculator" data-hi="TDS कैलकुलेटर">TDS Calculator</span></div>
+ <div class="ph">
+  <h1 data-en="TDS Calculator FY 2026-27: Rate, Amount and Due Date" data-hi="TDS कैलकुलेटर FY 2026-27: रेट, रकम और ड्यू डेट">TDS Calculator FY 2026-27: Rate, Amount and Due Date</h1>
+  <p data-en="Pick the payment type and amount to get the TDS rate, threshold check, TDS to deduct, net amount to pay and the deposit due date. Updated for section 393 of the Income-tax Act, 2025, with old section numbers alongside." data-hi="पेमेंट का प्रकार और रकम चुनें, और पाएं TDS रेट, थ्रेशोल्ड जांच, कटने वाला TDS, देने वाली रकम और जमा करने की ड्यू डेट। इनकम-टैक्स एक्ट 2025 के सेक्शन 393 के हिसाब से, पुराने सेक्शन नंबर के साथ।">Pick the payment type and amount to get the TDS rate, threshold check, TDS to deduct, net amount to pay and the deposit due date. Updated for section 393 of the Income-tax Act, 2025, with old section numbers alongside.</p>
+  <div class="is-new"><span>✅ 22 payment types</span><span>✅ Section 393 with old 194 numbers</span><span>✅ Yearly threshold check</span><span>✅ TDS without GST</span><span>✅ No-PAN rate</span><span>✅ Late interest and fee</span></div>
+ </div>
+
+ <div class="is-lay">
+  <div class="is-card top">
+   <div class="is-f gc-find"><label for="tq">What are you paying for?</label><input id="tq" placeholder="Search: rent, CA fees, contractor, commission, interest…" autocomplete="off"><div class="gc-res" id="tres" role="listbox"></div></div>
+   <div class="is-f"><label for="typ">Nature of payment</label><select id="typ"></select><small id="typMsg"></small></div>
+   <div class="is-f"><label for="amt" id="amtL">Amount of this payment, ₹</label><input id="amt" class="big" inputmode="decimal" value="100000"><small id="amtW"></small></div>
+   <div class="is-g2" id="prevBox">
+    <div class="is-f"><label for="prev">Already paid to this payee this year, ₹</label><input id="prev" inputmode="decimal" value="0"><small>For the yearly threshold</small></div>
+    <div class="is-f"><label for="prevT">TDS already deducted on that?</label><select id="prevT"><option value="1">Yes</option><option value="0">No (threshold crossed now)</option></select></div>
+   </div>
+   <div class="is-g2">
+    <div class="is-f"><label>Payee</label><div class="is-seg" id="payee"><button type="button" data-v="ind" class="on">Individual / HUF</button><button type="button" data-v="oth">Company / firm / others</button></div></div>
+    <div class="is-f"><label>Does the payee have a valid PAN?</label><div class="is-seg" id="pan"><button type="button" data-v="y" class="on">Yes</button><button type="button" data-v="n">No</button></div></div>
+   </div>
+   <div class="is-tg" id="snBox" style="display:none"><span>Payee is a senior citizen (60+)<small>Higher limit for bank interest</small></span><label class="is-sw"><input type="checkbox" id="sn"><i></i></label></div>
+   <details class="gc-more"><summary>More: GST on invoice, lower deduction certificate, dates</summary>
+    <div class="is-g2" style="margin-top:12px">
+     <div class="is-f"><label for="gst">GST shown separately on the invoice, ₹</label><input id="gst" inputmode="decimal" value="0"><small>TDS is on the amount without GST</small></div>
+     <div class="is-f"><label for="ldc">Lower deduction certificate rate, %</label><input id="ldc" inputmode="decimal" placeholder="Leave blank if none"></div>
+     <div class="is-f"><label for="pdt">Date of payment or credit</label><input id="pdt" type="date"></div>
+     <div class="is-f"><label for="ddt">Date you deposit the TDS</label><input id="ddt" type="date"><small>To check interest for late deposit</small></div>
     </div>
-    <div class="card box">
-      <div class="lbl" data-en="TDS to deduct" data-hi="काटा जाने वाला TDS">TDS to deduct</div>
-      <div class="big" id="big">₹0</div>
-      <table class="rt" id="rows"></table>
-      <div class="work"><b data-en="How we calculated it" data-hi="कैलकुलेशन कैसे हुई">How we calculated it</b><pre id="work"></pre></div>
-      <p class="note">Thresholds here are per payment or per year as noted. Check aggregate limits for the full year.</p>
-    </div>
+   </details>
   </div>
 
-  <article class="art">
-    <h2>What is TDS?</h2>
-    <p>Tax Deducted at Source (TDS) means the payer cuts a part of the payment as tax and deposits it with the government. The receiver can see it in Form 26AS and claim credit while filing the return.</p>
-    <h2>Formula</h2>
-    <div class="fx">TDS = Payment amount × TDS rate ÷ 100<br>Net payable = Payment amount − TDS</div>
-    <h2>Common TDS rates</h2>
-    <table><tr><th>Section</th><th>Payment</th><th>Rate</th><th>Threshold</th></tr>
-    <tr><td>194J</td><td>Professional fees</td><td>10%</td><td>₹50,000 a year</td></tr>
-    <tr><td>194J</td><td>Technical services</td><td>2%</td><td>₹50,000 a year</td></tr>
-    <tr><td>194C</td><td>Contractor</td><td>1% individual / 2% others</td><td>₹30,000 single bill</td></tr>
-    <tr><td>194H</td><td>Commission</td><td>2%</td><td>₹20,000 a year</td></tr>
-    <tr><td>194I</td><td>Rent of building</td><td>10%</td><td>₹50,000 a month</td></tr>
-    <tr><td>194I</td><td>Rent of machinery</td><td>2%</td><td>₹50,000 a month</td></tr>
-    <tr><td>194A</td><td>Interest (non-bank)</td><td>10%</td><td>₹10,000 a year</td></tr></table>
-    <p>If the payee does not give PAN, TDS is usually deducted at 20%. From 1 April 2026, the Income-tax Act, 2025 replaced the 1961 Act and section numbers have been renumbered; the familiar old numbers are shown here for easy reference.</p>
-    <h2>Worked example</h2>
-    <p>A company pays ₹1,00,000 as professional fees to a CA. TDS under 194J = 1,00,000 × 10% = ₹10,000. The CA receives ₹90,000.</p>
-    <h2>Related tools</h2>
-    <div class="related"><a class="card" href="income-tax-calculator.html">📊 Income Tax Calculator</a><a class="card" href="gst-calculator.html">🧮 GST Calculator</a><a class="card" href="invoice-generator.html">🧾 Invoice Generator</a></div>
-    <p class="note">Rates and limits change from time to time. Please verify with a tax professional before deducting.</p>
-  </article>
+  <div class="is-card is-res" id="isRes">
+   <div class="is-lbl">TDS to deduct</div>
+   <div class="is-hero" id="hero">₹0</div>
+   <div class="is-sub" id="heroSub"></div>
+   <div class="is-chip" id="chip"></div>
+   <div id="warns"></div>
+   <div class="is-cmp" id="cmp"></div>
+   <table class="is-tbl" id="tbl"></table>
+   <div class="is-out" id="due"></div>
+   <div class="is-btns"><button type="button" class="is-btn em-wa" id="wa">WhatsApp</button><button type="button" class="is-btn" id="cp">📋 Copy</button><button type="button" class="is-btn" id="sh">🔗 Share link</button><button type="button" class="is-btn" id="pr">🖨️ Print</button><button type="button" class="is-btn" id="rs">↺ Reset</button></div>
+   <details class="is-work"><summary>How we calculated it</summary><pre id="work"></pre></details>
+  </div>
+ </div>
+
+ <div class="is-card is-tools">
+  <div class="is-tabs" id="tabs">
+   <button type="button" data-p="chart" class="on">📊 TDS rate chart</button>
+   <button type="button" data-p="int">⏰ Late deduction / deposit interest</button>
+   <button type="button" data-p="fee">📄 Late filing fee</button>
+   <button type="button" data-p="cal">📅 Due dates FY 2026-27</button>
+   <button type="button" data-p="bulk">🧾 Many bills at once</button>
+  </div>
+  <div class="is-pane on" data-p="chart"><div class="em-tw"><div id="chartT"></div></div></div>
+  <div class="is-pane" data-p="int">
+   <div class="is-g3"><div class="is-f"><label for="iA">TDS amount, ₹</label><input id="iA" inputmode="decimal" value="10000"></div><div class="is-f"><label for="iD">Date it should have been deducted</label><input id="iD" type="date"></div><div class="is-f"><label for="iX">Date actually deducted</label><input id="iX" type="date"></div><div class="is-f"><label for="iP">Date deposited</label><input id="iP" type="date"></div></div>
+   <div class="is-out" id="iOut"></div>
+  </div>
+  <div class="is-pane" data-p="fee">
+   <div class="is-g3"><div class="is-f"><label for="fQ">Quarter</label><select id="fQ"><option value="0">Q1 (Apr–Jun), due 31 Jul</option><option value="1">Q2 (Jul–Sep), due 31 Oct</option><option value="2" selected>Q3 (Oct–Dec), due 31 Jan</option><option value="3">Q4 (Jan–Mar), due 31 May</option></select></div><div class="is-f"><label for="fY">Financial year</label><select id="fY"><option value="2026" selected>FY 2026-27</option><option value="2025">FY 2025-26</option></select></div><div class="is-f"><label for="fD">Date you filed (or will file)</label><input id="fD" type="date"></div><div class="is-f"><label for="fT">Total TDS in the statement, ₹</label><input id="fT" inputmode="decimal" value="50000"></div></div>
+   <div class="is-out" id="fOut"></div>
+  </div>
+  <div class="is-pane" data-p="cal"><div id="calOut"></div></div>
+  <div class="is-pane" data-p="bulk">
+   <p class="is-sub" style="margin:0 0 10px">Add several bills with their type and amount (before GST). Thresholds are checked per bill only; for yearly limits use the main calculator.</p>
+   <div id="bRows"></div><button type="button" class="gc-add" id="bAdd">+ Add bill</button>
+   <div class="em-tw"><div id="bOut"></div></div>
+  </div>
+ </div>
+ <div class="is-tip" id="tip"></div>
+
+ <article class="art">
+  <h2>What is TDS?</h2>
+  <p>Tax Deducted at Source (TDS) is income tax that the payer cuts from certain payments, such as professional fees, contract payments, rent, commission and interest, and deposits with the government on the payee's behalf. The payee later claims it as a credit in their income tax return. This TDS calculator tells you whether TDS applies, at what rate, how much to deduct, the net amount to pay and the date by which to deposit it.</p>
+
+  <h2>What changed in TDS from April 2026?</h2>
+  <p>The <b>Income-tax Act, 2025</b> came into force on 1 April 2026. It moved almost all TDS on non-salary payments into one section, <b>section 393</b>, organised as tables, and salary TDS into section 392. The rates and limits stayed largely the same as FY 2025-26; mainly the section numbers changed. Payments made from 1 April 2026 follow the new Act, while corrections for FY 2025-26 still use the old numbers such as 194C and 194J. This calculator shows both.</p>
+  <p>Read our full <a href="tds-rate-chart-2026-27.html">TDS rate chart for FY 2026-27</a> for more detail.</p>
+
+  <h2>How do you calculate TDS?</h2>
+  <ol>
+   <li><b>Find the payment type</b> and its rate, for example 10% for professional fees or 1% for an individual contractor.</li>
+   <li><b>Check the threshold.</b> Some limits are per bill, some per month, most per year for each payee.</li>
+   <li><b>Take the amount without GST</b> if GST is shown separately on the invoice.</li>
+   <li><b>Multiply by the rate:</b> TDS = amount × rate ÷ 100. Round to the nearest rupee.</li>
+   <li><b>Pay the payee the balance</b> and deposit the TDS by the due date.</li>
+  </ol>
+
+  <h2>Worked examples</h2>
+  <table><thead><tr><th>Payment</th><th>Amount</th><th>TDS</th><th>Net paid</th></tr></thead><tbody>
+   <tr><td>CA fees, ₹1,00,000 + ₹18,000 GST</td><td>₹1,18,000</td><td>10% of ₹1,00,000 = ₹10,000</td><td>₹1,08,000</td></tr>
+   <tr><td>Contractor (individual), single bill ₹45,000</td><td>₹45,000</td><td>1% = ₹450</td><td>₹44,550</td></tr>
+   <tr><td>Office rent ₹60,000 a month</td><td>₹60,000</td><td>10% = ₹6,000</td><td>₹54,000</td></tr>
+   <tr><td>Commission ₹15,000, first payment of the year</td><td>₹15,000</td><td>Nil (within ₹20,000)</td><td>₹15,000</td></tr>
+   <tr><td>Flat purchase ₹80 lakh</td><td>₹80,00,000</td><td>1% = ₹80,000</td><td>₹79,20,000</td></tr></tbody></table>
+
+  <h2>When do yearly thresholds apply to earlier payments?</h2>
+  <p>For most yearly limits, TDS applies to the whole amount once the year's total crosses the limit. If you paid a contractor ₹25,000 three times without TDS and the fourth bill takes the total past ₹1 lakh, you must deduct TDS on all four bills from the fourth payment. Enter the earlier payments and choose "No" under "TDS already deducted" to see the catch-up amount.</p>
+
+  <h2>What is the TDS rate without PAN?</h2>
+  <p>If the payee does not give a valid PAN, TDS is <b>20% or the normal rate, whichever is higher</b>. For e-commerce payments and purchase of goods, it is 5%. The payee also cannot see the credit in their Form 26AS, so always collect the PAN before paying.</p>
+
+  <h2>When must TDS be deposited and returns filed?</h2>
+  <table><thead><tr><th>Task</th><th>Due date</th></tr></thead><tbody>
+   <tr><td>Deposit TDS for April to February</td><td>7th of the next month</td></tr>
+   <tr><td>Deposit TDS for March</td><td>30 April</td></tr>
+   <tr><td>TDS on property purchase and rent by individuals</td><td>Within 30 days from the end of the month</td></tr>
+   <tr><td>Quarterly TDS statements</td><td>31 July, 31 October, 31 January, 31 May</td></tr>
+   <tr><td>Form 16 to employees</td><td>15 June</td></tr></tbody></table>
+
+  <h2>What are the interest and penalties for TDS defaults?</h2>
+  <ul>
+   <li><b>Not deducted on time:</b> interest at 1% a month from the date it was deductible to the date deducted.</li>
+   <li><b>Deducted but deposited late:</b> 1.5% a month from the date of deduction to the date of deposit.</li>
+   <li><b>Late TDS statement:</b> a fee of ₹200 a day, capped at the TDS amount.</li>
+   <li><b>Expense disallowed:</b> 30% of an expense on which TDS was not deducted or deposited can be disallowed in your own tax computation.</li>
+  </ul>
+  <p>Use the "Late deduction / deposit interest" and "Late filing fee" tabs above to work these out.</p>
+
+  <h2>What do the terms mean?</h2>
+  <h3>Deductor and deductee</h3><p>The deductor pays and cuts TDS; the deductee receives the payment and gets the TDS credit.</p>
+  <h3>TAN</h3><p>Tax Deduction Account Number, needed by most deductors. Individuals deducting TDS only on property purchase or rent do not need one.</p>
+  <h3>Threshold</h3><p>The limit up to which no TDS is needed, per bill, per month or per year depending on the payment.</p>
+  <h3>Lower deduction certificate</h3><p>A certificate the payee gets from the tax department allowing TDS at a lower rate or nil.</p>
+  <h3>Form 26AS and AIS</h3><p>Statements on the e-filing portal where the payee sees TDS credited against their PAN.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details><summary>What is section 393 of the Income-tax Act, 2025?</summary><p>It is the single section that covers TDS on almost all non-salary payments from 1 April 2026, replacing sections 193 to 194T of the 1961 Act. Rates and limits largely stay the same.</p></details>
+  <details><summary>What is the TDS rate on professional fees in FY 2026-27?</summary><p>10%, if payments to one professional exceed ₹50,000 in the year. Fees for technical services attract 2%.</p></details>
+  <details><summary>What is the TDS rate on rent?</summary><p>10% on land, building or furniture and 2% on plant and machinery when rent exceeds ₹50,000 a month. Individuals and HUFs not under audit, such as salaried tenants, deduct 2% when monthly rent exceeds ₹50,000.</p></details>
+  <details><summary>What is the TDS limit for contractors?</summary><p>TDS applies if a single bill is above ₹30,000 or the total paid in the year is above ₹1 lakh. The rate is 1% for individuals and HUFs and 2% for others.</p></details>
+  <details><summary>Is TDS deducted on the GST amount?</summary><p>No, if GST is shown separately on the invoice. TDS is calculated on the amount excluding GST.</p></details>
+  <details><summary>What is the TDS limit on bank FD interest?</summary><p>₹50,000 a year for most people and ₹1 lakh for senior citizens. Above that, the bank deducts 10%. Form 15G or 15H can stop TDS if your total income is below the taxable limit.</p></details>
+  <details><summary>What happens if TDS is deposited late?</summary><p>Interest at 1.5% a month or part of a month from the date of deduction until it is deposited, which must be paid before filing the TDS statement.</p></details>
+  <details><summary>Do I need to deduct TDS when buying a flat?</summary><p>Yes, if the price is ₹50 lakh or more: deduct 1% of the full amount (or of the stamp duty value, if higher) and deposit it within 30 days from the end of the month. No TAN is needed.</p></details>
+  <details><summary>What is the TDS rate if the payee has no PAN?</summary><p>20% or the normal rate, whichever is higher; 5% for e-commerce payments and purchase of goods.</p></details>
+  <details><summary>How does the payee get credit for TDS?</summary><p>Once the deductor files the quarterly statement, the TDS shows in the payee's Form 26AS and AIS, and they claim it in their income tax return. The deductor also issues a TDS certificate.</p></details>
+
+  <section class="sources">
+   <h2>Which official websites should I check?</h2>
+   <ul>
+    <li><a href="https://www.incometaxindia.gov.in/w/section-393-6" target="_blank" rel="noopener">Income Tax Department: section 393, Income-tax Act, 2025</a></li>
+    <li><a href="https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-deducted-source" target="_blank" rel="noopener">Income Tax Department: TDS FAQs</a></li>
+    <li><a href="https://www.tdscpc.gov.in/" target="_blank" rel="noopener">TRACES</a>: TDS certificates, defaults and corrections</li>
+    <li><a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income Tax e-Filing Portal</a>: e-Pay Tax, Form 26AS and AIS</li>
+   </ul>
+  </section>
+
+  <h2>Guides from our blog</h2>
+  <div class="related">
+   <a href="tds-rate-chart-2026-27.html">TDS rate chart FY 2026-27 under section 393</a>
+   <a href="blog.html#income-tax-act-2025-what-changed">Income-tax Act, 2025: what changed</a>
+   <a href="blog.html#advance-tax-due-dates">Advance tax: instalments and interest</a>
+   <a href="belated-itr-filing-2026.html">Belated ITR: last date 31 December 2026</a>
+   <a href="blog.html">All guides on the blog →</a>
+  </div>
+
+  <h2>Which other tools can help?</h2>
+  <div class="related">
+   <a href="income-tax-calculator.html">Income Tax Calculator</a>
+   <a href="gst-calculator.html">GST Calculator</a>
+   <a href="hra-calculator.html">HRA Calculator</a>
+   <a href="invoice-generator.html">GST Invoice Generator</a>
+   <a href="rent-receipt-generator.html">Rent Receipt Generator</a>
+   <a href="salary-slip-generator.html">Salary Slip Generator</a>
+  </div>
+
+  <h2>Tags</h2>
+  <div class="em-tags">
+   <a href="#isRes">#TDS calculator</a><a href="tds-rate-chart-2026-27.html">#TDS rate chart 2026-27</a><a href="tds-rate-chart-2026-27.html">#Section 393</a><a href="#isRes">#TDS on rent</a><a href="#isRes">#TDS on professional fees</a><a href="#isRes">#TDS on contractor</a><a href="hra-calculator.html">#Rent and HRA</a><a href="rent-receipt-generator.html">#Rent receipt</a><a href="invoice-generator.html">#GST invoice</a><a href="gst-calculator.html">#TDS on GST</a><a href="income-tax-calculator.html">#TDS on salary</a><a href="blog.html#income-tax-act-2025-what-changed">#Income-tax Act 2025</a><a href="belated-itr-filing-2026.html">#Claim TDS refund in ITR</a>
+  </div>
+
+  <h2>Popular searches</h2>
+  <p class="is-kw">TDS calculator · TDS calculator FY 2026-27 · TDS rate chart 2026-27 · section 393 TDS · TDS on rent above 50000 · TDS on professional fees 194J · TDS on contractor 194C · TDS on commission 194H · TDS on property purchase 194IA · TDS on FD interest · TDS without PAN 20% · TDS on GST amount · TDS due date · TDS late payment interest · TDS late filing fee 234E · TDS on purchase of goods 194Q · TDS on partner remuneration 194T · TDS calculator India</p>
+  <p class="note">This calculator covers TDS on payments to residents. Payments to non-residents, special cases and notified exemptions are not covered. Check the latest notifications before deducting.</p>
+ </article>
 </main>
 <div id="site-footer"></div>
+<script src="app.js"></script>
 <script>
-var D=[
- {n:'194J – Professional fees',i:10,o:10,t:50000,tl:'₹50,000 / year'},
- {n:'194J – Technical services',i:2,o:2,t:50000,tl:'₹50,000 / year'},
- {n:'194C – Contractor payment',i:1,o:2,t:30000,tl:'₹30,000 per bill'},
- {n:'194H – Commission / brokerage',i:2,o:2,t:20000,tl:'₹20,000 / year'},
- {n:'194I – Rent of land / building',i:10,o:10,t:50000,tl:'₹50,000 / month'},
- {n:'194I – Rent of plant / machinery',i:2,o:2,t:50000,tl:'₹50,000 / month'},
- {n:'194A – Interest (other than bank)',i:10,o:10,t:10000,tl:'₹10,000 / year'}];
-var S={who:'ind',pan:1},sel=document.getElementById('sec');
-D.forEach(function(d,k){var o=document.createElement('option');o.value=k;o.textContent=d.n;sel.appendChild(o);});
-function chip(g,v,b){S[g]=v;b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');calc();}
-function inr(n){return '₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});}
-function calc(){
-  var hi=(localStorage.getItem('lang')==='hi'),d=D[sel.value],a=+document.getElementById('amt').value||0;
-  var r=S.who==='ind'?d.i:d.o,w='Section: '+d.n+'\nThreshold: '+d.tl+'\n';
-  if(!S.pan){r=Math.max(r,20);w+='No PAN → rate 20%\n';}
-  var tds=0;
-  if(a<d.t){w+='Amount '+inr(a)+' is below threshold → no TDS';}
-  else{tds=a*r/100;w+='TDS = '+inr(a)+' × '+r+'% = '+inr(tds)+'\nNet payable = '+inr(a)+' − '+inr(tds)+' = '+inr(a-tds);}
-  document.getElementById('big').textContent=inr(tds);
-  document.getElementById('rows').innerHTML='<tr><td>'+(hi?'रेट':'Rate')+'</td><td>'+(a<d.t?'—':r+'%')+'</td></tr><tr><td>'+(hi?'पेमेंट':'Payment')+'</td><td>'+inr(a)+'</td></tr><tr class="tot"><td>'+(hi?'भुगतान करने वाली रकम':'Net payable')+'</td><td>'+inr(a-tds)+'</td></tr>';
-  document.getElementById('work').textContent=w;
-}
-sel.addEventListener('change',calc);document.getElementById('amt').addEventListener('input',calc);
-document.addEventListener('langchange',calc);document.addEventListener('DOMContentLoaded',calc);
+(function(){
+var $=function(i){return document.getElementById(i);};
+function num(v){v=String(v==null?'':v).replace(/[,₹\s%]/g,'');var x=parseFloat(v);return isFinite(x)&&x>0?x:0;}
+function inr(x){var n=Math.round(x);return (n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN');}
+function words(x){x=Math.round(x);if(x>=1e7)return (x/1e7).toFixed(2).replace(/\.?0+$/,'')+' crore';if(x>=1e5)return (x/1e5).toFixed(2).replace(/\.?0+$/,'')+' lakh';if(x>=1e3)return (x/1e3).toFixed(1).replace(/\.0$/,'')+' thousand';return String(x);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+/* id, label, old section, rate individual/HUF, rate others, threshold, threshold type, keywords, note */
+var T=[
+['prof','Professional fees (CA, lawyer, doctor, architect, consultant)','194J',10,10,50000,'yr','professional fees ca lawyer doctor consultant freelancer architect legal audit','Threshold is per payee for the whole year.'],
+['tech','Fees for technical services, call centre','194J',2,2,50000,'yr','technical services call centre it support maintenance',''],
+['dir','Director\'s fees (other than salary)','194J',10,10,0,'none','director sitting fees board','No threshold.'],
+['con','Payment to contractor (works contract, job work, transport, advertising, catering)','194C',1,2,100000,'c','contractor contract job work labour transport advertising catering printing manpower','1% if the contractor is an individual or HUF, 2% for others. TDS if a single bill is above ₹30,000 or the year\'s total is above ₹1 lakh.'],
+['com','Commission or brokerage','194H',2,2,20000,'yr','commission brokerage agent',''],
+['ins','Insurance commission','194D',2,2,20000,'yr','insurance commission agent lic','10% if the payee is a domestic company.'],
+['rentB','Rent of land, building or furniture','194I',10,10,50000,'mo','rent office shop building land furniture godown warehouse','Threshold is ₹50,000 a month (or for part of a month).'],
+['rentM','Rent of plant, machinery or equipment','194I',2,2,50000,'mo','rent machinery equipment plant vehicle hire',''],
+['rentI','Rent paid by an individual or HUF not under audit (for example a salaried tenant)','194IB',2,2,50000,'mo','house rent tenant salaried flat rent landlord','Deduct once a year (or when the tenancy ends) on the total rent.'],
+['prop','Purchase of immovable property (other than agricultural land)','194IA',1,1,5000000,'prop','property purchase flat house land buy','TDS on the full price (or stamp duty value, if higher) when it is ₹50 lakh or more.'],
+['goods','Purchase of goods (buyer turnover above ₹10 crore)','194Q',0.1,0.1,5000000,'q','goods purchase supplier material','TDS only on purchases above ₹50 lakh from one seller in the year.'],
+['eco','E-commerce operator paying sellers','194O',0.1,0.1,500000,'eco','ecommerce marketplace amazon flipkart meesho seller','No threshold for sellers other than individuals or HUFs (₹5 lakh a year for them).'],
+['bank','Interest by a bank, co-operative bank or post office','194A',10,10,50000,'bank','fd interest bank fixed deposit recurring post office','₹1 lakh limit for senior citizens.'],
+['int','Other interest (loans, company deposits, debentures)','194A',10,10,10000,'yr','interest loan unsecured deposit company nbfc debenture',''],
+['div','Dividend','194',10,10,10000,'yr','dividend shares',''],
+['lot','Lottery, crossword or game show winnings','194B',30,30,10000,'txn','lottery winnings game show prize quiz','Per transaction above ₹10,000.'],
+['ong','Online game winnings','194BA',30,30,0,'none','online games fantasy winnings dream11','On net winnings, no threshold.'],
+['part','Salary, interest, bonus or commission to partners','194T',10,10,20000,'yr','partner remuneration interest on capital firm',''],
+['m194','Payments by individuals or HUFs not under audit to contractors and professionals','194M',2,2,5000000,'yr','194m contractor professional home renovation individual',''],
+['cash','Cash withdrawal from a bank','194N',2,2,10000000,'cash','cash withdrawal bank atm','On the amount above ₹1 crore in the year.'],
+['vda','Transfer of crypto or other virtual digital assets','194S',1,1,10000,'yr','crypto bitcoin vda nft','₹50,000 limit for specified persons.'],
+['sal','Salary to employees','192',0,0,0,'sal','salary employee payroll','Salary TDS is at slab rates on estimated yearly income.']];
+var BY={};T.forEach(function(t){BY[t[0]]=t;});
+var PAYEE='ind',PAN='y';
+$('typ').innerHTML=T.map(function(t){return '<option value="'+t[0]+'">'+t[1]+' ('+t[2]+')</option>';}).join('');
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function D(s){var d=new Date((s||today())+'T00:00:00');return isNaN(d)?new Date():d;}
+function dueOf(d){var y=d.getFullYear(),m=d.getMonth();return m===2?new Date(y,3,30):new Date(y,m+1,7);}
+function monthsPart(a,b){if(b<=a)return 0;return (b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+1;}
+function fd(d){return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
+function calc(o){var t=BY[o.typ],rate=o.payee==='ind'?t[3]:t[4],base=Math.max(0,o.amt-(t[6]==='prop'||t[6]==='q'||t[6]==='cash'?0:o.gst)),prev=o.prev,taxable=0,why='';
+ switch(t[6]){
+  case 'yr':var thr=t[5];if(prev+base>thr){taxable=o.prevT?base:prev+base;why='Yearly total '+inr(prev+base)+' is above the ₹'+thr.toLocaleString('en-IN')+' limit.';}else why='Yearly total '+inr(prev+base)+' is within the ₹'+thr.toLocaleString('en-IN')+' limit, so no TDS yet.';break;
+  case 'bank':var th=o.sn?1e5:5e4;if(prev+base>th){taxable=o.prevT?base:prev+base;why='Interest for the year '+inr(prev+base)+' is above the '+inr(th)+' limit.';}else why='Interest for the year is within the '+inr(th)+' limit, so no TDS.';break;
+  case 'c':if(base>30000){taxable=o.prevT||prev+base<=1e5?base:prev+base;why='This bill is above ₹30,000.';}else if(prev+base>1e5){taxable=o.prevT?base:prev+base;why='Total paid this year '+inr(prev+base)+' is above ₹1 lakh.';}else why='Bill is ₹30,000 or less and the yearly total is within ₹1 lakh, so no TDS yet.';break;
+  case 'mo':if(base>5e4){taxable=base;why='Rent is above ₹50,000 a month.';}else why='Rent is ₹50,000 a month or less, so no TDS.';break;
+  case 'txn':if(base>t[5]){taxable=base;why='Above ₹'+t[5].toLocaleString('en-IN')+' in one transaction.';}else why='Within ₹'+t[5].toLocaleString('en-IN')+' for one transaction, so no TDS.';break;
+  case 'none':taxable=base;why='No threshold applies.';break;
+  case 'prop':if(base>=5e6){taxable=base;why='Property value is ₹50 lakh or more, so TDS applies on the full amount.';}else why='Property value is below ₹50 lakh, so no TDS.';break;
+  case 'q':case 'cash':var L=t[5];taxable=Math.max(0,prev+base-L)-(o.prevT?Math.max(0,prev-L):0);why=taxable>0?'TDS only on the amount above '+inr(L)+' for the year.':'Total for the year is within '+inr(L)+', so no TDS.';break;
+  case 'eco':if(o.payee!=='ind'){taxable=base;why='No threshold for sellers other than individuals or HUFs.';}else if(prev+base>5e5){taxable=o.prevT?base:prev+base;why='Seller\'s sales this year are above ₹5 lakh.';}else why='Seller is an individual with sales within ₹5 lakh, so no TDS.';break;
+  case 'sal':why='salary';break;}
+ var r=rate,rn='';if(o.pan==='n'&&t[6]!=='sal'){r=(t[0]==='goods'||t[0]==='eco')?5:Math.max(rate,20);rn='No PAN: higher rate of '+r+'% applies.';}
+ else if(o.ldc!==null&&t[6]!=='sal'){r=o.ldc;rn='Lower deduction certificate rate of '+r+'% used.';}
+ var tds=Math.round(taxable*r/100);return {t:t,rate:rate,r:r,rn:rn,base:base,taxable:taxable,why:why,tds:tds,net:o.amt-tds};}
+function st(){var l=$('ldc').value.trim();return {typ:$('typ').value,amt:num($('amt').value),prev:num($('prev').value),prevT:$('prevT').value==='1',payee:PAYEE,pan:PAN,sn:$('sn').checked,gst:num($('gst').value),ldc:l===''?null:Math.min(100,parseFloat(l)||0)};}
+function render(){var o=st(),R=calc(o),t=R.t,sal=t[6]==='sal';
+ $('typMsg').textContent=t[8];$('snBox').style.display=t[0]==='bank'?'':'none';
+ $('prevBox').style.display=(['yr','bank','c','q','cash','eco'].indexOf(t[6])>-1)?'':'none';
+ $('amtL').textContent=t[6]==='mo'?'Rent per month, ₹':t[6]==='prop'?'Property price (or stamp duty value, if higher), ₹':'Amount of this payment, ₹';
+ $('amtW').textContent=o.amt?'₹'+words(o.amt):'';
+ if(sal){$('hero').textContent='Slab rates';$('heroSub').textContent='Salary TDS depends on the employee\'s yearly taxable income and chosen regime.';$('chip').innerHTML='<a href="income-tax-calculator.html">Use the income tax calculator for monthly salary TDS →</a>';$('cmp').innerHTML='';$('tbl').innerHTML='';$('warns').innerHTML='';$('due').innerHTML='Deposit salary TDS by the 7th of the next month (30 April for March). Give employees their annual TDS certificate (Form 16) by 15 June.';$('work').textContent='';return;}
+ $('hero').textContent=inr(R.tds);
+ $('heroSub').textContent=R.tds?R.r+'% on '+inr(R.taxable)+' under section 393 (old '+t[2]+')':R.why;
+ $('chip').innerHTML=R.tds?'✅ Pay the payee '+inr(R.net)+(o.gst?' (including GST)':''):'🟢 No TDS needed on this payment';
+ $('cmp').innerHTML='<div><small>TDS rate</small><b>'+(R.r)+'%</b><small>'+(R.rn?'normal '+R.rate+'%':'section 393 · old '+t[2])+'</small></div><div class="best"><small>Net amount to pay</small><b>'+inr(R.net)+'</b><small>after TDS</small></div>';
+ var T2=['<tr><th>Working</th><th>Amount</th></tr>'],row=function(a,b,c){T2.push('<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td>'+(typeof b==='string'?b:inr(b))+'</td></tr>');};
+ row(t[6]==='mo'?'Rent for the month':'Invoice amount',o.amt);if(o.gst&&R.base!==o.amt)row('Less: GST shown separately',-o.gst);if(o.prev&&['yr','bank','c','eco','q','cash'].indexOf(t[6])>-1)row('Paid earlier this year',o.prev);
+ row('Amount on which TDS applies',R.taxable,'t');row('TDS rate',R.r+'%');row('TDS to deduct',R.tds,'ih');row('Net payable to the payee',R.net);
+ if(t[6]==='mo'&&R.tds)row('TDS for a full year of rent',R.tds*12);
+ $('tbl').innerHTML=T2.join('');
+ var W=[];if(R.rn)W.push(R.rn+(o.pan==='n'?' Ask the payee for their PAN; the TDS credit also will not show in their Form 26AS without it.':''));
+ if(!o.prevT&&R.taxable>R.base)W.push('The yearly limit was crossed with this payment, so TDS is due on the earlier payments too: '+inr(R.taxable-R.base)+' extra.');
+ if(t[0]==='rentI'&&R.tds)W.push('As a tenant, deduct this 2% in the last month of the year (or when you vacate) on the full rent, deposit it using the challan-cum-statement and give the landlord a TDS certificate. You do not need a TAN.');
+ if(t[0]==='prop'&&R.tds)W.push('The buyer deducts 1% and deposits it within 30 days from the end of the month using the challan-cum-statement; no TAN needed.');
+ if(t[0]==='goods')W.push('194Q applies only if your turnover in the previous year was above ₹10 crore.');
+ if(t[0]==='ins'&&PAYEE==='oth')W.push('If the payee is a domestic company, the rate is 10%.');
+ if(o.gst&&['prop','q','cash'].indexOf(t[6])===-1)W.push('TDS is worked out on the value without GST because GST is shown separately on the invoice.');
+ $('warns').innerHTML=W.map(function(w){return '<div class="is-warn">'+w+'</div>';}).join('');
+ // due + interest
+ var pd=D($('pdt').value),due=dueOf(pd),dd=$('ddt').value?D($('ddt').value):null,h='';
+ if(R.tds){h='<b>Deposit by '+fd(due)+'</b> (TDS deducted in '+pd.toLocaleDateString('en-IN',{month:'long',year:'numeric'})+')';
+  if(dd&&dd>due){var m=monthsPart(pd,dd),ii=Math.round(R.tds*.015*m);h+='<br>⚠️ Depositing on '+fd(dd)+' is late: interest at 1.5% a month for '+m+' month'+(m>1?'s':'')+' = <b class="k">'+inr(ii)+'</b>. Pay '+inr(R.tds+ii)+' in all.';}
+  else if(dd)h+='<br>✅ Depositing on '+fd(dd)+' is on time.';
+  h+='<br><small>Government deductors paying without a challan deposit the same day. Then file the quarterly TDS statement and issue the TDS certificate to the payee.</small>';}
+ else h='No TDS to deposit for this payment. Keep a record of the yearly total so you deduct once the limit is crossed.';
+ $('due').innerHTML=h;
+ $('work').textContent='Payment type: '+t[1]+'\nSection 393 (Income-tax Act, 2025); old section '+t[2]+'\n'+R.why+'\nAmount on which TDS applies: '+inr(R.taxable)+'\nRate: '+R.r+'%'+(R.rn?' ('+R.rn+')':'')+'\nTDS = '+inr(R.taxable)+' × '+R.r+'% = '+inr(R.tds)+'\nNet payable = '+inr(o.amt)+' − '+inr(R.tds)+' = '+inr(R.net);
+ window.__tds=R;}
+/* finder */
+$('tq').addEventListener('input',function(){var q=this.value.toLowerCase().trim();if(q.length<2){$('tres').classList.remove('on');return;}
+ var hits=T.filter(function(t){return (t[1]+' '+t[7]+' '+t[2]).toLowerCase().indexOf(q)>-1||q.split(/\s+/).every(function(w){return (t[1]+' '+t[7]).toLowerCase().indexOf(w)>-1;});}).slice(0,6);
+ $('tres').innerHTML=hits.length?hits.map(function(t){return '<button type="button" data-t="'+t[0]+'"><span>'+esc(t[1])+'</span><b>'+(t[6]==='sal'?'slab':t[3]===t[4]?t[3]+'%':t[3]+'% / '+t[4]+'%')+'</b></button>';}).join(''):'<div class="gc-none">No match. Pick from the list below.</div>';$('tres').classList.add('on');});
+$('tres').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('typ').value=b.dataset.t;$('tq').value='';$('tres').classList.remove('on');render();});
+document.addEventListener('click',function(e){if(!e.target.closest('.gc-find'))$('tres').classList.remove('on');});
+function segs(id,cb){[].forEach.call($(id).querySelectorAll('button'),function(b){b.addEventListener('click',function(){[].forEach.call($(id).querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});cb(b.dataset.v);render();bulk();});});}
+segs('payee',function(v){PAYEE=v;});segs('pan',function(v){PAN=v;});
+['typ','amt','prev','prevT','sn','gst','ldc','pdt','ddt'].forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render);});
+/* chart */
+function lim(t){return {yr:'₹'+t[5].toLocaleString('en-IN')+' a year',bank:'₹50,000 a year (₹1 lakh seniors)',c:'₹30,000 a bill or ₹1 lakh a year',mo:'₹50,000 a month',txn:'₹'+t[5].toLocaleString('en-IN')+' per transaction',none:'No limit',prop:'Price ₹50 lakh or more',q:'Above ₹50 lakh a year',cash:'Above ₹1 crore a year',eco:'₹5 lakh a year (individual sellers)',sal:'Basic exemption'}[t[6]];}
+$('chartT').innerHTML='<table class="is-tbl"><tr><th>Payment</th><th>Old section</th><th>Rate</th><th>No TDS up to</th></tr>'+T.map(function(t){return '<tr data-c="'+t[0]+'" class="tds-row"><td>'+t[1]+'</td><td>'+t[2]+'</td><td>'+(t[6]==='sal'?'Slab':t[3]===t[4]?t[3]+'%':t[3]+'% / '+t[4]+'%')+'</td><td>'+lim(t)+'</td></tr>';}).join('')+'</table><p class="is-sub" style="margin:8px 0 0">All non-salary rows fall under section 393 of the Income-tax Act, 2025 from 1 April 2026. Without PAN: 20% or the normal rate if higher (5% for 194O and 194Q). Click a row to calculate it.</p>';
+$('chartT').addEventListener('click',function(e){var r=e.target.closest('[data-c]');if(!r)return;$('typ').value=r.dataset.c;render();$('isRes').scrollIntoView({behavior:'smooth',block:'start'});});
+/* interest */
+function intr(){var a=num($('iA').value),d=D($('iD').value),x=$('iX').value?D($('iX').value):d,p=$('iP').value?D($('iP').value):x,due=dueOf(x),m1=monthsPart(d,x),late=p>due,m2=late?monthsPart(x,p):0,i1=Math.round(a*.01*m1),i2=Math.round(a*.015*m2);
+ $('iOut').innerHTML='Late deduction: '+m1+' month'+(m1===1?'':'s')+' × 1% = <b>'+inr(i1)+'</b><br>Late deposit (due '+fd(due)+'): '+m2+' month'+(m2===1?'':'s')+' × 1.5% = <b>'+inr(i2)+'</b><br>Total interest: <b class="k">'+inr(i1+i2)+'</b><br><small>Each month or part of a month counts as a full month. Interest must be paid before filing the TDS statement.</small>';}
+['iA','iD','iX','iP'].forEach(function(i){$(i).addEventListener('input',intr);$(i).addEventListener('change',intr);});
+/* fee */
+function fee(){var q=+$('fQ').value,y=+$('fY').value,due=[new Date(y,6,31),new Date(y,9,31),new Date(y+1,0,31),new Date(y+1,4,31)][q],f=D($('fD').value),t=num($('fT').value),days=Math.max(0,Math.round((f-due)/864e5)),fe=Math.min(days*200,t);
+ $('fOut').innerHTML='Due date: <b>'+fd(due)+'</b><br>'+(days?days+' days late × ₹200 = '+inr(days*200)+(days*200>t?' (capped at the TDS amount)':'')+'<br>Late filing fee: <b class="k">'+inr(fe)+'</b><br><small>A penalty of ₹10,000 to ₹1 lakh can also apply if the statement is filed more than a year late or with wrong details.</small>':'✅ Filed on time. No late fee.');}
+['fQ','fY','fD','fT'].forEach(function(i){$(i).addEventListener('input',fee);$(i).addEventListener('change',fee);});
+/* calendar */
+(function(){var y=2026,rows=[],now=new Date();for(var m=0;m<12;m++){var dm=new Date(y,3+m,1),dd=dueOf(dm);rows.push([dd,'Deposit TDS deducted in '+dm.toLocaleDateString('en-IN',{month:'long',year:'numeric'})]);}
+ [[new Date(2026,6,31),'TDS statement for Q1 (Apr–Jun)'],[new Date(2026,9,31),'TDS statement for Q2 (Jul–Sep)'],[new Date(2027,0,31),'TDS statement for Q3 (Oct–Dec)'],[new Date(2027,4,31),'TDS statement for Q4 (Jan–Mar)'],[new Date(2027,5,15),'Form 16 to employees for FY 2026-27']].forEach(function(r){rows.push(r);});
+ rows.sort(function(a,b){return a[0]-b[0];});var nx=rows.filter(function(r){return r[0]>=new Date(now.getFullYear(),now.getMonth(),now.getDate());})[0];
+ $('calOut').innerHTML='<table class="is-tbl"><tr><th>Due date</th><th>What</th></tr>'+rows.map(function(r){return '<tr'+(r===nx?' class="ih"':'')+'><td>'+fd(r[0])+(r===nx?' ← next':'')+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</table><p class="is-sub" style="margin:8px 0 0">TDS certificates for non-salary payments are due within 15 days of the quarterly statement due date.</p>';})();
+/* bulk */
+var BR=[{t:'prof',a:75000},{t:'con',a:45000},{t:'rentB',a:60000}];
+function bdraw(){$('bRows').innerHTML=BR.map(function(r,i){return '<div class="gc-row tds-b" data-i="'+i+'"><select data-k="t">'+T.filter(function(t){return t[6]!=='sal';}).map(function(t){return '<option value="'+t[0]+'"'+(t[0]===r.t?' selected':'')+'>'+t[2]+' · '+esc(t[1].split(' (')[0])+'</option>';}).join('')+'</select><input data-k="a" inputmode="decimal" value="'+r.a+'" aria-label="Amount"><button type="button" class="x" aria-label="Remove">×</button></div>';}).join('');}
+function bulk(){var tot=0,ta=0,h='<table class="is-tbl"><tr><th>Bill</th><th>Amount</th><th>Rate</th><th>TDS</th><th>Net</th></tr>'+BR.map(function(r){var R=calc({typ:r.t,amt:num(r.a),prev:0,prevT:true,payee:PAYEE,pan:PAN,sn:false,gst:0,ldc:null});tot+=R.tds;ta+=num(r.a);return '<tr><td>'+R.t[2]+' · '+esc(R.t[1].split(' (')[0])+'</td><td>'+inr(num(r.a))+'</td><td>'+(R.tds?R.r+'%':'–')+'</td><td>'+inr(R.tds)+'</td><td>'+inr(R.net)+'</td></tr>';}).join('')+'<tr class="ih"><td>Total</td><td>'+inr(ta)+'</td><td></td><td>'+inr(tot)+'</td><td>'+inr(ta-tot)+'</td></tr></table>';$('bOut').innerHTML=h;}
+$('bRows').addEventListener('input',function(e){var r=e.target.closest('.tds-b');if(!r)return;BR[+r.dataset.i][e.target.dataset.k]=e.target.value;bulk();});
+$('bRows').addEventListener('change',function(e){var r=e.target.closest('.tds-b');if(!r)return;BR[+r.dataset.i][e.target.dataset.k]=e.target.value;bulk();});
+$('bRows').addEventListener('click',function(e){if(!e.target.classList.contains('x'))return;BR.splice(+e.target.closest('.tds-b').dataset.i,1);bdraw();bulk();});
+$('bAdd').onclick=function(){BR.push({t:'prof',a:''});bdraw();bulk();};
+[].forEach.call($('tabs').querySelectorAll('button'),function(b){b.addEventListener('click',function(){[].forEach.call($('tabs').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});[].forEach.call($('tabs').parentNode.querySelectorAll(':scope > .is-pane'),function(p){p.classList.toggle('on',p.dataset.p===b.dataset.p);});});});
+/* buttons */
+function flash(b,t){var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o;},1500);}
+function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){flash(b,'✓ Copied');});}catch(e){prompt('Copy',t);}}
+function summary(){var R=window.__tds,o=st();if(!R)return '';return 'TDS calculation\nPayment: '+R.t[1]+' (section 393, old '+R.t[2]+')\nAmount: '+inr(o.amt)+'\nTDS @ '+R.r+'%: '+inr(R.tds)+'\nNet payable: '+inr(R.net)+'\n\nCalculated at https://www.cooridorstore.in/tds-calculator';}
+$('cp').onclick=function(){copy(summary(),this);};
+$('wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(summary()),'_blank','noopener');};
+$('sh').onclick=function(){var o=st();copy(location.origin+location.pathname+'?type='+o.typ+'&amt='+o.amt+(o.prev?'&prev='+o.prev:'')+'&payee='+PAYEE+'&pan='+PAN,this);};
+$('pr').onclick=function(){window.print();};
+$('rs').onclick=function(){$('typ').value='prof';$('amt').value=100000;$('prev').value=0;$('prevT').value='1';$('gst').value=0;$('ldc').value='';$('sn').checked=false;$('pdt').value=today();$('ddt').value='';PAYEE='ind';PAN='y';['payee','pan'].forEach(function(id){[].forEach.call($(id).querySelectorAll('button'),function(x,k){x.classList.toggle('on',k===0);});});render();bulk();};
+/* init */
+$('pdt').value=today();var t0=new Date();t0.setDate(t0.getDate()-40);$('iD').value=t0.toISOString().slice(0,10);$('iX').value=today();$('iP').value=today();$('fD').value=today();
+try{var Q=new URLSearchParams(location.search);if(Q.get('type')&&BY[Q.get('type')])$('typ').value=Q.get('type');if(Q.get('amt'))$('amt').value=Q.get('amt');if(Q.get('prev'))$('prev').value=Q.get('prev');
+ if(Q.get('payee')==='oth'){PAYEE='oth';[].forEach.call($('payee').querySelectorAll('button'),function(x){x.classList.toggle('on',x.dataset.v==='oth');});}if(Q.get('pan')==='n'){PAN='n';[].forEach.call($('pan').querySelectorAll('button'),function(x){x.classList.toggle('on',x.dataset.v==='n');});}}catch(e){}
+window.addEventListener('langchange',render);
+bdraw();render();intr();fee();bulk();
+window.__tdsCalc=calc;
+})();
 </script>
+
 </body>
 </html>
