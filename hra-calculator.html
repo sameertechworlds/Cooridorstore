@@ -1,85 +1,396 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HRA Calculator: Exempt &amp; Taxable HRA (FY 2026-27)</title>
-<meta name="description" content="Free HRA exemption calculator. Find exempt and taxable HRA from basic salary, rent paid and city using the three-limit rule, with full working for FY 2026-27.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRA Calculator 2026: HRA Exemption for 8 Metro Cities</title>
+<meta name="description" content="Free HRA exemption calculator for FY 2026-27: 50% for 8 metro cities, exempt and taxable HRA, tax saved, old vs new regime, rent to parents and 80GG.">
+<meta name="keywords" content="HRA calculator, HRA exemption calculator, HRA calculation formula, HRA metro cities 2026, HRA new tax regime, HRA rent to parents, landlord PAN HRA, TDS on rent, 80GG calculator, house rent allowance exemption">
 <link rel="canonical" href="https://www.cooridorstore.in/hra-calculator">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Cooridor Store"><meta property="og:locale" content="en_IN">
-<meta property="og:title" content="HRA Calculator: Exempt &amp; Taxable HRA (FY 2026-27)"><meta property="og:description" content="Find how much of your HRA is tax-free using the three-limit rule. Free, with full working."><meta property="og:url" content="https://www.cooridorstore.in/hra-calculator">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="HRA Calculator: Exempt &amp; Taxable HRA (FY 2026-27)"><meta name="twitter:description" content="Find how much of your HRA is tax-free using the three-limit rule. Free, with full working.">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="calc.css"><script src="app.js"></script>
+<meta property="og:title" content="HRA Calculator 2026: HRA Exemption for 8 Metro Cities"><meta property="og:description" content="Free HRA exemption calculator for FY 2026-27: 50% for 8 metro cities, exempt and taxable HRA, tax saved, old vs new regime, rent to parents and 80GG."><meta property="og:url" content="https://www.cooridorstore.in/hra-calculator">
+<meta property="og:image" content="https://www.cooridorstore.in/og-image.jpg">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="HRA Calculator 2026: HRA Exemption for 8 Metro Cities"><meta name="twitter:description" content="Free HRA exemption calculator for FY 2026-27: 50% for 8 metro cities, exempt and taxable HRA, tax saved, old vs new regime, rent to parents and 80GG.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calc.css">
+<style>
+:root{--is-pri:var(--pri,#2563eb);--is-acc:var(--acc,#10b981);--is-sur:var(--sur,#fff);--is-line:var(--line,#e2e8f0);--is-txt:var(--txt,#0f172a);--is-soft:var(--soft,#f1f5f9);--is-mut:#64748b;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac}
+[data-theme=dark]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b}
+.is-new{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.is-new span{font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--is-acc) 14%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-acc) 40%,var(--is-line));color:var(--is-txt)}
+.is-lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.is-card{background:var(--is-sur);border:1px solid var(--is-line);border-radius:18px;padding:22px;position:relative}
+.is-card.top:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--is-pri),var(--is-acc))}
+.is-sec{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--is-mut);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.is-sec:first-child{margin-top:0}
+.is-sec:after{content:"";flex:1;height:1px;background:var(--is-line)}
+.is-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.is-f{margin-bottom:12px}
+.is-f label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px;color:var(--is-txt)}
+.is-f input,.is-f select{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:11px 12px;font:inherit;font-size:.95rem}
+.is-f input:focus,.is-f select:focus{outline:none;border-color:var(--is-pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--is-pri) 20%,transparent)}
+.is-f small{display:block;color:var(--is-mut);font-size:.76rem;margin-top:5px;line-height:1.4}
+.is-f .big{font-size:1.15rem;font-weight:700}
+.is-seg{display:flex;gap:6px;flex-wrap:wrap}
+.is-seg button{flex:1;min-width:90px;border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);padding:9px 10px;border-radius:10px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.is-seg button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.is-tg{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--is-line);font-size:.88rem}
+.is-tg span small{display:block;color:var(--is-mut);font-size:.75rem;margin-top:2px}
+.is-sw{position:relative;width:44px;height:24px;flex:none;margin-top:2px}
+.is-sw input{opacity:0;width:0;height:0}
+.is-sw i{position:absolute;inset:0;background:var(--is-line);border-radius:99px;cursor:pointer;transition:.2s}
+.is-sw i:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.is-sw input:checked+i{background:var(--is-pri)}
+.is-sw input:checked+i:before{transform:translateX(20px)}
+.is-adv{margin-top:6px}
+.is-adv summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--is-pri);padding:8px 0}
+.is-res{position:sticky;top:86px}
+.is-lbl{font-size:.85rem;color:var(--is-mut);font-weight:600}
+.is-hero{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;color:var(--is-pri);line-height:1.1;margin:4px 0}
+.is-sub{font-size:.88rem;color:var(--is-mut)}
+.is-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--is-acc) 14%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-acc) 45%,var(--is-line))}
+.is-warn{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.82rem;line-height:1.5;background:color-mix(in srgb,#f59e0b 12%,var(--is-sur));border:1px solid color-mix(in srgb,#f59e0b 45%,var(--is-line))}
+.is-bar{display:flex;gap:2px;height:30px;margin:18px 0 10px;position:relative}
+.is-bar div{height:100%;min-width:3px;cursor:pointer;transition:filter .15s}
+.is-bar div:first-child{border-radius:4px 0 0 4px}
+.is-bar div:last-child{border-radius:0 4px 4px 0}
+.is-bar div:only-child{border-radius:4px}
+.is-bar div:hover{filter:brightness(1.08) saturate(1.1)}
+.is-leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.82rem}
+.is-leg span{display:flex;align-items:center;gap:7px;color:var(--is-txt)}
+.is-leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.is-leg b{margin-left:auto;font-weight:700}
+.is-tip{position:fixed;pointer-events:none;background:var(--is-txt);color:var(--is-sur);font-size:.8rem;font-weight:600;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:90;white-space:nowrap}
+.is-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:14px}
+.is-tbl th{text-align:right;font-size:.74rem;color:var(--is-mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 4px;border-bottom:1px solid var(--is-line)}
+.is-tbl th:first-child{text-align:left}
+.is-tbl td{padding:8px 4px;border-bottom:1px dashed var(--is-line);text-align:right;font-variant-numeric:tabular-nums}
+.is-tbl td:first-child{text-align:left;color:var(--is-txt)}
+.is-tbl tr.h td{font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--is-mut);border-bottom:none;padding-top:14px}
+.is-tbl tr.t td{font-weight:800;border-bottom:1px solid var(--is-line)}
+.is-tbl tr.ih td{font-weight:800;font-size:1rem;color:var(--is-pri);border-bottom:none}
+.is-tbl td.neg{color:#dc2626}
+.is-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.is-cmp div{border:1px solid var(--is-line);border-radius:12px;padding:12px;background:var(--is-soft)}
+.is-cmp div.best{border-color:var(--is-acc);background:color-mix(in srgb,var(--is-acc) 10%,var(--is-sur))}
+.is-cmp b{display:block;font-size:1.1rem;margin-top:4px}
+.is-cmp small{color:var(--is-mut);font-size:.76rem}
+.is-tools{margin-top:22px}
+.is-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.is-tabs button{border:1px solid var(--is-line);background:var(--is-soft);color:var(--is-txt);padding:10px 14px;border-radius:10px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.is-tabs button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.is-pane{display:none}
+.is-pane.on{display:block}
+.is-pane .is-g3{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.is-out{margin-top:6px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--is-pri) 7%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-pri) 30%,var(--is-line));font-size:.92rem;line-height:1.7}
+.is-out b.k{font-size:1.4rem;color:var(--is-pri)}
+.is-work{margin-top:16px}
+.is-work summary{cursor:pointer;font-weight:700;font-size:.88rem}
+.is-work pre{white-space:pre-wrap;font-size:.8rem;line-height:1.6;background:var(--is-soft);border-radius:10px;padding:12px;margin-top:8px;overflow:auto}
+.is-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.is-btn{border:1px solid var(--is-line);background:var(--is-soft);color:var(--is-txt);padding:9px 14px;border-radius:10px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.is-btn:hover{border-color:var(--is-pri)}
+.art details{background:var(--is-sur);border:1px solid var(--is-line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.art summary{font-weight:600;cursor:pointer;color:var(--is-txt)}
+.art details p{margin:8px 0 0}
+.art table{width:100%;border-collapse:collapse;font-size:.88rem}
+.art td,.art th{border-bottom:1px solid var(--is-line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:900px){.is-lay{grid-template-columns:1fr}.is-res{position:static}.is-pane .is-g3{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.is-g2,.is-cmp,.is-leg{grid-template-columns:1fr}.is-hero{font-size:2.1rem}.is-pane .is-g3{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden}#isRes,#isRes *{visibility:visible}#isRes{position:absolute;left:0;top:0;width:100%;border:none}.is-btns,.is-work,.is-tools{display:none}}
+
+.is-seg button small{display:block;font-size:.72rem;font-weight:500;opacity:.75;margin-top:2px}.is-seg button.on small{opacity:.9;color:#fff}a.is-btn{text-decoration:none}
+.gc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gc-chips button{border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);border-radius:99px;padding:5px 11px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}.gc-chips button:hover{border-color:var(--is-pri)}
+.gc-rates{display:flex;flex-wrap:wrap;gap:8px}.gc-rates>button{min-width:62px;border:1.5px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);border-radius:12px;padding:11px 12px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+.gc-rates>button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff;box-shadow:0 8px 18px -10px var(--is-pri)}
+.gc-own{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--is-line);border-radius:12px;padding:4px 10px;font-weight:700;font-size:.9rem;color:var(--is-mut)}.gc-own.on{border-style:solid;border-color:var(--is-pri);color:var(--is-pri)}
+.gc-own input{width:58px;border:none;background:transparent;font:inherit;font-weight:800;font-size:1rem;color:var(--is-txt);padding:6px 0;outline:none;text-align:center}
+.gc-find{position:relative}.gc-res{display:none;position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--is-sur);border:1px solid var(--is-line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(15,23,42,.45);overflow:hidden}.gc-res.on{display:block}
+.gc-res button{display:flex;justify-content:space-between;gap:10px;width:100%;border:none;border-bottom:1px solid var(--is-line);background:transparent;color:var(--is-txt);text-align:left;padding:11px 14px;font:inherit;font-size:.92rem;cursor:pointer}.gc-res button:hover{background:var(--is-soft)}.gc-res button b{color:var(--is-pri)}
+.gc-none{padding:12px 14px;font-size:.88rem;color:var(--is-mut)}
+.gc-more{margin-top:6px;border-top:1px solid var(--is-line);padding-top:12px}.gc-more summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--is-pri)}
+.gc-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
+.gc-row{display:grid;grid-template-columns:minmax(0,2fr) 70px minmax(0,1fr) 90px 34px;gap:8px;margin-bottom:8px;align-items:center}
+.gc-row input,.gc-row select{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:9px 10px;font:inherit;font-size:.9rem}
+.gc-hd{font-size:.75rem;font-weight:700;color:var(--is-mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.gc-row .x{border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-mut);border-radius:10px;font-size:1.15rem;cursor:pointer;height:38px}
+.gc-add{border:1px dashed var(--is-line);background:transparent;color:var(--is-pri);font:inherit;font-weight:700;padding:9px 12px;border-radius:10px;cursor:pointer;width:100%;margin:2px 0 12px}
+.is-tools .is-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.is-kw{font-size:.88rem;line-height:1.9;color:var(--is-mut)}
+@media(max-width:620px){.gc-row{grid-template-columns:minmax(0,1fr) 54px 80px 70px 30px;gap:5px}.gc-row input,.gc-row select{padding:8px 6px;font-size:.82rem}.is-tools .is-g3{grid-template-columns:1fr}.gc-rates>button{min-width:54px;padding:10px 8px}}
+.hr-p{border:1px solid var(--is-line);border-radius:14px;padding:12px 12px 2px;margin-bottom:10px}.hr-p:only-child{border:none;padding:0}
+.hr-ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.hr-x{border:none;background:none;color:#DC2626;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.hr-add{border:1px dashed var(--is-line);background:transparent;color:var(--is-pri);font:inherit;font-weight:700;font-size:.86rem;padding:10px 12px;border-radius:10px;cursor:pointer;width:100%;margin:4px 0 6px}
+.hr-lim{display:flex;flex-direction:column;gap:8px;margin:8px 0 14px}.hr-l{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.88rem}
+.hr-b{height:10px;background:var(--is-soft);border-radius:99px;overflow:hidden}.hr-b i{display:block;height:100%;background:#94A3B8;border-radius:99px}.hr-l.low .hr-b i{background:var(--is-acc,#10B981)}.hr-l.low b{color:var(--is-acc,#059669)}
+.hr-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}.hr-ck{list-style:none;padding:0;margin:0}.hr-ck li{padding:8px 0;border-bottom:1px solid var(--is-line)}.hr-ck input{margin-right:8px;accent-color:var(--is-pri)}
+.is-tools .is-g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
+optgroup{font-weight:700}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.cooridorstore.in/#organization", "name": "Cooridor Store", "url": "https://www.cooridorstore.in/", "logo": {"@type": "ImageObject", "url": "https://www.cooridorstore.in/og-image.jpg"}}, {"@type": "WebSite", "@id": "https://www.cooridorstore.in/#website", "url": "https://www.cooridorstore.in/", "name": "Cooridor Store", "inLanguage": "en-IN", "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "WebPage", "@id": "https://www.cooridorstore.in/hra-calculator#webpage", "url": "https://www.cooridorstore.in/hra-calculator", "name": "HRA Calculator 2026: Exempt HRA and Tax Saved", "inLanguage": "en-IN", "isPartOf": {"@id": "https://www.cooridorstore.in/#website"}, "dateModified": "2026-12-10", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.cooridorstore.in/"}, {"@type": "ListItem", "position": 2, "name": "HRA Calculator", "item": "https://www.cooridorstore.in/hra-calculator"}]}}, {"@type": "SoftwareApplication", "name": "HRA Exemption Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "url": "https://www.cooridorstore.in/hra-calculator", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "HowTo", "name": "How to calculate HRA exemption", "step": [{"@type": "HowToStep", "name": "Enter salary details", "text": "Enter basic plus DA, HRA received and rent paid, per month or per year."}, {"@type": "HowToStep", "name": "Choose your city", "text": "Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad get 50% from FY 2026-27; other cities get 40%."}, {"@type": "HowToStep", "name": "Add periods if rent changed", "text": "Add a period for each change in rent or city during the year."}, {"@type": "HowToStep", "name": "Read the result", "text": "See exempt and taxable HRA, tax saved and the old vs new regime comparison."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which cities are metro for HRA from April 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. They get the 50% limit from FY 2026-27. All other cities get 40%."}}, {"@type": "Question", "name": "Are Noida and Gurugram metro cities for HRA?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only the eight listed cities count. Noida, Gurugram, Ghaziabad, Faridabad, Thane and Navi Mumbai get the 40% limit, even though they are in metro regions."}}, {"@type": "Question", "name": "Can I claim HRA in the new tax regime?", "acceptedAnswer": {"@type": "Answer", "text": "No. HRA exemption is allowed only in the old regime. In the new regime the full HRA is taxable, but the lower slabs may still make it cheaper for you."}}, {"@type": "Question", "name": "Can I pay rent to my parents and claim HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the parent owns the house, the rent is actually paid (preferably by bank transfer), there is a rent agreement, and the parent shows the rent as income in their tax return. Check the \"Rent to parents\" tab to see whether it saves the family tax overall."}}, {"@type": "Question", "name": "Is the landlord's PAN mandatory for HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Your employer needs the landlord's PAN if the rent you pay is more than ₹1 lakh a year. If the landlord has no PAN, a signed declaration from the landlord is usually accepted."}}, {"@type": "Question", "name": "Do I need to deduct TDS on rent?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you pay more than ₹50,000 a month. Individuals and HUFs paying such rent must deduct 2% TDS and deposit it, even if they are salaried and not under audit."}}, {"@type": "Question", "name": "Can I claim HRA if I forgot to submit proof to my employer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can claim the exemption while filing your income tax return under the old regime, as long as you keep the rent receipts and other proof."}}, {"@type": "Question", "name": "Can I claim HRA and home loan interest together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in the old regime, if you live in a rented home and the house you own is elsewhere, or you have a genuine reason to live on rent in the same city."}}, {"@type": "Question", "name": "How much rent should I pay to get the full HRA exemption?", "acceptedAnswer": {"@type": "Answer", "text": "Rent should be at least the lower of your HRA and the 50% or 40% limit, plus 10% of basic. The calculator shows this amount under the result and in the \"Best rent for full exemption\" tab."}}, {"@type": "Question", "name": "I get no HRA in my salary. Can I still save tax on rent?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, under section 80GG in the old regime: the lowest of ₹5,000 a month, 25% of total income, or rent minus 10% of total income, provided you do not own a house where you live. Use the \"No HRA? 80GG\" tab."}}]}]}</script>
 </head>
 <body>
 <div id="site-header"></div>
 <main class="container page">
-  <div class="crumb"><a href="/">Home</a> › <span data-en="HRA Calculator" data-hi="HRA कैलकुलेटर">HRA Calculator</span></div>
-  <div class="ph">
-    <h1 data-en="HRA Exemption Calculator" data-hi="HRA छूट कैलकुलेटर">HRA Exemption Calculator</h1>
-    <p data-en="Find out how much of your House Rent Allowance is tax-free and how much is taxable." data-hi="जानिए आपके HRA का कितना हिस्सा टैक्स-फ़्री है और कितना टैक्सेबल।">Find out how much of your House Rent Allowance is tax-free and how much is taxable.</p>
-  </div>
-  <div class="lay">
-    <div class="card box">
-      <h3 data-en="Enter monthly amounts" data-hi="मासिक रकम डालें">Enter monthly amounts</h3>
-      <div class="f"><label data-en="Basic salary + DA (₹/month)" data-hi="बेसिक सैलरी + DA (₹/महीना)">Basic salary + DA (₹/month)</label><input type="number" id="basic" value="40000"></div>
-      <div class="f"><label data-en="HRA received (₹/month)" data-hi="मिलने वाला HRA (₹/महीना)">HRA received (₹/month)</label><input type="number" id="hra" value="20000"></div>
-      <div class="f"><label data-en="Rent paid (₹/month)" data-hi="दिया गया किराया (₹/महीना)">Rent paid (₹/month)</label><input type="number" id="rent" value="18000"></div>
-      <div class="f"><label data-en="City" data-hi="शहर">City</label>
-        <div class="chips"><button onclick="chip(1,this)" data-en="Metro (50%)" data-hi="मेट्रो (50%)">Metro (50%)</button><button class="on" onclick="chip(0,this)" data-en="Non-metro (40%)" data-hi="नॉन-मेट्रो (40%)">Non-metro (40%)</button></div></div>
-    </div>
-    <div class="card box">
-      <div class="lbl" data-en="Exempt HRA (yearly)" data-hi="टैक्स-फ़्री HRA (सालाना)">Exempt HRA (yearly)</div>
-      <div class="big" id="big">₹0</div>
-      <table class="rt" id="rows"></table>
-      <div class="work"><b data-en="How we calculated it" data-hi="कैलकुलेशन कैसे हुई">How we calculated it</b><pre id="work"></pre></div>
-      <p class="note" data-en="HRA exemption is available only under the old tax regime." data-hi="HRA छूट सिर्फ़ पुरानी टैक्स रिजीम में मिलती है।">HRA exemption is available only under the old tax regime.</p>
-    </div>
+ <div class="crumb"><a href="index.html">Home</a> › <span data-en="HRA Calculator" data-hi="HRA कैलकुलेटर">HRA Calculator</span></div>
+ <div class="ph">
+  <h1 data-en="HRA Calculator 2026: Exempt HRA and Tax Saved" data-hi="HRA कैलकुलेटर 2026: छूट वाला HRA और टैक्स बचत">HRA Calculator 2026: Exempt HRA and Tax Saved</h1>
+  <p data-en="Find how much of your house rent allowance is tax-free, how much tax it saves, and whether the old or new regime is better for you. Updated for the 8 metro cities rule from April 2026." data-hi="जानें आपके HRA का कितना हिस्सा टैक्स-फ्री है, इससे कितना टैक्स बचता है, और आपके लिए पुरानी या नई रिजीम बेहतर है। अप्रैल 2026 से 8 मेट्रो शहरों वाले नियम के साथ अपडेटेड।">Find how much of your house rent allowance is tax-free, how much tax it saves, and whether the old or new regime is better for you. Updated for the 8 metro cities rule from April 2026.</p>
+  <div class="is-new"><span>✅ 8 metro cities from FY 2026-27</span><span>✅ Rent or city changed mid-year</span><span>✅ Tax saved, old vs new regime</span><span>✅ Rent needed for full exemption</span><span>✅ 80GG if you get no HRA</span><span>✅ Landlord PAN and TDS check</span></div>
+ </div>
+
+ <div class="is-lay">
+  <div class="is-card top">
+   <div class="is-g2">
+    <div class="is-f"><label for="fy">Financial year</label><select id="fy"><option value="2027" selected>FY 2026-27 (8 metro cities)</option><option value="2026">FY 2025-26 (4 metro cities)</option></select></div>
+    <div class="is-f"><label>Enter amounts</label><div class="is-seg" id="per"><button type="button" data-v="m" class="on">Per month</button><button type="button" data-v="y">Per year</button></div></div>
+   </div>
+   <div id="periods"></div>
+   <button type="button" class="hr-add" id="addP">+ Rent or city changed during the year? Add another period</button>
+
+   <div class="is-sec">For tax saving and regime comparison</div>
+   <div class="is-g2">
+    <div class="is-f"><label for="gross">Annual gross salary, ₹</label><input id="gross" inputmode="decimal" value="1200000"><small id="grossW">Total CTC minus employer PF and gratuity</small></div>
+    <div class="is-f"><label for="ded">Other old-regime deductions, ₹</label><input id="ded" inputmode="decimal" value="150000"><small>80C, 80D, NPS, home-loan interest and so on</small></div>
+   </div>
   </div>
 
-  <article class="art">
-    <h2>What is HRA?</h2>
-    <p>House Rent Allowance (HRA) is a part of salary paid by employers to help employees pay rent. Under Section 10(13A) of the Income Tax Act, a portion of HRA can be tax-free if you live in a rented house.</p>
-    <h2>HRA exemption formula</h2>
-    <p>The exempt HRA is the <b>lowest</b> of these three amounts:</p>
-    <div class="fx">1. Actual HRA received<br>2. Rent paid − 10% of (Basic + DA)<br>3. 50% of (Basic + DA) in metro cities, or 40% elsewhere</div>
-    <p>Metro cities for HRA are Delhi, Mumbai, Kolkata and Chennai. The remaining HRA is added to your taxable salary.</p>
-    <h2>Worked example</h2>
-    <p>Basic + DA = ₹40,000 per month, HRA = ₹20,000, rent = ₹18,000, non-metro city.</p>
-    <ol><li>Actual HRA = ₹20,000</li><li>Rent − 10% of basic = 18,000 − 4,000 = ₹14,000</li><li>40% of basic = ₹16,000</li></ol>
-    <p>The lowest is ₹14,000 per month, so ₹1,68,000 a year is tax-free and ₹72,000 a year is taxable.</p>
-    <h2>Documents you need</h2>
-    <ul><li>Rent receipts or rent agreement</li><li>Landlord's PAN if annual rent is above ₹1,00,000</li></ul>
-    <h2>Frequently asked questions</h2>
-    <h3>Can I claim HRA in the new tax regime?</h3>
-    <p>No. HRA exemption is available only if you choose the old tax regime.</p>
-    <h3>Can I pay rent to my parents and claim HRA?</h3>
-    <p>Yes, if you genuinely pay rent and your parent owns the house. They must show the rent as income.</p>
-    <h2>Related tools</h2>
-    <div class="related"><a class="card" href="income-tax-calculator.html">📊 Income Tax Calculator</a><a class="card" href="gst-calculator.html">🧮 GST Calculator</a><a class="card" href="tds-calculator.html">✂️ TDS Calculator</a></div>
-    <p class="note">Results are for guidance only. Please verify with a tax professional before filing.</p>
-  </article>
+  <div class="is-card is-res" id="isRes">
+   <div class="is-lbl">Tax-free HRA for the year</div>
+   <div class="is-hero" id="hero">₹0</div>
+   <div class="is-sub" id="heroSub"></div>
+   <div class="is-chip" id="chip"></div>
+   <div id="warns"></div>
+   <div class="is-lbl" style="margin-top:14px">The three limits (the lowest one is exempt)</div>
+   <div class="hr-lim" id="lim"></div>
+   <div class="is-cmp" id="cmp"></div>
+   <table class="is-tbl" id="tbl"></table>
+   <div class="is-out" id="tipBox"></div>
+   <div class="is-btns"><button type="button" class="is-btn hr-wa" id="wa">WhatsApp</button><button type="button" class="is-btn" id="cp">📋 Copy</button><button type="button" class="is-btn" id="sh">🔗 Share link</button><button type="button" class="is-btn" id="pr">🖨️ Print</button><button type="button" class="is-btn" id="rs">↺ Reset</button></div>
+   <details class="is-work"><summary>How we calculated it</summary><pre id="work"></pre></details>
+  </div>
+ </div>
+
+ <div class="is-card is-tools">
+  <div class="is-tabs" id="tabs">
+   <button type="button" data-p="gg" class="on">🏠 No HRA? 80GG</button>
+   <button type="button" data-p="rent">🎯 Best rent for full exemption</button>
+   <button type="button" data-p="par">👨‍👩‍👦 Rent to parents</button>
+   <button type="button" data-p="docs">📑 Proof checklist</button>
+  </div>
+  <div class="is-pane on" data-p="gg">
+   <p class="is-sub" style="margin:0 0 10px">For the self-employed, or employees whose salary has no HRA. Old regime only.</p>
+   <div class="is-g3"><div class="is-f"><label for="ggInc">Total income before 80GG (yearly), ₹</label><input id="ggInc" inputmode="decimal" value="900000"></div><div class="is-f"><label for="ggRent">Rent paid (yearly), ₹</label><input id="ggRent" inputmode="decimal" value="180000"></div></div>
+   <div class="is-out" id="ggOut"></div>
+  </div>
+  <div class="is-pane" data-p="rent"><div class="is-out" id="rentOut"></div></div>
+  <div class="is-pane" data-p="par">
+   <div class="is-g3"><div class="is-f"><label for="pRent">Yearly rent you would pay to parents, ₹</label><input id="pRent" inputmode="decimal" value="240000"></div><div class="is-f"><label for="pSlab">Parent's tax slab</label><select id="pSlab"><option value="0">No tax (income below limit)</option><option value="0.05">5%</option><option value="0.1">10%</option><option value="0.2">20%</option><option value="0.3" >30%</option></select></div></div>
+   <div class="is-out" id="parOut"></div>
+  </div>
+  <div class="is-pane" data-p="docs"><ul class="hr-ck" id="ck"></ul></div>
+ </div>
+ <div class="is-tip" id="tip"></div>
+
+ <article class="art">
+  <h2>What is HRA?</h2>
+  <p>House Rent Allowance (HRA) is the part of your salary that your employer pays to help with rent. If you live in a rented home and choose the <b>old tax regime</b>, part or all of your HRA is tax-free. The rest is added to your taxable salary. This HRA calculator works out the exact tax-free amount, the taxable part, how much income tax it saves you and whether the old or new regime leaves you better off.</p>
+
+  <h2>What changed in HRA rules from April 2026?</h2>
+  <p>From <b>1 April 2026</b>, the Income-tax Rules, 2026 under the new Income-tax Act, 2025 raised the number of cities that get the higher 50% limit from four to <b>eight</b>.</p>
+  <table><thead><tr><th>City</th><th>FY 2025-26</th><th>FY 2026-27 onwards</th></tr></thead><tbody>
+   <tr><td>Delhi, Mumbai, Kolkata, Chennai</td><td>50% of basic</td><td>50% of basic</td></tr>
+   <tr><td>Bengaluru, Hyderabad, Pune, Ahmedabad</td><td>40% of basic</td><td><b>50% of basic</b></td></tr>
+   <tr><td>All other cities (including Noida, Gurugram, Thane)</td><td>40% of basic</td><td>40% of basic</td></tr></tbody></table>
+  <p>For someone in Bengaluru with basic pay of ₹60,000 a month, the third limit rises from ₹24,000 to ₹30,000 a month, which can make up to ₹72,000 a year more of the HRA tax-free. Read more in our guide to <a href="hra-exemption-calculation-2026.html">HRA exemption in 2026</a>.</p>
+
+  <h2>How is HRA exemption calculated?</h2>
+  <p>The tax-free HRA is the <b>lowest</b> of these three amounts, for the months you paid rent:</p>
+  <ol>
+   <li>HRA actually received from your employer.</li>
+   <li>Rent paid minus 10% of salary.</li>
+   <li>50% of salary in the eight metro cities, or 40% elsewhere.</li>
+  </ol>
+  <p>Here "salary" means basic pay plus dearness allowance that counts for retirement benefits, plus any commission fixed as a percentage of turnover. It does not include HRA, special allowance or bonus. If your rent or city changed during the year, the calculation is done separately for each period and added up, which the calculator above does with "Add another period".</p>
+
+  <h2>Worked examples</h2>
+  <table><thead><tr><th>Yearly figures</th><th>Pune (FY 2026-27)</th><th>Lucknow</th><th>Delhi, high rent</th></tr></thead><tbody>
+   <tr><td>Basic + DA</td><td>₹7,20,000</td><td>₹4,80,000</td><td>₹6,00,000</td></tr>
+   <tr><td>HRA received</td><td>₹3,60,000</td><td>₹1,92,000</td><td>₹2,40,000</td></tr>
+   <tr><td>Rent paid</td><td>₹3,00,000</td><td>₹1,80,000</td><td>₹4,80,000</td></tr>
+   <tr><td>1. HRA received</td><td>₹3,60,000</td><td>₹1,92,000</td><td>₹2,40,000</td></tr>
+   <tr><td>2. Rent − 10% of basic</td><td>₹2,28,000</td><td>₹1,32,000</td><td>₹4,20,000</td></tr>
+   <tr><td>3. 50% / 40% of basic</td><td>₹3,60,000</td><td>₹1,92,000</td><td>₹3,00,000</td></tr>
+   <tr><td><b>Exempt HRA</b></td><td><b>₹2,28,000</b></td><td><b>₹1,32,000</b></td><td><b>₹2,40,000</b></td></tr>
+   <tr><td>Taxable HRA</td><td>₹1,32,000</td><td>₹60,000</td><td>₹0</td></tr></tbody></table>
+
+  <h2>HRA in the old vs new tax regime</h2>
+  <p>HRA exemption is available <b>only in the old regime</b>. In the new regime, all HRA is taxable, but the slabs are lower, there is a ₹75,000 standard deduction and income up to ₹12 lakh is tax-free. So HRA alone does not decide which regime is better. As a rule of thumb, the old regime wins when your HRA exemption plus other deductions (80C, 80D, home-loan interest, NPS) are large. The calculator shows both taxes side by side so you can choose with real numbers.</p>
+
+  <h2>What documents do you need to claim HRA?</h2>
+  <ul>
+   <li><b>Rent receipts</b> for each month, signed by the landlord.</li>
+   <li>A <b>rent agreement</b> showing the address, rent and period.</li>
+   <li>The <b>landlord's PAN</b> if annual rent is more than ₹1 lakh.</li>
+   <li>Proof of payment, ideally by bank transfer or UPI.</li>
+   <li>If monthly rent is above ₹50,000, proof that you deducted <b>2% TDS</b> on rent and deposited it.</li>
+  </ul>
+  <p>Need receipts? Use our free <a href="rent-receipt-generator.html">rent receipt generator</a>.</p>
+
+  <h2>Can you claim HRA and home loan interest together?</h2>
+  <p>Yes, in the old regime, if you live in a rented home and own a house elsewhere, for example a flat in your home town or one that is still under construction. You can also claim both if you own a house in the same city but live in a rented one for a genuine reason, such as distance from the office; keep proof of why. Home-loan interest on a self-occupied house is limited to ₹2 lakh a year.</p>
+
+  <h2>What do the terms mean?</h2>
+  <h3>Basic salary</h3><p>The fixed part of pay before allowances. Under the Labour Codes, basic plus DA should be at least half of total pay.</p>
+  <h3>Exempt HRA</h3><p>The part of HRA that is not taxed, worked out with the three-limit formula.</p>
+  <h3>Taxable HRA</h3><p>HRA received minus exempt HRA. It is added to your salary income.</p>
+  <h3>Section 80GG</h3><p>A rent deduction of up to ₹60,000 a year for people who pay rent but receive no HRA. Old regime only.</p>
+  <h3>Metro city for HRA</h3><p>A city listed in the tax rules for the 50% limit. Being in a metro region, such as Noida or Gurugram, does not make a city a metro for HRA.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details><summary>Which cities are metro for HRA from April 2026?</summary><p>Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. They get the 50% limit from FY 2026-27. All other cities get 40%.</p></details>
+  <details><summary>Are Noida and Gurugram metro cities for HRA?</summary><p>No. Only the eight listed cities count. Noida, Gurugram, Ghaziabad, Faridabad, Thane and Navi Mumbai get the 40% limit, even though they are in metro regions.</p></details>
+  <details><summary>Can I claim HRA in the new tax regime?</summary><p>No. HRA exemption is allowed only in the old regime. In the new regime the full HRA is taxable, but the lower slabs may still make it cheaper for you.</p></details>
+  <details><summary>Can I pay rent to my parents and claim HRA?</summary><p>Yes, if the parent owns the house, the rent is actually paid (preferably by bank transfer), there is a rent agreement, and the parent shows the rent as income in their tax return. Check the "Rent to parents" tab to see whether it saves the family tax overall.</p></details>
+  <details><summary>Is the landlord's PAN mandatory for HRA?</summary><p>Your employer needs the landlord's PAN if the rent you pay is more than ₹1 lakh a year. If the landlord has no PAN, a signed declaration from the landlord is usually accepted.</p></details>
+  <details><summary>Do I need to deduct TDS on rent?</summary><p>Yes, if you pay more than ₹50,000 a month. Individuals and HUFs paying such rent must deduct 2% TDS and deposit it, even if they are salaried and not under audit.</p></details>
+  <details><summary>Can I claim HRA if I forgot to submit proof to my employer?</summary><p>Yes. You can claim the exemption while filing your income tax return under the old regime, as long as you keep the rent receipts and other proof.</p></details>
+  <details><summary>Can I claim HRA and home loan interest together?</summary><p>Yes, in the old regime, if you live in a rented home and the house you own is elsewhere, or you have a genuine reason to live on rent in the same city.</p></details>
+  <details><summary>How much rent should I pay to get the full HRA exemption?</summary><p>Rent should be at least the lower of your HRA and the 50% or 40% limit, plus 10% of basic. The calculator shows this amount under the result and in the "Best rent for full exemption" tab.</p></details>
+  <details><summary>I get no HRA in my salary. Can I still save tax on rent?</summary><p>Yes, under section 80GG in the old regime: the lowest of ₹5,000 a month, 25% of total income, or rent minus 10% of total income, provided you do not own a house where you live. Use the "No HRA? 80GG" tab.</p></details>
+
+  <section class="sources">
+   <h2>Which official websites should I check?</h2>
+   <ul>
+    <li><a href="https://incometaxindia.gov.in/" target="_blank" rel="noopener">Income Tax Department</a>: Acts, Income-tax Rules 2026 and FAQs</li>
+    <li><a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income Tax e-Filing Portal</a>: file returns and claim HRA</li>
+    <li><a href="https://www.incometaxindia.gov.in/documents/d/guest/press-release-income-tax-act-2025-comes-into-force-from-01-april-2026-pdf" target="_blank" rel="noopener">CBDT: Income-tax Act, 2025 in force from 1 April 2026</a></li>
+    <li><a href="https://www.tdscpc.gov.in/" target="_blank" rel="noopener">TRACES</a>: TDS on rent forms and certificates</li>
+   </ul>
+  </section>
+
+  <h2>Guides from our blog</h2>
+  <div class="related">
+   <a href="hra-exemption-calculation-2026.html">HRA exemption 2026: 8 cities now get 50%</a>
+   <a href="new-tax-regime-slabs-2026-27.html">New tax regime slabs FY 2026-27</a>
+   <a href="tds-rate-chart-2026-27.html">TDS rate chart FY 2026-27 (TDS on rent)</a>
+   <a href="belated-itr-filing-2026.html">Belated ITR: last date 31 December 2026</a>
+   <a href="blog.html#labour-code-salary-pf-25000">New Labour Code: salary and PF changes</a>
+   <a href="blog.html">All guides on the blog →</a>
+  </div>
+
+  <h2>Which other tools can help?</h2>
+  <div class="related">
+   <a href="income-tax-calculator.html">Income Tax Calculator</a>
+   <a href="in-hand-salary-calculator.html">In-hand Salary Calculator</a>
+   <a href="80gg-calculator.html">80GG Calculator</a>
+   <a href="rent-receipt-generator.html">Rent Receipt Generator</a>
+   <a href="salary-slip-generator.html">Salary Slip Generator</a>
+   <a href="tds-calculator.html">TDS Calculator</a>
+  </div>
+
+  <h2>Popular searches</h2>
+  <p class="is-kw">HRA calculator · HRA exemption calculator · HRA calculation formula · HRA exemption 2026 · HRA metro cities list 2026 · HRA 50% Bengaluru Hyderabad Pune Ahmedabad · is Noida metro for HRA · is Gurgaon metro for HRA · HRA in new tax regime · HRA rent paid to parents · landlord PAN for HRA · TDS on rent above 50000 · HRA and home loan together · how much rent to pay for full HRA · HRA without rent receipts · 80GG calculator · house rent allowance tax exemption · HRA calculator FY 2026-27</p>
+  <p class="note">This calculator estimates HRA exemption and tax for resident individuals below 60, without surcharge. Check your Form 16 and the latest rules, or ask a tax professional, before filing.</p>
+ </article>
 </main>
 <div id="site-footer"></div>
+<script src="app.js"></script>
 <script>
-var metro=0;
-function chip(v,b){metro=v;b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');calc();}
-function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
-function g(id){return parseFloat(document.getElementById(id).value)||0;}
-function calc(){
-  var hi=(localStorage.getItem('lang')==='hi'),b=g('basic'),h=g('hra'),r=g('rent'),p=metro?50:40;
-  var c1=h,c2=Math.max(0,r-b*0.1),c3=b*p/100,ex=Math.min(c1,c2,c3),tx=h-ex;
-  document.getElementById('big').textContent=inr(ex*12);
-  document.getElementById('rows').innerHTML=
-   '<tr><td>'+(hi?'टैक्स-फ़्री HRA (महीना)':'Exempt HRA (monthly)')+'</td><td>'+inr(ex)+'</td></tr>'+
-   '<tr><td>'+(hi?'टैक्सेबल HRA (महीना)':'Taxable HRA (monthly)')+'</td><td>'+inr(tx)+'</td></tr>'+
-   '<tr class="tot"><td>'+(hi?'टैक्सेबल HRA (सालाना)':'Taxable HRA (yearly)')+'</td><td>'+inr(tx*12)+'</td></tr>';
-  document.getElementById('work').textContent=
-   'a) Actual HRA = '+inr(c1)+'\nb) Rent − 10% basic = '+inr(r)+' − '+inr(b*0.1)+' = '+inr(c2)+'\nc) '+p+'% of basic = '+inr(c3)+
-   '\n\nExempt = lowest of a, b, c = '+inr(ex)+' / month\nYearly = '+inr(ex)+' × 12 = '+inr(ex*12);
-}
-['basic','hra','rent'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});
-document.addEventListener('langchange',calc);
-document.addEventListener('DOMContentLoaded',calc);
+(function(){
+var $=function(i){return document.getElementById(i);};
+function num(v){v=String(v==null?'':v).replace(/[,₹\s]/g,'');var x=parseFloat(v);return isFinite(x)&&x>0?x:0;}
+function inr(x){var n=Math.round(x);return (n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN');}
+function words(x){x=Math.round(x);if(x>=1e7)return (x/1e7).toFixed(2).replace(/\.?0+$/,'')+' crore';if(x>=1e5)return (x/1e5).toFixed(2).replace(/\.?0+$/,'')+' lakh';if(x>=1e3)return (x/1e3).toFixed(1).replace(/\.0$/,'')+' thousand';return String(x);}
+var M4=['Delhi','Mumbai','Kolkata','Chennai'],M8=['Bengaluru','Hyderabad','Pune','Ahmedabad'];
+var OTHER=['Noida','Gurugram','Ghaziabad','Faridabad','Navi Mumbai','Thane','Jaipur','Lucknow','Chandigarh','Dehradun','Indore','Bhopal','Kochi','Coimbatore','Nagpur','Surat','Vadodara','Patna','Bhubaneswar','Visakhapatnam','Mysuru','Guwahati','Any other city'];
+var PER='m',P=[{mo:12,city:'Delhi',b:50000,h:20000,r:20000}];
+function pct(city,fy){return M4.indexOf(city)>-1?.5:(M8.indexOf(city)>-1&&fy===2027)?.5:.4;}
+function cityOpts(sel){var g=function(l,arr){return '<optgroup label="'+l+'">'+arr.map(function(c){return '<option'+(c===sel?' selected':'')+'>'+c+'</option>';}).join('')+'</optgroup>';};return g('Metro: 50% (all years)',M4)+g('Metro: 50% from FY 2026-27',M8)+g('Non-metro: 40%',OTHER);}
+function drawP(){var y=PER==='y';$('periods').innerHTML=P.map(function(p,i){return '<div class="hr-p" data-i="'+i+'">'+(P.length>1?'<div class="hr-ph"><b>Period '+(i+1)+'</b><button type="button" class="hr-x" data-x="'+i+'" aria-label="Remove period">✕ Remove</button></div>':'')+
+ '<div class="is-g2">'+(P.length>1?'<div class="is-f"><label>Number of months</label><input data-k="mo" inputmode="numeric" value="'+p.mo+'"></div>':'')+
+ '<div class="is-f"><label>City you live in</label><select data-k="city">'+cityOpts(p.city)+'</select><small class="hr-cm"></small></div>'+
+ '<div class="is-f"><label>Basic + DA, ₹ '+(y?(P.length>1?'for this period':'per year'):'per month')+'</label><input data-k="b" inputmode="decimal" value="'+p.b+'"'+(i===0?' class="big"':'')+'></div>'+
+ '<div class="is-f"><label>HRA received, ₹ '+(y?(P.length>1?'for this period':'per year'):'per month')+'</label><input data-k="h" inputmode="decimal" value="'+p.h+'"></div>'+
+ '<div class="is-f"><label>Rent paid, ₹ '+(y?(P.length>1?'for this period':'per year'):'per month')+'</label><input data-k="r" inputmode="decimal" value="'+p.r+'"></div></div></div>';}).join('');
+ $('addP').style.display=P.length>=3?'none':'';}
+function TX(old,ti){ti=Math.max(0,Math.round(ti/10)*10);var S=old?[[25e4,0],[5e5,.05],[1e6,.2],[1/0,.3]]:[[4e5,0],[8e5,.05],[12e5,.1],[16e5,.15],[20e5,.2],[24e5,.25],[1/0,.3]],t=0,p=0;S.forEach(function(s){if(ti>p){t+=(Math.min(ti,s[0])-p)*s[1];}p=s[0];});
+ if(old){if(ti<=5e5)t=Math.max(0,t-12500);}else{if(ti<=12e5)t=0;else if(t>ti-12e5)t=ti-12e5;}return Math.round(t*1.04/10)*10;}
+function calc(){var fy=+$('fy').value,y=PER==='y',rows=[],T={b:0,h:0,r:0,l1:0,l2:0,l3:0,ex:0,mo:0};
+ P.forEach(function(p){var mo=P.length>1?Math.max(0,Math.min(12,num(p.mo))):12,k=y?1:mo,b=num(p.b)*k,h=num(p.h)*k,r=num(p.r)*k,pc=pct(p.city,fy),l1=h,l2=Math.max(0,r-.1*b),l3=pc*b,ex=r>0&&h>0?Math.max(0,Math.min(l1,l2,l3)):0;
+  rows.push({mo:mo,b:b,h:h,r:r,pc:pc,l1:l1,l2:l2,l3:l3,ex:ex,city:p.city});T.b+=b;T.h+=h;T.r+=r;T.l1+=l1;T.l2+=l2;T.l3+=l3;T.ex+=ex;T.mo+=mo;});
+ T.tx=T.h-T.ex;var g=num($('gross').value),d=num($('ded').value);
+ var oldW=TX(1,g-Math.min(g,5e4)-T.ex-d),oldN=TX(1,g-Math.min(g,5e4)-d),nw=TX(0,g-Math.min(g,75e3));
+ return {fy:fy,rows:rows,T:T,g:g,d:d,oldW:oldW,oldN:oldN,nw:nw,saved:oldN-oldW};}
+var tip=$('tip');
+function render(){var R=calc(),T=R.T,y=PER==='y';
+ [].forEach.call(document.querySelectorAll('.hr-p'),function(el,i){var r=R.rows[i];if(!r)return;var c=r.city;el.querySelector('.hr-cm').textContent=(M8.indexOf(c)>-1&&R.fy===2026?'Counted as non-metro (40%) for FY 2025-26; 50% from FY 2026-27':Math.round(r.pc*100)+'% of basic'+(['Noida','Gurugram','Ghaziabad','Faridabad','Navi Mumbai','Thane'].indexOf(c)>-1?' · not a metro for HRA, even though it is in the metro region':''));});
+ $('hero').textContent=inr(T.ex);
+ $('heroSub').textContent=T.h?inr(T.ex/(T.mo||12))+' a month on average · '+(T.h?Math.round(T.ex/T.h*100):0)+'% of your HRA is tax-free · taxable HRA '+inr(T.tx):'Enter the HRA you receive';
+ var best=R.oldW<R.nw?'old':'new',diff=Math.abs(R.oldW-R.nw);
+ $('chip').innerHTML=!R.g?'Enter your gross salary to compare regimes':diff<10?'⚖️ Both regimes cost the same':(best==='old'?'✅ Old regime saves '+inr(diff)+' with this HRA':'✅ New regime is cheaper by '+inr(diff)+', even after HRA');
+ // limits
+ var L=[['Actual HRA received',T.l1],['Rent paid − 10% of basic',T.l2],[(R.rows.every(function(r){return r.pc===.5;})?'50%':R.rows.every(function(r){return r.pc===.4;})?'40%':'50% / 40%')+' of basic',T.l3]],mx=Math.max(T.l1,T.l2,T.l3)||1,mn=Math.min(T.l1,T.l2,T.l3);
+ $('lim').innerHTML=L.map(function(l){var low=R.rows.length===1&&l[1]===mn;return '<div class="hr-l'+(low?' low':'')+'"><span>'+l[0]+'</span><div class="hr-b"><i style="width:'+Math.max(2,l[1]/mx*100)+'%"></i></div><b>'+inr(l[1])+(low?' ✓':'')+'</b></div>';}).join('');
+ $('cmp').innerHTML=R.g?'<div class="'+(best==='old'?'best':'')+'"><small>Old regime tax (with HRA)</small><b>'+inr(R.oldW)+'</b><small>HRA saves '+inr(R.saved)+'</small></div><div class="'+(best==='new'?'best':'')+'"><small>New regime tax</small><b>'+inr(R.nw)+'</b><small>HRA not allowed</small></div>':'';
+ var t=['<tr><th>Breakup for the year</th><th>Amount</th></tr>'],row=function(a,b,c){t.push('<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td'+(b<0?' class="neg"':'')+'>'+inr(b)+'</td></tr>');};
+ row('Basic + DA',T.b);row('HRA received',T.h);row('Rent paid',T.r);row('Exempt HRA',T.ex,'t');row('Taxable HRA (added to income)',T.tx);
+ if(R.g){row('Old regime tax without HRA',R.oldN);row('Old regime tax with HRA',R.oldW);row('Tax saved by HRA',R.saved,'ih');}
+ $('tbl').innerHTML=t.join('');
+ // tip: rent for full exemption
+ var cap=R.rows.reduce(function(s,r){return s+Math.min(r.h,r.l3);},0),need=R.rows.reduce(function(s,r){return s+Math.min(r.h,r.l3)+.1*r.b;},0),mo=T.mo||12;
+ $('tipBox').innerHTML=T.h?(T.ex>=cap-1?'<b>You already get the maximum HRA exemption.</b> Paying more rent will not add to it.':'To get the maximum exemption of <b>'+inr(cap)+'</b>, rent should be at least <b class="k">'+inr(need/mo)+' a month</b> ('+inr(need)+' a year). You pay '+inr(T.r/mo)+' a month now.')+(cap<T.h?' The rest of your HRA ('+inr(T.h-cap)+') is always taxable because of the '+(R.rows[0].pc*100)+'% limit.':''):'';
+ $('rentOut').innerHTML=$('tipBox').innerHTML+'<br><small>Formula: rent needed = lower of (HRA, '+(R.rows[0].pc*100)+'% of basic) + 10% of basic.</small>';
+ // warnings
+ var W=[],mR=T.r/mo;
+ if(T.h>0&&T.r===0)W.push('You entered HRA but no rent, so all of it is taxable. No rent? Live with parents? See the "Rent to parents" tab.');
+ if(T.r>0&&T.l2===0)W.push('Rent is not more than 10% of basic, so no HRA exemption is possible.');
+ if(T.r>1e5)W.push('Rent is above ₹1 lakh a year: give your employer the landlord\'s PAN, or the exemption may be refused.');
+ if(mR>5e4)W.push('Rent is above ₹50,000 a month: as a tenant you must deduct 2% TDS on rent and deposit it, even if you are salaried.');
+ if(P.length>1&&T.mo!==12)W.push('Your periods add up to '+T.mo+' months. That is fine if you paid rent for only part of the year.');
+ if(R.g>5e6)W.push('Income above ₹50 lakh attracts surcharge, which this quick comparison leaves out.');
+ if(R.g&&best==='new')W.push('HRA counts only in the old regime. For you the new regime is still cheaper, so HRA proof may not be needed this year.');
+ $('warns').innerHTML=W.map(function(w){return '<div class="is-warn">'+w+'</div>';}).join('');
+ // work
+ var w='';R.rows.forEach(function(r,i){w+=(R.rows.length>1?'Period '+(i+1)+' ('+r.mo+' months, '+r.city+')\n':r.city+'\n')+'  1. HRA received            '+inr(r.l1)+'\n  2. Rent − 10% of basic     '+inr(r.r)+' − '+inr(.1*r.b)+' = '+inr(r.l2)+'\n  3. '+Math.round(r.pc*100)+'% of basic            '+inr(r.l3)+'\n  Exempt = lowest           '+inr(r.ex)+'\n\n';});
+ $('work').textContent=w+'Exempt HRA for the year: '+inr(T.ex)+'\nTaxable HRA: '+inr(T.tx)+(R.g?'\n\nTax (old regime, below 60, with 4% cess): without HRA '+inr(R.oldN)+', with HRA '+inr(R.oldW)+'\nNew regime tax: '+inr(R.nw):'');
+ $('grossW').textContent=R.g?'₹'+words(R.g)+' a year':'Total CTC minus employer PF and gratuity';
+ // 80GG
+ var gi=num($('ggInc').value),gr=num($('ggRent').value),gg=Math.max(0,Math.min(6e4,.25*gi,gr-.1*gi)),gs=TX(1,gi)-TX(1,gi-gg);
+ $('ggOut').innerHTML='80GG deduction: <b class="k">'+inr(gg)+'</b> a year<br>Lowest of ₹60,000, 25% of income ('+inr(.25*gi)+') and rent − 10% of income ('+inr(Math.max(0,gr-.1*gi))+')<br>Tax saved (old regime): about <b>'+inr(gs)+'</b><br><small>You, your spouse or minor child must not own a house where you live. File Form 10BA with your return. <a href="80gg-calculator.html">Open the full 80GG calculator →</a></small>';
+ // parents
+ var pr=num($('pRent').value),ps=+$('pSlab').value,r0=R.rows[0]||{pc:.4},b=T.b,h=T.h,exP=pr>0&&h>0?Math.max(0,Math.min(h,pr-.1*b,r0.pc*b)):0,gExtra=exP;
+ var you=R.g?TX(1,R.g-Math.min(R.g,5e4)-d0())-TX(1,R.g-Math.min(R.g,5e4)-d0()-gExtra):0,ptax=Math.round(pr*.7*ps*1.04);
+ $('parOut').innerHTML='If you live with your parents and pay them this rent:<br>HRA exemption you get: '+inr(gExtra)+' → your tax falls by <b>'+inr(you)+'</b><br>Parent\'s tax on the rent (after 30% standard deduction on rental income): <b>'+inr(ptax)+'</b><br>Net family saving: <b class="k">'+inr(you-ptax)+'</b>'+(you-ptax<=0?'<br>⚠️ Not worth it at these numbers.':'')+(R.g&&R.nw<=TX(1,R.g-Math.min(R.g,5e4)-d0()-gExtra)?'<br>Note: the new regime is still cheaper for you, where HRA does not count.':'')+'<br><small>Allowed only if the parent owns the house, the rent is really paid (preferably by bank transfer) and the parent shows it in their tax return. Rent to a spouse is generally not accepted.</small>';
+ window.__hra=R;}
+function d0(){return num($('ded').value);}
+/* docs */
+var CK=['Rent receipts for every month, signed by the landlord (revenue stamp if paid in cash above ₹5,000)','Rent agreement with the address, rent amount and dates','Landlord\'s PAN if rent is above ₹1 lakh a year (or a declaration if they have none)','Bank or UPI proof of rent payments','2% TDS challan and certificate if rent is above ₹50,000 a month','Submit proofs to your employer before the payroll deadline (usually January to March)','Missed the employer deadline? Claim the exemption in your income tax return, keeping the proof'];
+$('ck').innerHTML=CK.map(function(c,i){return '<li><label><input type="checkbox"> '+c+'</label></li>';}).join('');
+/* events */
+$('periods').addEventListener('input',function(e){var el=e.target.closest('.hr-p');if(!el||!e.target.dataset.k)return;P[+el.dataset.i][e.target.dataset.k]=e.target.value;render();});
+$('periods').addEventListener('change',function(e){var el=e.target.closest('.hr-p');if(!el||!e.target.dataset.k)return;P[+el.dataset.i][e.target.dataset.k]=e.target.value;render();});
+$('periods').addEventListener('click',function(e){var x=e.target.closest('[data-x]');if(!x)return;P.splice(+x.dataset.x,1);if(P.length===1)P[0].mo=12;drawP();render();});
+$('addP').onclick=function(){var l=P[P.length-1],used=P.reduce(function(s,p){return s+(P.length>1?num(p.mo):0);},0);if(P.length===1){P[0].mo=6;used=6;}P.push({mo:Math.max(1,12-used),city:l.city,b:l.b,h:l.h,r:l.r});drawP();render();};
+[].forEach.call($('per').querySelectorAll('button'),function(b){b.addEventListener('click',function(){if(PER===b.dataset.v)return;var to=b.dataset.v;P.forEach(function(p){var k=P.length>1?num(p.mo):12;['b','h','r'].forEach(function(f){var v=num(p[f]);p[f]=Math.round(to==='y'?v*k:(k?v/k:v));});});PER=to;[].forEach.call($('per').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});drawP();render();});});
+['fy','gross','ded','ggInc','ggRent','pRent','pSlab'].forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render);});
+[].forEach.call($('tabs').querySelectorAll('button'),function(b){b.addEventListener('click',function(){[].forEach.call($('tabs').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});[].forEach.call($('tabs').parentNode.querySelectorAll(':scope > .is-pane'),function(p){p.classList.toggle('on',p.dataset.p===b.dataset.p);});});});
+function flash(b,t){var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o;},1500);}
+function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){flash(b,'✓ Copied');});}catch(e){prompt('Copy',t);}}
+function summary(){var R=window.__hra,T=R.T;return 'HRA exemption ('+$('fy').selectedOptions[0].text+')\nHRA received: '+inr(T.h)+'\nExempt HRA: '+inr(T.ex)+'\nTaxable HRA: '+inr(T.tx)+(R.g?'\nTax saved (old regime): '+inr(R.saved)+'\nOld regime tax: '+inr(R.oldW)+' · New regime tax: '+inr(R.nw):'')+'\n\nCalculated at https://www.cooridorstore.in/hra-calculator';}
+$('cp').onclick=function(){copy(summary(),this);};
+$('wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(summary()),'_blank','noopener');};
+$('sh').onclick=function(){var p=P[0],q='?fy='+$('fy').value+'&per='+PER+'&city='+encodeURIComponent(p.city)+'&b='+num(p.b)+'&h='+num(p.h)+'&r='+num(p.r)+'&g='+num($('gross').value)+'&d='+num($('ded').value);copy(location.origin+location.pathname+q,this);};
+$('pr').onclick=function(){window.print();};
+$('rs').onclick=function(){PER='m';P=[{mo:12,city:'Delhi',b:50000,h:20000,r:20000}];$('fy').value='2027';$('gross').value=1200000;$('ded').value=150000;[].forEach.call($('per').querySelectorAll('button'),function(x,k){x.classList.toggle('on',k===0);});drawP();render();};
+try{var Q=new URLSearchParams(location.search);if(Q.get('fy'))$('fy').value=Q.get('fy');if(Q.get('per')==='y'){PER='y';[].forEach.call($('per').querySelectorAll('button'),function(x){x.classList.toggle('on',x.dataset.v==='y');});}
+ if(Q.get('b')){P[0].b=num(Q.get('b'));P[0].h=num(Q.get('h'));P[0].r=num(Q.get('r'));}if(Q.get('city'))P[0].city=Q.get('city');if(Q.get('g'))$('gross').value=Q.get('g');if(Q.get('d'))$('ded').value=Q.get('d');}catch(e){}
+window.addEventListener('langchange',render);
+drawP();render();
+window.__hraCalc=function(set){if(set){P=set.P;PER=set.per||'m';if(set.fy)$('fy').value=set.fy;if(set.g!=null)$('gross').value=set.g;if(set.d!=null)$('ded').value=set.d;drawP();render();}return window.__hra;};
+})();
 </script>
+
 </body>
 </html>
