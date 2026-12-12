@@ -3,120 +3,465 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
- <title>EMI Calculator: Home, Car &amp; Personal Loan EMI</title>
-<meta name="description" content="Free EMI calculator for home, car and personal loans. See your monthly EMI, total interest payable and the full month-by-month loan repayment schedule.">
+<title>EMI Calculator: Home, Car &amp; Personal Loan EMI (2026)</title>
+<meta name="description" content="Free EMI calculator for home, car and personal loans: EMI, interest, schedule, prepayment savings, repo rate hike impact, eligibility and loan comparison.">
+<meta name="keywords" content="EMI calculator, home loan EMI calculator, car loan EMI calculator, personal loan EMI calculator, loan prepayment calculator, repo rate hike EMI, home loan eligibility calculator, balance transfer calculator, amortization schedule, EMI formula">
 <link rel="canonical" href="https://www.cooridorstore.in/emi-calculator">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Cooridor Store"><meta property="og:locale" content="en_IN">
-<meta property="og:title" content="EMI Calculator: Home, Car &amp; Personal Loan EMI"><meta property="og:description" content="Monthly EMI, total interest and the full repayment schedule for any loan. Free."><meta property="og:url" content="https://www.cooridorstore.in/emi-calculator">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="EMI Calculator: Home, Car &amp; Personal Loan EMI"><meta name="twitter:description" content="Monthly EMI, total interest and the full repayment schedule for any loan. Free.">
+<meta property="og:title" content="EMI Calculator: Home, Car &amp; Personal Loan EMI (2026)"><meta property="og:description" content="Free EMI calculator for home, car and personal loans: EMI, interest, schedule, prepayment savings, repo rate hike impact, eligibility and loan comparison."><meta property="og:url" content="https://www.cooridorstore.in/emi-calculator">
+<meta property="og:image" content="https://www.cooridorstore.in/og-image.jpg">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="EMI Calculator: Home, Car &amp; Personal Loan EMI (2026)"><meta name="twitter:description" content="Free EMI calculator for home, car and personal loans: EMI, interest, schedule, prepayment savings, repo rate hike impact, eligibility and loan comparison.">
+<meta property="article:tag" content="EMI calculator"><meta property="article:tag" content="Home loan EMI"><meta property="article:tag" content="Repo rate hike 2026"><meta property="article:tag" content="Loan prepayment">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="calc.css">
 <style>
-.rg{display:flex;gap:10px;align-items:center}
-.rg input[type=range]{flex:1;padding:0;accent-color:var(--pri)}
-.rg input:not([type=range]){width:140px}
-.pbar{height:12px;border-radius:9px;background:var(--acc);overflow:hidden;margin:14px 0 6px}
-.pbar i{display:block;height:100%;background:var(--pri)}
-.leg{display:flex;gap:16px;font-size:.82rem;color:var(--mut)}
-.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
-.sch{margin-top:26px;padding:22px}
-.tw{overflow:auto;max-height:460px;border:1px solid var(--line);border-radius:10px;margin-top:12px}
-.tw table{width:100%;border-collapse:collapse;font-size:.88rem}
-.tw th,.tw td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.tw th:first-child,.tw td:first-child{text-align:left}
-.tw th{position:sticky;top:0;background:var(--soft)}
-.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+:root{--is-pri:var(--pri,#2563eb);--is-acc:var(--acc,#10b981);--is-sur:var(--sur,#fff);--is-line:var(--line,#e2e8f0);--is-txt:var(--txt,#0f172a);--is-soft:var(--soft,#f1f5f9);--is-mut:#64748b;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac}
+[data-theme=dark]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b}
+.is-new{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.is-new span{font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--is-acc) 14%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-acc) 40%,var(--is-line));color:var(--is-txt)}
+.is-lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.is-card{background:var(--is-sur);border:1px solid var(--is-line);border-radius:18px;padding:22px;position:relative}
+.is-card.top:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--is-pri),var(--is-acc))}
+.is-sec{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--is-mut);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.is-sec:first-child{margin-top:0}
+.is-sec:after{content:"";flex:1;height:1px;background:var(--is-line)}
+.is-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.is-f{margin-bottom:12px}
+.is-f label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px;color:var(--is-txt)}
+.is-f input,.is-f select{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:11px 12px;font:inherit;font-size:.95rem}
+.is-f input:focus,.is-f select:focus{outline:none;border-color:var(--is-pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--is-pri) 20%,transparent)}
+.is-f small{display:block;color:var(--is-mut);font-size:.76rem;margin-top:5px;line-height:1.4}
+.is-f .big{font-size:1.15rem;font-weight:700}
+.is-seg{display:flex;gap:6px;flex-wrap:wrap}
+.is-seg button{flex:1;min-width:90px;border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);padding:9px 10px;border-radius:10px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.is-seg button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.is-tg{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--is-line);font-size:.88rem}
+.is-tg span small{display:block;color:var(--is-mut);font-size:.75rem;margin-top:2px}
+.is-sw{position:relative;width:44px;height:24px;flex:none;margin-top:2px}
+.is-sw input{opacity:0;width:0;height:0}
+.is-sw i{position:absolute;inset:0;background:var(--is-line);border-radius:99px;cursor:pointer;transition:.2s}
+.is-sw i:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.is-sw input:checked+i{background:var(--is-pri)}
+.is-sw input:checked+i:before{transform:translateX(20px)}
+.is-adv{margin-top:6px}
+.is-adv summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--is-pri);padding:8px 0}
+.is-res{position:sticky;top:86px}
+.is-lbl{font-size:.85rem;color:var(--is-mut);font-weight:600}
+.is-hero{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;color:var(--is-pri);line-height:1.1;margin:4px 0}
+.is-sub{font-size:.88rem;color:var(--is-mut)}
+.is-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--is-acc) 14%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-acc) 45%,var(--is-line))}
+.is-warn{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.82rem;line-height:1.5;background:color-mix(in srgb,#f59e0b 12%,var(--is-sur));border:1px solid color-mix(in srgb,#f59e0b 45%,var(--is-line))}
+.is-bar{display:flex;gap:2px;height:30px;margin:18px 0 10px;position:relative}
+.is-bar div{height:100%;min-width:3px;cursor:pointer;transition:filter .15s}
+.is-bar div:first-child{border-radius:4px 0 0 4px}
+.is-bar div:last-child{border-radius:0 4px 4px 0}
+.is-bar div:only-child{border-radius:4px}
+.is-bar div:hover{filter:brightness(1.08) saturate(1.1)}
+.is-leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.82rem}
+.is-leg span{display:flex;align-items:center;gap:7px;color:var(--is-txt)}
+.is-leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.is-leg b{margin-left:auto;font-weight:700}
+.is-tip{position:fixed;pointer-events:none;background:var(--is-txt);color:var(--is-sur);font-size:.8rem;font-weight:600;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:90;white-space:nowrap}
+.is-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:14px}
+.is-tbl th{text-align:right;font-size:.74rem;color:var(--is-mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 4px;border-bottom:1px solid var(--is-line)}
+.is-tbl th:first-child{text-align:left}
+.is-tbl td{padding:8px 4px;border-bottom:1px dashed var(--is-line);text-align:right;font-variant-numeric:tabular-nums}
+.is-tbl td:first-child{text-align:left;color:var(--is-txt)}
+.is-tbl tr.h td{font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--is-mut);border-bottom:none;padding-top:14px}
+.is-tbl tr.t td{font-weight:800;border-bottom:1px solid var(--is-line)}
+.is-tbl tr.ih td{font-weight:800;font-size:1rem;color:var(--is-pri);border-bottom:none}
+.is-tbl td.neg{color:#dc2626}
+.is-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.is-cmp div{border:1px solid var(--is-line);border-radius:12px;padding:12px;background:var(--is-soft)}
+.is-cmp div.best{border-color:var(--is-acc);background:color-mix(in srgb,var(--is-acc) 10%,var(--is-sur))}
+.is-cmp b{display:block;font-size:1.1rem;margin-top:4px}
+.is-cmp small{color:var(--is-mut);font-size:.76rem}
+.is-tools{margin-top:22px}
+.is-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.is-tabs button{border:1px solid var(--is-line);background:var(--is-soft);color:var(--is-txt);padding:10px 14px;border-radius:10px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.is-tabs button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.is-pane{display:none}
+.is-pane.on{display:block}
+.is-pane .is-g3{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.is-out{margin-top:6px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--is-pri) 7%,var(--is-sur));border:1px solid color-mix(in srgb,var(--is-pri) 30%,var(--is-line));font-size:.92rem;line-height:1.7}
+.is-out b.k{font-size:1.4rem;color:var(--is-pri)}
+.is-work{margin-top:16px}
+.is-work summary{cursor:pointer;font-weight:700;font-size:.88rem}
+.is-work pre{white-space:pre-wrap;font-size:.8rem;line-height:1.6;background:var(--is-soft);border-radius:10px;padding:12px;margin-top:8px;overflow:auto}
+.is-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.is-btn{border:1px solid var(--is-line);background:var(--is-soft);color:var(--is-txt);padding:9px 14px;border-radius:10px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.is-btn:hover{border-color:var(--is-pri)}
+.art details{background:var(--is-sur);border:1px solid var(--is-line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.art summary{font-weight:600;cursor:pointer;color:var(--is-txt)}
+.art details p{margin:8px 0 0}
+.art table{width:100%;border-collapse:collapse;font-size:.88rem}
+.art td,.art th{border-bottom:1px solid var(--is-line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:900px){.is-lay{grid-template-columns:1fr}.is-res{position:static}.is-pane .is-g3{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.is-g2,.is-cmp,.is-leg{grid-template-columns:1fr}.is-hero{font-size:2.1rem}.is-pane .is-g3{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden}#isRes,#isRes *{visibility:visible}#isRes{position:absolute;left:0;top:0;width:100%;border:none}.is-btns,.is-work,.is-tools{display:none}}
+
+.is-seg button small{display:block;font-size:.72rem;font-weight:500;opacity:.75;margin-top:2px}.is-seg button.on small{opacity:.9;color:#fff}a.is-btn{text-decoration:none}
+.gc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gc-chips button{border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);border-radius:99px;padding:5px 11px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}.gc-chips button:hover{border-color:var(--is-pri)}
+.gc-rates{display:flex;flex-wrap:wrap;gap:8px}.gc-rates>button{min-width:62px;border:1.5px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);border-radius:12px;padding:11px 12px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+.gc-rates>button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff;box-shadow:0 8px 18px -10px var(--is-pri)}
+.gc-own{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--is-line);border-radius:12px;padding:4px 10px;font-weight:700;font-size:.9rem;color:var(--is-mut)}.gc-own.on{border-style:solid;border-color:var(--is-pri);color:var(--is-pri)}
+.gc-own input{width:58px;border:none;background:transparent;font:inherit;font-weight:800;font-size:1rem;color:var(--is-txt);padding:6px 0;outline:none;text-align:center}
+.gc-find{position:relative}.gc-res{display:none;position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--is-sur);border:1px solid var(--is-line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(15,23,42,.45);overflow:hidden}.gc-res.on{display:block}
+.gc-res button{display:flex;justify-content:space-between;gap:10px;width:100%;border:none;border-bottom:1px solid var(--is-line);background:transparent;color:var(--is-txt);text-align:left;padding:11px 14px;font:inherit;font-size:.92rem;cursor:pointer}.gc-res button:hover{background:var(--is-soft)}.gc-res button b{color:var(--is-pri)}
+.gc-none{padding:12px 14px;font-size:.88rem;color:var(--is-mut)}
+.gc-more{margin-top:6px;border-top:1px solid var(--is-line);padding-top:12px}.gc-more summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--is-pri)}
+.gc-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
+.gc-row{display:grid;grid-template-columns:minmax(0,2fr) 70px minmax(0,1fr) 90px 34px;gap:8px;margin-bottom:8px;align-items:center}
+.gc-row input,.gc-row select{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:9px 10px;font:inherit;font-size:.9rem}
+.gc-hd{font-size:.75rem;font-weight:700;color:var(--is-mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.gc-row .x{border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-mut);border-radius:10px;font-size:1.15rem;cursor:pointer;height:38px}
+.gc-add{border:1px dashed var(--is-line);background:transparent;color:var(--is-pri);font:inherit;font-weight:700;padding:9px 12px;border-radius:10px;cursor:pointer;width:100%;margin:2px 0 12px}
+.is-tools .is-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.is-kw{font-size:.88rem;line-height:1.9;color:var(--is-mut)}
+@media(max-width:620px){.gc-row{grid-template-columns:minmax(0,1fr) 54px 80px 70px 30px;gap:5px}.gc-row input,.gc-row select{padding:8px 6px;font-size:.82rem}.is-tools .is-g3{grid-template-columns:1fr}.gc-rates>button{min-width:54px;padding:10px 8px}}
+.em-types{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.em-types button{border:1.5px solid var(--is-line);background:var(--is-sur);color:var(--is-txt);border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}.em-types button.on{background:var(--is-pri);border-color:var(--is-pri);color:#fff}
+.em-lab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.em-lab label{margin:0}.em-v{width:150px!important;text-align:right;font-weight:800!important;font-size:1.05rem!important;padding:8px 10px!important}
+.em-tw{display:flex;gap:6px;align-items:center}.em-tw .em-v{width:80px!important}.em-u{margin:0}.em-u button{padding:7px 10px!important;font-size:.8rem!important}
+.is-f input[type=range]{width:100%;accent-color:var(--is-pri);margin:4px 0 2px}
+.em-more{margin-top:6px;border-top:1px solid var(--is-line);padding-top:12px}.em-more summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--is-pri)}
+.is-seg button small{display:block;font-size:.72rem;font-weight:500;opacity:.75;margin-top:2px}.is-seg button.on small{opacity:.9;color:#fff}
+.em-chart{position:relative;margin:14px 0 6px}.em-chart svg{width:100%;height:190px;display:block;background:var(--is-soft);border-radius:12px}
+.em-a{fill:color-mix(in srgb,var(--is-pri) 22%,transparent);stroke:var(--is-pri);stroke-width:2;vector-effect:non-scaling-stroke}.em-i{fill:none;stroke:#F59E0B;stroke-width:2.5;vector-effect:non-scaling-stroke}.em-p{fill:none;stroke:#94A3B8;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.em-g{stroke:var(--is-line);stroke-width:1;vector-effect:non-scaling-stroke}.em-x{stroke:var(--is-txt);stroke-width:1;opacity:.5;vector-effect:non-scaling-stroke}
+.em-ct{position:absolute;top:8px;background:#0F172A;color:#fff;font-size:.78rem;line-height:1.45;padding:8px 10px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .15s;width:160px}
+.em-cl{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--is-mut);margin-top:6px}.em-cl i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}.em-cl .b{background:var(--is-pri)}.em-cl .i{background:#F59E0B}.em-cl .p{background:#94A3B8}
+.em-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
+.em-sch{margin-top:18px}.em-sh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.em-sh h2{margin:0;font-size:1.2rem}.r9-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.r9-acts .is-seg{margin:0}
+.em-tw{overflow-x:auto}.em-sch .em-tw{max-height:460px;overflow:auto;border:1px solid var(--is-line);border-radius:12px;display:block}
+.em-t{width:100%;border-collapse:collapse;font-size:.86rem;min-width:720px}.em-t th,.em-t td{padding:8px 10px;border-bottom:1px solid var(--is-line);text-align:right;white-space:nowrap}.em-t th:first-child,.em-t td:first-child,.em-t td:nth-child(2),.em-t th:nth-child(2){text-align:left}
+.em-t thead th{position:sticky;top:0;background:var(--is-soft);font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:var(--is-mut)}
+.em-pb{display:inline-block;width:60px;height:6px;background:var(--is-soft);border-radius:99px;margin-right:6px;vertical-align:middle;overflow:hidden}.em-pb i{display:block;height:100%;background:var(--is-acc,#10B981)}
+.em-of{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.em-of input{width:100%;box-sizing:border-box;background:var(--is-soft);border:1px solid var(--is-line);color:var(--is-txt);border-radius:10px;padding:9px 10px;font:inherit;font-size:.9rem}.em-oh{font-size:.75rem;font-weight:700;color:var(--is-mut);text-transform:uppercase}
+.is-tools .is-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.em-f{font-size:1.1rem;font-weight:700;background:var(--is-soft);padding:12px 14px;border-radius:12px;text-align:center}
+.em-tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.em-tags a{border:1px solid var(--is-line);background:var(--is-sur);color:var(--is-pri);border-radius:99px;padding:6px 12px;font-size:.85rem;font-weight:600;text-decoration:none}.em-tags a:hover{border-color:var(--is-pri);background:color-mix(in srgb,var(--is-pri) 8%,transparent)}
+@media(max-width:620px){.is-tools .is-g3{grid-template-columns:1fr}.em-v{width:120px!important}.em-of{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:5px}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.cooridorstore.in/#organization", "name": "Cooridor Store", "url": "https://www.cooridorstore.in/", "logo": {"@type": "ImageObject", "url": "https://www.cooridorstore.in/og-image.jpg"}}, {"@type": "WebSite", "@id": "https://www.cooridorstore.in/#website", "url": "https://www.cooridorstore.in/", "name": "Cooridor Store", "inLanguage": "en-IN", "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "WebPage", "@id": "https://www.cooridorstore.in/emi-calculator#webpage", "url": "https://www.cooridorstore.in/emi-calculator", "name": "EMI Calculator: Home, Car and Personal Loan EMI", "inLanguage": "en-IN", "isPartOf": {"@id": "https://www.cooridorstore.in/#website"}, "dateModified": "2026-12-12", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.cooridorstore.in/"}, {"@type": "ListItem", "position": 2, "name": "EMI Calculator", "item": "https://www.cooridorstore.in/emi-calculator"}]}}, {"@type": "SoftwareApplication", "name": "EMI Calculator India", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "url": "https://www.cooridorstore.in/emi-calculator", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://www.cooridorstore.in/#organization"}}, {"@type": "HowTo", "name": "How to calculate loan EMI", "step": [{"@type": "HowToStep", "name": "Choose the loan type", "text": "Pick home, car, personal, education, two-wheeler or business loan."}, {"@type": "HowToStep", "name": "Enter amount, rate and tenure", "text": "Type or slide the loan amount, interest rate and tenure in years or months."}, {"@type": "HowToStep", "name": "Add prepayment", "text": "Optionally add a part-prepayment, a yearly extra payment or a yearly EMI increase."}, {"@type": "HowToStep", "name": "Read the result", "text": "See EMI, total interest, the closing month and the repayment schedule, and download it."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is EMI calculated?", "acceptedAnswer": {"@type": "Answer", "text": "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan amount, r the monthly rate (annual rate ÷ 1200) and n the number of months. The calculator above does this instantly."}}, {"@type": "Question", "name": "What is the EMI for a ₹50 lakh home loan for 20 years?", "acceptedAnswer": {"@type": "Answer", "text": "At 8.75% it is ₹44,186 a month, with about ₹56 lakh of interest over 20 years. At 8.5% it falls to ₹43,391."}}, {"@type": "Question", "name": "Will my EMI increase after the December 2026 repo rate hike?", "acceptedAnswer": {"@type": "Answer", "text": "If your loan is on a floating rate linked to the repo rate, its interest rate rises by up to 0.50% at the next reset. Most banks extend the tenure and keep the EMI the same unless you ask them to raise the EMI. Fixed-rate loans are not affected during the fixed period."}}, {"@type": "Question", "name": "Is it better to reduce EMI or tenure after prepayment?", "acceptedAnswer": {"@type": "Answer", "text": "Reducing the tenure saves more interest. Reduce the EMI only if you need a lower monthly outgo."}}, {"@type": "Question", "name": "Are there prepayment charges on home loans?", "acceptedAnswer": {"@type": "Answer", "text": "No, not on floating-rate loans taken by individuals for non-business purposes. Fixed-rate and business loans may have a charge, so check your loan agreement."}}, {"@type": "Question", "name": "How much home loan can I get on my salary?", "acceptedAnswer": {"@type": "Answer", "text": "Banks usually allow total EMIs of 40–60% of take-home pay. With ₹1 lakh take-home and no other EMIs, a 50% limit allows a ₹50,000 EMI, which supports a loan of about ₹56.6 lakh at 8.75% for 20 years. Use the eligibility tab for your numbers."}}, {"@type": "Question", "name": "Does a longer tenure reduce my EMI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but you pay much more interest. A ₹50 lakh loan at 8.75% costs about ₹56 lakh in interest over 20 years and about ₹73 lakh over 25 years."}}, {"@type": "Question", "name": "When does a home loan balance transfer make sense?", "acceptedAnswer": {"@type": "Answer", "text": "Usually when the new rate is at least 0.5% lower and many years are left. Count the processing fee, legal and stamp duty costs; the balance transfer tab shows your net saving and break-even time."}}, {"@type": "Question", "name": "What tax benefit do I get on a home loan?", "acceptedAnswer": {"@type": "Answer", "text": "In the old regime, up to ₹2 lakh of interest on a self-occupied house under section 24(b) and principal within the ₹1.5 lakh 80C limit. The new regime allows interest only on a let-out house."}}, {"@type": "Question", "name": "Does the processing fee change the real cost of the loan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The fee plus 18% GST is paid upfront, so the effective rate is a little higher than the quoted rate. The calculator shows the effective rate including the fee."}}]}]}</script>
 </head>
 <body>
 <div id="site-header"></div>
 <main class="container page">
- <div class="crumb"><a href="index.html">Home</a> › <span data-en="EMI Calculator" data-hi="EMI कैलकुलेटर">EMI Calculator</span></div>
+ <div class="crumb"><a href="index.html">Home</a> › <a href="index.html#browse">Calculators</a> › <span data-en="EMI Calculator" data-hi="EMI कैलकुलेटर">EMI Calculator</span></div>
  <div class="ph">
-  <h1 data-en="EMI Calculator" data-hi="EMI कैलकुलेटर">EMI Calculator</h1>
-  <p data-en="Work out the monthly EMI for a home, car or personal loan, with total interest and a full repayment schedule." data-hi="होम, कार या पर्सनल लोन की मासिक EMI निकालिए, कुल ब्याज और पूरे भुगतान शेड्यूल के साथ।">Work out the monthly EMI for a home, car or personal loan, with total interest and a full repayment schedule.</p>
- </div>
- <div class="lay">
-  <div class="card box">
-   <div class="f"><label data-en="Loan amount, ₹" data-hi="लोन की रकम, ₹">Loan amount, ₹</label><div class="rg"><input type="range" id="paR" min="10000" max="20000000" step="10000"><input id="pa" inputmode="decimal" value="1000000"></div></div>
-   <div class="f"><label data-en="Interest rate, % per year" data-hi="ब्याज दर, % सालाना">Interest rate, % per year</label><div class="rg"><input type="range" id="irR" min="1" max="30" step="0.05"><input id="ir" inputmode="decimal" value="9"></div></div>
-   <div class="f"><label data-en="Loan tenure" data-hi="लोन की अवधि">Loan tenure</label>
-    <div class="rg"><input type="range" id="tnR" min="1" max="30" step="1"><input id="tn" inputmode="numeric" value="20"></div>
-    <div class="chips" id="un" style="margin-top:8px"><button type="button" data-u="y" class="on" data-en="Years" data-hi="साल">Years</button><button type="button" data-u="m" data-en="Months" data-hi="महीने">Months</button></div></div>
-  </div>
-  <div class="card box">
-   <span class="lbl" data-en="Monthly EMI" data-hi="मासिक EMI">Monthly EMI</span>
-   <div class="big" id="emi">₹0</div>
-   <div class="pbar"><i id="pb"></i></div>
-   <div class="leg"><span><b style="background:var(--pri)"></b><span data-en="Principal" data-hi="मूलधन">Principal</span></span><span><b style="background:var(--acc)"></b><span data-en="Interest" data-hi="ब्याज">Interest</span></span></div>
-   <table class="rt">
-    <tr><td data-en="Principal" data-hi="मूलधन">Principal</td><td id="o1"></td></tr>
-    <tr><td data-en="Total interest" data-hi="कुल ब्याज">Total interest</td><td id="o2"></td></tr>
-    <tr class="tot"><td data-en="Total payment" data-hi="कुल भुगतान">Total payment</td><td id="o3"></td></tr>
-   </table>
-   <div class="work"><b data-en="How we calculated it" data-hi="हमने कैसे निकाला">How we calculated it</b><pre id="wk"></pre></div>
-  </div>
- </div>
- <div class="card sch">
-  <div class="acts"><h3 style="font-size:1.05rem" data-en="Repayment schedule" data-hi="भुगतान शेड्यूल">Repayment schedule</h3>
-   <div class="chips" id="vw"><button type="button" data-v="y" class="on" data-en="Yearly" data-hi="साल-वार">Yearly</button><button type="button" data-v="m" data-en="Monthly" data-hi="महीने-वार">Monthly</button><button type="button" onclick="csv()" data-en="⬇ Excel (CSV)" data-hi="⬇ Excel (CSV)">⬇ Excel (CSV)</button></div></div>
-  <div class="tw" id="tb"></div>
+  <h1 data-en="EMI Calculator: Home, Car and Personal Loan EMI" data-hi="EMI कैलकुलेटर: होम, कार और पर्सनल लोन EMI">EMI Calculator: Home, Car and Personal Loan EMI</h1>
+  <p data-en="Work out your monthly EMI, total interest and full repayment schedule. See how part-prepayment, a yearly EMI increase or the December 2026 repo rate hike changes your loan, and compare offers before you sign." data-hi="अपनी मासिक EMI, कुल ब्याज और पूरा रीपेमेंट शेड्यूल निकालें। देखें कि पार्ट-प्रीपेमेंट, हर साल EMI बढ़ाने या दिसंबर 2026 की रेपो रेट बढ़ोतरी से आपका लोन कैसे बदलता है, और साइन करने से पहले ऑफर्स की तुलना करें।">Work out your monthly EMI, total interest and full repayment schedule. See how part-prepayment, a yearly EMI increase or the December 2026 repo rate hike changes your loan, and compare offers before you sign.</p>
+  <div class="is-new"><span>✅ Home, car, personal, education loans</span><span>✅ Prepayment and EMI step-up</span><span>✅ Repo rate hike impact</span><span>✅ Compare loan offers</span><span>✅ Eligibility and balance transfer</span><span>✅ Schedule with Excel download</span></div>
  </div>
 
- <article class="art">
-  <h2>What is EMI?</h2>
-  <p>EMI (Equated Monthly Instalment) is the fixed amount you pay the bank every month until your loan is repaid. Each EMI has two parts: interest on the outstanding balance and repayment of principal. In the early years most of the EMI goes towards interest; later, most goes towards principal.</p>
-  <h2>EMI formula</h2>
-  <div class="fx">EMI = P × r × (1 + r)<sup>n</sup> ÷ [(1 + r)<sup>n</sup> − 1]</div>
-  <p>Here P is the loan amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of monthly instalments.</p>
-  <h3>Example</h3>
-  <p>A home loan of ₹10,00,000 at 9% for 20 years: r = 9 ÷ 12 ÷ 100 = 0.0075 and n = 240. The EMI comes to about ₹8,997. Over 20 years you pay about ₹21.59 lakh, of which about ₹11.59 lakh is interest.</p>
-  <h2>How to reduce your total interest</h2>
-  <ul>
-   <li>Choose a shorter tenure if the EMI is affordable. The EMI rises a little but the total interest falls a lot.</li>
-   <li>Make part-prepayments, especially in the early years when interest is highest.</li>
-   <li>Compare rates across banks and ask for a rate cut when your credit score improves.</li>
-  </ul>
-  <h2>Related tools</h2>
-  <div class="related">
-   <a class="card" href="sip-calculator.html">📈 SIP Calculator</a>
-   <a class="card" href="income-tax-calculator.html">📊 Income Tax Calculator</a>
-   <a class="card" href="gst-calculator.html">🧮 GST Calculator</a>
+ <div class="is-lay">
+  <div class="is-card top">
+   <div class="em-types" id="types"><button type="button" data-t="home" class="on">🏠 Home</button><button type="button" data-t="car">🚗 Car</button><button type="button" data-t="personal">👤 Personal</button><button type="button" data-t="edu">🎓 Education</button><button type="button" data-t="bike">🏍️ Two-wheeler</button><button type="button" data-t="biz">💼 Business</button></div>
+   <div class="is-f"><div class="em-lab"><label for="amt">Loan amount, ₹</label><input id="amt" class="em-v" inputmode="decimal" value="5000000"></div><input type="range" id="amtR" min="50000" max="20000000" step="50000" value="5000000"><small id="amtW"></small></div>
+   <div class="is-f"><div class="em-lab"><label for="rate">Interest rate, % a year</label><input id="rate" class="em-v" inputmode="decimal" value="8.75"></div><input type="range" id="rateR" min="5" max="24" step="0.05" value="8.75"><small id="rateMsg"></small></div>
+   <div class="is-f"><div class="em-lab"><label for="ten">Tenure</label><span class="em-tw"><input id="ten" class="em-v" inputmode="numeric" value="20"><span class="is-seg em-u" id="unit"><button type="button" data-v="y" class="on">Years</button><button type="button" data-v="m">Months</button></span></span></div><input type="range" id="tenR" min="1" max="30" step="1" value="20"></div>
+   <div class="is-g2">
+    <div class="is-f"><label for="start">First EMI month</label><input id="start" type="month"></div>
+    <div class="is-f"><label for="fee">Processing fee, % of loan</label><input id="fee" inputmode="decimal" value="0.5"><small>Plus 18% GST on the fee</small></div>
+   </div>
+   <details class="gc-more em-more" id="preBox"><summary>⚡ Pay off faster: prepayment and EMI step-up</summary>
+    <div class="is-g2" style="margin-top:12px">
+     <div class="is-f"><label for="ppA">One-time part-prepayment, ₹</label><input id="ppA" inputmode="decimal" value="0"></div>
+     <div class="is-f"><label for="ppM">Paid in month number</label><input id="ppM" inputmode="numeric" value="24"><small>Month 24 = end of year 2</small></div>
+     <div class="is-f"><label for="ppY">Extra payment every year, ₹</label><input id="ppY" inputmode="decimal" value="0"><small>For example from your bonus</small></div>
+     <div class="is-f"><label for="stp">Increase EMI every year by, %</label><input id="stp" inputmode="decimal" value="0"></div>
+    </div>
+    <div class="is-f"><label>After prepaying, the bank should</label><div class="is-seg" id="ppMode"><button type="button" data-v="ten" class="on">Cut the tenure<small>Saves the most interest</small></button><button type="button" data-v="emi">Cut the EMI<small>Lower monthly outgo</small></button></div></div>
+   </details>
   </div>
+
+  <div class="is-card is-res" id="isRes">
+   <div class="is-lbl">Monthly EMI</div>
+   <div class="is-hero" id="hero">₹0</div>
+   <div class="is-sub" id="heroSub"></div>
+   <div class="is-chip" id="chip"></div>
+   <div id="warns"></div>
+   <div class="is-cmp" id="cmp"></div>
+   <div class="is-bar" id="bar" role="img" aria-label="Principal and interest split"></div>
+   <div class="is-leg" id="leg"></div>
+   <div class="em-chart"><svg id="ch" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Outstanding balance over time"></svg><div class="em-ct" id="ct"></div><div class="em-cl"><span><i class="b"></i>Outstanding balance</span><span><i class="i"></i>Interest paid so far</span><span id="chP" style="display:none"><i class="p"></i>Balance without prepayment</span></div></div>
+   <table class="is-tbl" id="tbl"></table>
+   <div class="is-btns"><button type="button" class="is-btn em-wa" id="wa">WhatsApp</button><button type="button" class="is-btn" id="cp">📋 Copy</button><button type="button" class="is-btn" id="sh">🔗 Share link</button><button type="button" class="is-btn" id="pr">🖨️ Print</button><button type="button" class="is-btn" id="rs">↺ Reset</button></div>
+  </div>
+ </div>
+
+ <div class="is-card em-sch">
+  <div class="em-sh"><h2>Repayment schedule</h2><div class="r9-acts"><span class="is-seg" id="schV"><button type="button" data-v="y" class="on">Yearly</button><button type="button" data-v="m">Monthly</button></span><button type="button" class="is-btn" id="csv">⬇️ Excel (CSV)</button></div></div>
+  <div class="em-tw"><table class="em-t" id="sch"></table></div>
+ </div>
+
+ <div class="is-card is-tools">
+  <div class="is-tabs" id="tabs">
+   <button type="button" data-p="hike" class="on">📈 Repo rate hike impact</button>
+   <button type="button" data-p="cmpL">⚖️ Compare loan offers</button>
+   <button type="button" data-p="elig">✅ How much loan can I get?</button>
+   <button type="button" data-p="bt">🔁 Balance transfer</button>
+   <button type="button" data-p="tax">🧾 Home loan tax benefit</button>
+  </div>
+  <div class="is-pane on" data-p="hike">
+   <p class="is-sub" style="margin:0 0 10px">RBI raised the repo rate by 0.50% to 6.00% on 4 December 2026. Floating-rate loans linked to the repo rate get costlier at the next reset. See what it does to your loan.</p>
+   <div class="is-g3"><div class="is-f"><label for="hO">Outstanding loan now, ₹</label><input id="hO" inputmode="decimal" value="4000000"></div><div class="is-f"><label for="hR">Current rate, %</label><input id="hR" inputmode="decimal" value="8.25"></div><div class="is-f"><label for="hT">Years left</label><input id="hT" inputmode="decimal" value="17"></div><div class="is-f"><label for="hU">Rate increase</label><select id="hU"><option value="0.25">+0.25%</option><option value="0.5" selected>+0.50% (December 2026 hike)</option><option value="0.75">+0.75% (both 2026 hikes)</option><option value="1">+1.00%</option></select></div></div>
+   <div class="is-out" id="hOut"></div>
+  </div>
+  <div class="is-pane" data-p="cmpL">
+   <p class="is-sub" style="margin:0 0 10px">Same loan amount. Enter each offer's rate, tenure and processing fee.</p>
+   <div id="offers"></div><div class="em-tw"><div id="cmpOut"></div></div>
+  </div>
+  <div class="is-pane" data-p="elig">
+   <div class="is-g3"><div class="is-f"><label for="eI">Monthly take-home income, ₹</label><input id="eI" inputmode="decimal" value="120000"></div><div class="is-f"><label for="eE">Existing EMIs per month, ₹</label><input id="eE" inputmode="decimal" value="10000"></div><div class="is-f"><label for="eF">Share of income banks allow for EMIs</label><select id="eF"><option value="0.4">40% (strict)</option><option value="0.5" selected>50% (common)</option><option value="0.6">60% (high income)</option></select></div><div class="is-f"><label for="eR">Rate, %</label><input id="eR" inputmode="decimal" value="8.75"></div><div class="is-f"><label for="eT">Tenure, years</label><input id="eT" inputmode="decimal" value="20"></div></div>
+   <div class="is-out" id="eOut"></div>
+  </div>
+  <div class="is-pane" data-p="bt">
+   <div class="is-g3"><div class="is-f"><label for="bO">Outstanding loan, ₹</label><input id="bO" inputmode="decimal" value="3500000"></div><div class="is-f"><label for="bR">Current rate, %</label><input id="bR" inputmode="decimal" value="9.4"></div><div class="is-f"><label for="bN">New bank's rate, %</label><input id="bN" inputmode="decimal" value="8.6"></div><div class="is-f"><label for="bT">Years left</label><input id="bT" inputmode="decimal" value="15"></div><div class="is-f"><label for="bC">Switching cost (fee, legal, stamp duty), ₹</label><input id="bC" inputmode="decimal" value="25000"></div></div>
+   <div class="is-out" id="bOut"></div>
+  </div>
+  <div class="is-pane" data-p="tax">
+   <p class="is-sub" style="margin:0 0 10px">Uses the first full year of your loan above. Old regime, house you live in.</p>
+   <div class="is-g3"><div class="is-f"><label for="tS">Your tax slab</label><select id="tS"><option value="0.052">5%</option><option value="0.208">20%</option><option value="0.312" selected>30%</option></select></div><div class="is-f"><label for="tC">80C already used by EPF, PPF etc., ₹</label><input id="tC" inputmode="decimal" value="50000"></div></div>
+   <div class="is-out" id="tOut"></div>
+  </div>
+ </div>
+ <div class="is-tip" id="tip"></div>
+
+ <article class="art">
+  <h2>What is an EMI?</h2>
+  <p>An EMI (equated monthly instalment) is the fixed amount you pay your bank every month until a loan is repaid. Each EMI has two parts: interest on the balance still owed, and principal, which reduces the loan. In the early years most of the EMI goes to interest; towards the end, most of it repays principal. This free EMI calculator shows your EMI, total interest, the month your loan closes and a full repayment schedule for home, car, personal, education, two-wheeler and business loans.</p>
+
+  <h2>How is EMI calculated?</h2>
+  <p>Banks use this formula:</p>
+  <p class="em-f">EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</p>
+  <ul>
+   <li><b>P</b> = loan amount</li>
+   <li><b>r</b> = monthly interest rate = annual rate ÷ 12 ÷ 100</li>
+   <li><b>n</b> = number of monthly instalments</li>
+  </ul>
+  <p><b>Example:</b> ₹50 lakh at 8.75% for 20 years. r = 8.75 ÷ 1200 = 0.00729, n = 240. EMI = <b>₹44,186</b>. You repay ₹1.06 crore in all, of which about ₹56 lakh is interest.</p>
+
+  <h2>EMI for common loan amounts</h2>
+  <table><thead><tr><th>Loan</th><th>Rate</th><th>Tenure</th><th>EMI</th><th>Total interest</th></tr></thead><tbody>
+   <tr><td>Home loan ₹30 lakh</td><td>8.5%</td><td>20 years</td><td>₹26,035</td><td>₹32.5 lakh</td></tr>
+   <tr><td>Home loan ₹50 lakh</td><td>8.75%</td><td>20 years</td><td>₹44,186</td><td>₹56.0 lakh</td></tr>
+   <tr><td>Home loan ₹1 crore</td><td>8.75%</td><td>25 years</td><td>₹82,214</td><td>₹1.47 crore</td></tr>
+   <tr><td>Car loan ₹8 lakh</td><td>9.5%</td><td>5 years</td><td>₹16,801</td><td>₹2.08 lakh</td></tr>
+   <tr><td>Personal loan ₹5 lakh</td><td>13%</td><td>4 years</td><td>₹13,414</td><td>₹1.44 lakh</td></tr>
+   <tr><td>Education loan ₹15 lakh</td><td>10.5%</td><td>10 years</td><td>₹20,240</td><td>₹9.29 lakh</td></tr></tbody></table>
+  <p>Rates in the table are examples. Your rate depends on the lender, your credit score and the loan type.</p>
+
+  <h2 id="repo-rate">How does the repo rate hike affect your EMI?</h2>
+  <p>On <b>4 December 2026</b>, RBI's Monetary Policy Committee raised the repo rate by 0.50% to <b>6.00%</b>, after a 0.25% increase in October. Most new floating-rate home loans are linked to the repo rate (EBLR), so their interest rate rises at the next reset, usually within three months.</p>
+  <p>When rates rise, most banks keep your EMI the same and <b>extend the tenure</b>. That feels painless but can add years of EMIs and lakhs of interest. On a ₹40 lakh balance with 17 years left at 8.25%, a 0.50% rise adds about ₹1,200 to the EMI, or around 1.4 years to the tenure if the EMI is kept the same. Use the "Repo rate hike impact" tab to check your loan, and ask your bank to raise the EMI instead of the tenure if you can afford it. The next policy meeting is due on 3 to 5 February 2027.</p>
+
+  <h2>How can you reduce the interest on your loan?</h2>
+  <ol>
+   <li><b>Part-prepay early.</b> Prepayment in the first few years saves the most interest, because the balance is highest.</li>
+   <li><b>Raise your EMI every year</b> by 5–10% as your salary grows. A ₹50 lakh, 20-year loan can close years earlier.</li>
+   <li><b>Choose a shorter tenure</b> if the EMI fits your budget.</li>
+   <li><b>Cut the tenure, not the EMI,</b> after a prepayment.</li>
+   <li><b>Ask for a lower rate</b> when your credit score improves, or move your loan to another bank if the gap is large (balance transfer).</li>
+  </ol>
+  <p>Individuals with floating-rate loans taken for non-business purposes do not pay any prepayment or foreclosure charge, so prepaying costs nothing extra.</p>
+
+  <h2>Fixed or floating rate: which is better?</h2>
+  <table><thead><tr><th></th><th>Floating rate</th><th>Fixed rate</th></tr></thead><tbody>
+   <tr><td>Rate</td><td>Moves with the repo rate</td><td>Fixed for a period, then often floating</td></tr>
+   <tr><td>Starting rate</td><td>Usually lower</td><td>Usually 1–2% higher</td></tr>
+   <tr><td>Prepayment charge</td><td>None for individuals</td><td>May apply</td></tr>
+   <tr><td>Best for</td><td>Long home loans</td><td>Short loans, or when you want a certain EMI</td></tr></tbody></table>
+
+  <h2>What tax benefits do home and education loans give?</h2>
+  <ul>
+   <li><b>Home loan interest:</b> up to ₹2 lakh a year for a house you live in, under section 24(b), in the old regime. For a let-out house, interest is deductible in both regimes.</li>
+   <li><b>Home loan principal:</b> part of the ₹1.5 lakh limit under 80C, old regime only.</li>
+   <li><b>Education loan interest:</b> fully deductible under 80E for up to 8 years, old regime only.</li>
+  </ul>
+  <p>See which regime suits you in our <a href="income-tax-calculator.html">income tax calculator</a>, and if you also pay rent, check the <a href="hra-calculator.html">HRA calculator</a>.</p>
+
+  <h2>What do the terms mean?</h2>
+  <h3>Principal</h3><p>The amount you borrowed and still owe.</p>
+  <h3>Tenure</h3><p>The number of months or years over which you repay.</p>
+  <h3>Amortisation schedule</h3><p>The month-by-month table showing how each EMI splits between interest and principal.</p>
+  <h3>Repo rate and EBLR</h3><p>The repo rate is RBI's policy rate. Loans linked to an external benchmark lending rate (EBLR) move with it.</p>
+  <h3>Part-prepayment and foreclosure</h3><p>Paying part of the loan early, or closing it completely before the tenure ends.</p>
+  <h3>FOIR</h3><p>Fixed obligation to income ratio: the share of your income that goes to EMIs. Banks usually cap it at 40–60%.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details><summary>How is EMI calculated?</summary><p>EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan amount, r the monthly rate (annual rate ÷ 1200) and n the number of months. The calculator above does this instantly.</p></details>
+  <details><summary>What is the EMI for a ₹50 lakh home loan for 20 years?</summary><p>At 8.75% it is ₹44,186 a month, with about ₹56 lakh of interest over 20 years. At 8.5% it falls to ₹43,391.</p></details>
+  <details><summary>Will my EMI increase after the December 2026 repo rate hike?</summary><p>If your loan is on a floating rate linked to the repo rate, its interest rate rises by up to 0.50% at the next reset. Most banks extend the tenure and keep the EMI the same unless you ask them to raise the EMI. Fixed-rate loans are not affected during the fixed period.</p></details>
+  <details><summary>Is it better to reduce EMI or tenure after prepayment?</summary><p>Reducing the tenure saves more interest. Reduce the EMI only if you need a lower monthly outgo.</p></details>
+  <details><summary>Are there prepayment charges on home loans?</summary><p>No, not on floating-rate loans taken by individuals for non-business purposes. Fixed-rate and business loans may have a charge, so check your loan agreement.</p></details>
+  <details><summary>How much home loan can I get on my salary?</summary><p>Banks usually allow total EMIs of 40–60% of take-home pay. With ₹1 lakh take-home and no other EMIs, a 50% limit allows a ₹50,000 EMI, which supports a loan of about ₹56.6 lakh at 8.75% for 20 years. Use the eligibility tab for your numbers.</p></details>
+  <details><summary>Does a longer tenure reduce my EMI?</summary><p>Yes, but you pay much more interest. A ₹50 lakh loan at 8.75% costs about ₹56 lakh in interest over 20 years and about ₹73 lakh over 25 years.</p></details>
+  <details><summary>When does a home loan balance transfer make sense?</summary><p>Usually when the new rate is at least 0.5% lower and many years are left. Count the processing fee, legal and stamp duty costs; the balance transfer tab shows your net saving and break-even time.</p></details>
+  <details><summary>What tax benefit do I get on a home loan?</summary><p>In the old regime, up to ₹2 lakh of interest on a self-occupied house under section 24(b) and principal within the ₹1.5 lakh 80C limit. The new regime allows interest only on a let-out house.</p></details>
+  <details><summary>Does the processing fee change the real cost of the loan?</summary><p>Yes. The fee plus 18% GST is paid upfront, so the effective rate is a little higher than the quoted rate. The calculator shows the effective rate including the fee.</p></details>
+
+  <section class="sources">
+   <h2>Which official websites should I check?</h2>
+   <ul>
+    <li><a href="https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116" target="_blank" rel="noopener">RBI: Monetary Policy Statement, December 2026</a></li>
+    <li><a href="https://www.rbi.org.in/" target="_blank" rel="noopener">Reserve Bank of India</a>: rules on interest rate resets and prepayment</li>
+    <li><a href="https://cms.rbi.org.in/" target="_blank" rel="noopener">RBI Complaint Management System</a>: complaints against banks and NBFCs</li>
+    <li><a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income Tax e-Filing Portal</a>: claim home loan deductions</li>
+   </ul>
+  </section>
+
+  <h2>Guides from our blog</h2>
+  <div class="related">
+   <a href="new-tax-regime-slabs-2026-27.html">New tax regime slabs FY 2026-27</a>
+   <a href="ppf-ssy-interest-rates.html">PPF, SSY and FD rates: where to park money</a>
+   <a href="blog.html#sip-vs-lumpsum-1-crore">SIP vs lumpsum, and SIP for ₹1 crore</a>
+   <a href="hra-exemption-calculation-2026.html">HRA exemption 2026 (HRA and home loan together)</a>
+   <a href="blog.html">All guides on the blog →</a>
+  </div>
+
+  <h2>Which other tools can help?</h2>
+  <div class="related">
+   <a href="sip-calculator.html">SIP Calculator</a>
+   <a href="income-tax-calculator.html">Income Tax Calculator</a>
+   <a href="in-hand-salary-calculator.html">In-hand Salary Calculator</a>
+   <a href="hra-calculator.html">HRA Calculator</a>
+   <a href="gst-calculator.html">GST Calculator</a>
+   <a href="salary-slip-generator.html">Salary Slip Generator</a>
+  </div>
+
+  <h2>Tags</h2>
+  <div class="em-tags">
+   <a href="#isRes">#EMI calculator</a><a href="#isRes">#Home loan EMI</a><a href="#isRes">#Car loan EMI</a><a href="#isRes">#Personal loan EMI</a><a href="#repo-rate">#Repo rate hike 2026</a><a href="#preBox">#Home loan prepayment</a><a href="income-tax-calculator.html">#Home loan tax benefit</a><a href="hra-calculator.html">#HRA and home loan</a><a href="sip-calculator.html">#SIP vs prepayment</a><a href="in-hand-salary-calculator.html">#Take-home salary</a><a href="salary-slip-generator.html">#Salary slip for loan</a><a href="new-tax-regime-slabs-2026-27.html">#Tax slabs 2026-27</a><a href="ppf-ssy-interest-rates.html">#PPF vs FD rates</a><a href="blog.html">#Money guides</a>
+  </div>
+
+  <h2>Popular searches</h2>
+  <p class="is-kw">EMI calculator · home loan EMI calculator · car loan EMI calculator · personal loan EMI calculator · education loan EMI · bike loan EMI · EMI formula · loan EMI calculator with prepayment · home loan prepayment calculator · repo rate hike EMI impact · RBI repo rate December 2026 · EMI for 50 lakh home loan 20 years · home loan eligibility calculator · balance transfer calculator · amortization schedule · reduce EMI or tenure · home loan tax benefit 24b · loan comparison calculator</p>
+  <p class="note">Results are estimates. Actual EMIs depend on your lender's rate, reset dates, fees and rounding. Check your loan sanction letter before deciding.</p>
  </article>
 </main>
 <div id="site-footer"></div>
 <script src="app.js"></script>
 <script>
-var UNIT='y',VIEW='y',ROWS=[];
-function T(en,hi){return document.documentElement.lang==='hi'?hi:en;}
-function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
-function num(id){return parseFloat(String(document.getElementById(id).value).replace(/[^0-9.]/g,''))||0;}
-function link(a){var r=document.getElementById(a+'R'),i=document.getElementById(a);r.value=num(a);r.oninput=function(){i.value=r.value;calc();};i.oninput=function(){r.value=num(a);calc();};}
-['pa','ir','tn'].forEach(link);
-document.querySelectorAll('#un button').forEach(function(b){b.onclick=function(){var t=num('tn');UNIT=b.dataset.u;document.querySelectorAll('#un button').forEach(function(x){x.classList.toggle('on',x===b);});
- var r=document.getElementById('tnR');if(UNIT==='m'){r.max=360;document.getElementById('tn').value=Math.round(t*12);}else{r.max=30;document.getElementById('tn').value=Math.max(1,Math.round(t/12));}r.value=num('tn');calc();};});
-document.querySelectorAll('#vw button[data-v]').forEach(function(b){b.onclick=function(){VIEW=b.dataset.v;document.querySelectorAll('#vw button[data-v]').forEach(function(x){x.classList.toggle('on',x===b);});table();};});
-function calc(){var P=num('pa'),R=num('ir'),t=num('tn'),n=Math.round(UNIT==='y'?t*12:t);
- if(!P||!n){['emi','o1','o2','o3'].forEach(function(id){document.getElementById(id).textContent='₹0';});document.getElementById('wk').textContent='';document.getElementById('tb').innerHTML='';return;}
- var r=R/1200,f=Math.pow(1+r,n),emi=r?P*r*f/(f-1):P/n,tot=emi*n,int=tot-P,bal=P;ROWS=[];
- for(var m=1;m<=n;m++){var i=bal*r,p=emi-i;if(m===n)p=bal;bal=Math.max(0,bal-p);ROWS.push({m:m,i:i,p:p,b:bal});}
- document.getElementById('emi').textContent=inr(emi);document.getElementById('o1').textContent=inr(P);document.getElementById('o2').textContent=inr(int);document.getElementById('o3').textContent=inr(tot);
- document.getElementById('pb').style.width=(P/tot*100)+'%';
- document.getElementById('wk').textContent=
-  'P = '+inr(P)+'\nr = '+R+' ÷ 12 ÷ 100 = '+r.toFixed(6)+'\nn = '+n+' '+T('months','महीने')+
-  (r?'\n(1 + r)^n = '+f.toFixed(4)+'\nEMI = P × r × (1+r)^n ÷ ((1+r)^n − 1)\n    = '+inr(P)+' × '+r.toFixed(6)+' × '+f.toFixed(4)+' ÷ '+(f-1).toFixed(4)+'\n    = '+inr(emi):'\nEMI = P ÷ n = '+inr(emi))+
-  '\n'+T('Total payment','कुल भुगतान')+' = '+inr(emi)+' × '+n+' = '+inr(tot)+'\n'+T('Total interest','कुल ब्याज')+' = '+inr(tot)+' − '+inr(P)+' = '+inr(int);
- table();}
-function table(){var h,rows=[];
- if(VIEW==='y'){h=[T('Year','साल'),T('Principal paid','चुकाया मूलधन'),T('Interest paid','चुकाया ब्याज'),T('Balance','बचा लोन')];
-  ROWS.forEach(function(x){var y=Math.ceil(x.m/12)-1;if(!rows[y])rows[y]=[y+1,0,0,0];rows[y][1]+=x.p;rows[y][2]+=x.i;rows[y][3]=x.b;});}
- else{h=[T('Month','महीना'),T('Principal','मूलधन'),T('Interest','ब्याज'),T('Balance','बचा लोन')];rows=ROWS.map(function(x){return [x.m,x.p,x.i,x.b];});}
- document.getElementById('tb').innerHTML='<table><tr>'+h.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+inr(r[1])+'</td><td>'+inr(r[2])+'</td><td>'+inr(r[3])+'</td></tr>';}).join('')+'</table>';}
-function csv(){if(!ROWS.length)return;var s='Month,Principal,Interest,Balance\n'+ROWS.map(function(x){return [x.m,x.p.toFixed(2),x.i.toFixed(2),x.b.toFixed(2)].join(',');}).join('\n');
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='emi-schedule.csv';document.body.appendChild(a);a.click();a.remove();}
-calc();
-document.addEventListener('langchange',calc);
+(function(){
+var $=function(i){return document.getElementById(i);};
+function num(v){v=String(v==null?'':v).replace(/[,₹\s%]/g,'');var x=parseFloat(v);return isFinite(x)&&x>0?x:0;}
+function inr(x){var n=Math.round(x);return (n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN');}
+function words(x){x=Math.round(x);if(x>=1e7)return (x/1e7).toFixed(2).replace(/\.?0+$/,'')+' crore';if(x>=1e5)return (x/1e5).toFixed(2).replace(/\.?0+$/,'')+' lakh';if(x>=1e3)return (x/1e3).toFixed(1).replace(/\.0$/,'')+' thousand';return String(x);}
+function dur(m){var y=Math.floor(m/12),mo=m%12;return (y?y+' yr'+(y>1?'s':''):'')+(y&&mo?' ':'')+(mo?mo+' mo':'')||'0 mo';}
+var TYPES={home:{a:5000000,r:8.75,t:20,max:20000000,tmax:30},car:{a:800000,r:9.5,t:5,max:5000000,tmax:8},personal:{a:500000,r:13,t:4,max:4000000,tmax:7},edu:{a:1500000,r:10.5,t:10,max:10000000,tmax:15},bike:{a:120000,r:11,t:3,max:500000,tmax:5},biz:{a:2000000,r:15,t:5,max:20000000,tmax:15}};
+var TYPE='home',UNIT='y',PPM='ten',SCH='y';
+function emiOf(P,R,n){var r=R/1200;if(n<=0)return 0;if(r===0)return P/n;var f=Math.pow(1+r,n);return P*r*f/(f-1);}
+function sim(P,R,n,o){o=o||{};var r=R/1200,e=emiOf(P,R,n),bal=P,rows=[],ti=0,m=0,cum=0;
+ while(bal>0.5&&m<n+600){m++;var it=bal*r,pay=Math.min(e,bal+it),pr=pay-it;bal-=pr;var extra=0;
+  if(o.ppA&&m===o.ppM)extra+=o.ppA;if(o.ppY&&m%12===0)extra+=o.ppY;extra=Math.min(extra,Math.max(0,bal));bal-=extra;ti+=it;cum+=it;
+  rows.push({m:m,emi:pay,int:it,pr:pr,extra:extra,bal:Math.max(0,bal),cum:cum});
+  if(e<=it+0.01&&!o.ppA&&!o.ppY&&!o.stp&&r>0){break;}
+  if(extra>0&&o.mode==='emi'&&bal>0.5&&n-m>0)e=emiOf(bal,R,n-m);
+  if(o.stp&&m%12===0)e*=1+o.stp/100;}
+ return {rows:rows,emi:emiOf(P,R,n),ti:ti,months:rows.length};}
+function st(){var t=num($('ten').value)||1,n=Math.round(UNIT==='y'?t*12:t);n=Math.min(n,600);return {P:num($('amt').value),R:Math.min(50,parseFloat($('rate').value)||0),n:n,fee:num($('fee').value),ppA:num($('ppA').value),ppM:Math.max(1,Math.round(num($('ppM').value))||1),ppY:num($('ppY').value),stp:num($('stp').value),mode:PPM};}
+function startDate(){var v=$('start').value,d=new Date();if(/^\d{4}-\d{2}$/.test(v))return new Date(+v.slice(0,4),+v.slice(5,7)-1,1);return new Date(d.getFullYear(),d.getMonth()+1,1);}
+function mLabel(i){var d=startDate();d.setMonth(d.getMonth()+i-1);return d.toLocaleDateString('en-IN',{month:'short',year:'numeric'});}
+var tip=$('tip'),CUR=null;
+function render(){var s=st(),base=sim(s.P,s.R,s.n),pre=(s.ppA||s.ppY||s.stp),run=pre?sim(s.P,s.R,s.n,s):base;CUR={s:s,base:base,run:run,pre:pre};
+ var feeAmt=s.P*s.fee/100*1.18,ti=run.ti,tot=s.P+ti;
+ $('amtW').textContent=s.P?'₹'+words(s.P):'';
+ $('hero').textContent=inr(base.emi);
+ $('heroSub').textContent='for '+dur(s.n)+' at '+s.R+'% · total interest '+inr(base.ti)+' · you repay '+inr(s.P+base.ti);
+ $('chip').innerHTML=pre?'⚡ Prepayment saves '+inr(base.ti-run.ti)+' interest'+(PPM==='ten'||s.stp?' and '+dur(base.months-run.months)+' of EMIs':''):'Interest is '+(s.P?Math.round(base.ti/s.P*100):0)+'% of the loan amount';
+ $('cmp').innerHTML='<div><small>Total interest</small><b>'+inr(ti)+'</b><small>'+(pre?'after prepayment':'over the loan')+'</small></div><div class="best"><small>Loan closes</small><b>'+mLabel(run.months)+'</b><small>'+dur(run.months)+(pre?' instead of '+dur(base.months):'')+'</small></div>';
+ var parts=[['Principal',s.P,'var(--s3)'],['Interest',ti,'var(--s1)']],T=s.P+ti||1;
+ $('bar').innerHTML=parts.map(function(p){return '<div style="flex:'+p[1]+';background:'+p[2]+'" data-t="'+p[0]+': '+inr(p[1])+' ('+(p[1]/T*100).toFixed(1)+'%)"></div>';}).join('');
+ $('leg').innerHTML=parts.map(function(p){return '<span><i style="background:'+p[2]+'"></i>'+p[0]+'<b>'+inr(p[1])+'</b></span>';}).join('');
+ var t=['<tr><th>Summary</th><th>Amount</th></tr>'],row=function(a,b,c){t.push('<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td>'+(typeof b==='string'?b:inr(b))+'</td></tr>');};
+ row('Loan amount',s.P);row('Monthly EMI',base.emi);if(s.stp)row('EMI in the last year (after step-ups)',run.rows.length?run.rows[run.rows.length-1].emi:0);row('Total interest'+(pre?' (with prepayment)':''),ti);
+ if(pre){row('Total prepaid',run.rows.reduce(function(a,r){return a+r.extra;},0));row('Interest saved',base.ti-run.ti,'t');}
+ row('Processing fee with 18% GST',feeAmt);row('Total cost of the loan',tot+feeAmt,'ih');
+ if(s.P){var apr=irr(s.P-feeAmt,base.emi,s.n);if(apr)row('Effective rate including the fee',apr.toFixed(2)+'%');}
+ $('tbl').innerHTML=t.join('');
+ var W=[];if(TYPE==='personal'&&s.n>84)W.push('Personal loans usually run for up to 7 years.');if(TYPE==='home'&&s.n>360)W.push('Most banks lend home loans for up to 30 years.');
+ if(pre)W.push('No prepayment penalty applies to floating-rate loans taken by individuals for non-business purposes. Fixed-rate and business loans may carry a charge.');
+ if(s.R>18)W.push('A rate above 18% is very high. Check if a secured loan or a lower-rate lender is possible.');
+ if(PPM==='emi'&&pre&&!s.stp)W.push('Cutting the EMI saves less interest than cutting the tenure.');
+ $('warns').innerHTML=W.map(function(w){return '<div class="is-warn">'+w+'</div>';}).join('');
+ chart();schedule();tools();}
+function irr(net,e,n){if(net<=0||e<=0)return 0;var lo=0,hi=1;for(var k=0;k<80;k++){var mid=(lo+hi)/2,r=mid/12,pv=r?e*(1-Math.pow(1+r,-n))/r:e*n;if(pv>net)lo=mid;else hi=mid;}return (lo+hi)/2*100;}
+/* chart */
+function chart(){var c=CUR,R=c.run.rows,B=c.base.rows,W=600,H=220,pad=8,N=Math.max(B.length,1),mx=Math.max(c.s.P,R.length?R[R.length-1].cum:0,c.base.ti)||1;
+ var x=function(i){return pad+(W-2*pad)*i/N;},y=function(v){return H-pad-(H-2*pad)*v/mx;};
+ var area='M'+x(0)+','+y(c.s.P)+R.map(function(r,i){return ' L'+x(i+1).toFixed(1)+','+y(r.bal).toFixed(1);}).join('')+' L'+x(R.length)+','+y(0)+' L'+x(0)+','+y(0)+'Z';
+ var line=function(arr,k){return 'M'+x(0)+','+y(k==='bal'?c.s.P:0)+arr.map(function(r,i){return ' L'+x(i+1).toFixed(1)+','+y(r[k]).toFixed(1);}).join('');};
+ var g='';for(var k=1;k<4;k++){g+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+y(mx*k/4)+'" y2="'+y(mx*k/4)+'" class="em-g"/>';}
+ $('ch').innerHTML=g+'<path d="'+area+'" class="em-a"/>'+(c.pre?'<path d="'+line(B,'bal')+'" class="em-p"/>':'')+'<path d="'+line(R,'cum')+'" class="em-i"/><line id="chX" class="em-x" y1="0" y2="'+H+'" x1="-10" x2="-10"/>';
+ $('chP').style.display=c.pre?'':'none';}
+$('ch').addEventListener('mousemove',function(e){var c=CUR;if(!c)return;var b=this.getBoundingClientRect(),f=(e.clientX-b.left)/b.width,N=Math.max(c.base.rows.length,1),i=Math.max(1,Math.min(c.run.rows.length,Math.round(f*N))),r=c.run.rows[i-1];if(!r)return;
+ var X=8+(584)*i/N;$('chX').setAttribute('x1',X);$('chX').setAttribute('x2',X);
+ var ct=$('ct');ct.innerHTML='<b>'+mLabel(i)+'</b> (month '+i+')<br>Balance '+inr(r.bal)+'<br>Interest so far '+inr(r.cum)+'<br>EMI '+inr(r.emi)+(r.extra?'<br>Prepaid '+inr(r.extra):'');ct.style.left=Math.min(b.width-170,Math.max(0,e.clientX-b.left-80))+'px';ct.style.opacity=1;});
+$('ch').addEventListener('mouseleave',function(){$('ct').style.opacity=0;$('chX').setAttribute('x1',-10);$('chX').setAttribute('x2',-10);});
+/* schedule */
+function schedule(){var R=CUR.run.rows,h;
+ if(SCH==='m'){h='<thead><tr><th>#</th><th>Month</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Prepaid</th><th>Balance</th></tr></thead><tbody>'+R.map(function(r){return '<tr><td>'+r.m+'</td><td>'+mLabel(r.m)+'</td><td>'+inr(r.emi)+'</td><td>'+inr(r.pr)+'</td><td>'+inr(r.int)+'</td><td>'+(r.extra?inr(r.extra):'–')+'</td><td>'+inr(r.bal)+'</td></tr>';}).join('')+'</tbody>';}
+ else{var Y=[];R.forEach(function(r){var k=Math.ceil(r.m/12)-1;Y[k]=Y[k]||{p:0,i:0,e:0,x:0,b:0,f:r.m,l:r.m};Y[k].p+=r.pr;Y[k].i+=r.int;Y[k].e+=r.emi;Y[k].x+=r.extra;Y[k].b=r.bal;Y[k].l=r.m;});
+  var P=CUR.s.P||1;h='<thead><tr><th>Year</th><th>Period</th><th>EMIs paid</th><th>Principal</th><th>Interest</th><th>Prepaid</th><th>Balance</th><th>Loan repaid</th></tr></thead><tbody>'+Y.map(function(y,i){return '<tr><td>'+(i+1)+'</td><td>'+mLabel(y.f)+' – '+mLabel(y.l)+'</td><td>'+inr(y.e)+'</td><td>'+inr(y.p)+'</td><td>'+inr(y.i)+'</td><td>'+(y.x?inr(y.x):'–')+'</td><td>'+inr(y.b)+'</td><td><span class="em-pb"><i style="width:'+Math.min(100,(1-y.b/P)*100)+'%"></i></span>'+Math.round((1-y.b/P)*100)+'%</td></tr>';}).join('')+'</tbody>';}
+ $('sch').innerHTML=h;}
+/* tools */
+function tools(){var s=CUR.s;
+ // hike
+ var O=num($('hO').value),hr=num($('hR').value),hn=Math.round(num($('hT').value)*12),u=+$('hU').value,e1=emiOf(O,hr,hn),e2=emiOf(O,hr+u,hn),r2=(hr+u)/1200,ti1=e1*hn-O,ti2=e2*hn-O,n2=r2>0&&e1>O*r2?Math.ceil(-Math.log(1-O*r2/e1)/Math.log(1+r2)):Infinity;
+ $('hOut').innerHTML='<b>If the bank raises your EMI:</b> '+inr(e1)+' → <b class="k">'+inr(e2)+'</b> (+'+inr(e2-e1)+' a month, +'+inr(ti2-ti1)+' over the loan)<br><b>If the bank keeps the EMI and extends the tenure</b> (most banks do this by default): '+(isFinite(n2)?dur(hn)+' → <b class="k">'+dur(n2)+'</b> (+'+dur(n2-hn)+'), extra interest '+inr(e1*n2-O-ti1):'the EMI no longer covers the interest, so the bank must raise the EMI')+'<br><small>Tip: ask your bank to raise the EMI instead of the tenure, or prepay a little each year, to avoid paying much more interest. Repo-linked loans reset within about 3 months of a policy change.</small>';
+ // compare
+ if(!$('offers').dataset.ok){$('offers').dataset.ok=1;$('offers').innerHTML='<div class="em-of em-oh"><span>Offer</span><span>Rate %</span><span>Tenure (years)</span><span>Fee %</span></div>'+[['Bank A',8.5,20,0.5],['Bank B',8.75,20,0.25],['Bank C',9,20,0]].map(function(o,i){return '<div class="em-of"><input data-o="n'+i+'" value="'+o[0]+'"><input data-o="r'+i+'" inputmode="decimal" value="'+o[1]+'"><input data-o="t'+i+'" inputmode="decimal" value="'+o[2]+'"><input data-o="f'+i+'" inputmode="decimal" value="'+o[3]+'"></div>';}).join('');}
+ var q=function(k){var el=document.querySelector('[data-o="'+k+'"]');return el?el.value:'';},L=[0,1,2].map(function(i){var r=num(q('r'+i)),n=Math.round(num(q('t'+i))*12),e=emiOf(s.P,r,n),f=s.P*num(q('f'+i))/100*1.18;return {n:q('n'+i)||('Offer '+(i+1)),e:e,ti:e*n-s.P,f:f,tot:e*n+f};}).filter(function(o){return o.e>0;}),best=L.reduce(function(a,b){return !a||b.tot<a.tot?b:a;},null);
+ $('cmpOut').innerHTML='<table class="is-tbl"><tr><th>Offer</th><th>EMI</th><th>Total interest</th><th>Fee + GST</th><th>Total cost</th></tr>'+L.map(function(o){return '<tr'+(o===best?' class="ih"':'')+'><td>'+(o===best?'✅ ':'')+o.n.replace(/</g,'')+'</td><td>'+inr(o.e)+'</td><td>'+inr(o.ti)+'</td><td>'+inr(o.f)+'</td><td>'+inr(o.tot)+'</td></tr>';}).join('')+'</table><p class="is-sub" style="margin:8px 0 0">For a loan of '+inr(s.P)+'. Total cost = all EMIs + processing fee. '+(best&&L.length>1?best.n.replace(/</g,'')+' saves '+inr(Math.max.apply(null,L.map(function(o){return o.tot;}))-best.tot)+' over the costliest offer.':'')+'</p>';
+ // eligibility
+ var inc=num($('eI').value),ex=num($('eE').value),F=+$('eF').value,er=num($('eR').value),en=Math.round(num($('eT').value)*12),me=Math.max(0,inc*F-ex),rr=er/1200,ml=rr?me*(Math.pow(1+rr,en)-1)/(rr*Math.pow(1+rr,en)):me*en;
+ $('eOut').innerHTML='EMI you can afford: <b>'+inr(me)+'</b> a month<br>Loan you may get: <b class="k">'+inr(ml)+'</b> (₹'+words(ml)+')<br><small>Banks also look at your credit score (750+ helps), age, job stability and, for home loans, up to 75–90% of the property value. Keeping total EMIs under 40% of take-home pay is safer.</small>';
+ // balance transfer
+ var bo=num($('bO').value),br=num($('bR').value),bn=num($('bN').value),bt=Math.round(num($('bT').value)*12),bc=num($('bC').value),b1=emiOf(bo,br,bt),b2=emiOf(bo,bn,bt),sav=(b1-b2)*bt-bc,be=b1>b2?Math.ceil(bc/(b1-b2)):Infinity;
+ $('bOut').innerHTML='EMI now '+inr(b1)+' → after transfer <b>'+inr(b2)+'</b> (saves '+inr(b1-b2)+' a month)<br>Net saving over '+dur(bt)+', after switching cost: <b class="k">'+inr(sav)+'</b><br>'+(isFinite(be)?'You recover the switching cost in '+dur(be)+'.':'The new rate is not lower, so a transfer does not help.')+(sav>0&&br-bn<0.5?'<br><small>A gap under 0.5% is often better handled by asking your current bank to reprice the loan for a small fee.</small>':'');
+ // tax
+ var y1=CUR.base.rows.slice(0,12),yi=y1.reduce(function(a,r){return a+r.int;},0),yp=y1.reduce(function(a,r){return a+r.pr;},0),sl=+$('tS').value,used=num($('tC').value),dI=Math.min(yi,2e5),dP=Math.max(0,Math.min(yp,1.5e5-used));
+ $('tOut').innerHTML=TYPE==='home'?'First-year interest '+inr(yi)+' → deduction under 24(b): <b>'+inr(dI)+'</b> (limit ₹2 lakh)<br>First-year principal '+inr(yp)+' → room left in 80C: <b>'+inr(dP)+'</b><br>Tax saved in the old regime: <b class="k">'+inr((dI+dP)*sl)+'</b> a year<br><small>The new regime gives no deduction for a house you live in; interest on a let-out house is still deductible. Joint owners who are co-borrowers can each claim these limits. Compare both regimes in our <a href="income-tax-calculator.html">income tax calculator</a>.</small>':'Tax deductions on loan repayment apply mainly to home loans (interest and principal) and education loans (interest under 80E, old regime). Choose "Home" above to see the home loan benefit.'+(TYPE==='edu'?'<br>Education loan interest for this year: about <b>'+inr(yi)+'</b>, fully deductible under 80E in the old regime for up to 8 years.':'');}
+/* inputs */
+function sync(a,b,fn){$(a).addEventListener('input',function(){$(b).value=fn?fn(this.value):this.value;render();});}
+sync('amt','amtR',function(v){return num(v);});sync('amtR','amt');sync('rate','rateR',function(v){return parseFloat(v)||0;});sync('rateR','rate');
+$('ten').addEventListener('input',function(){$('tenR').value=num(this.value);render();});$('tenR').addEventListener('input',function(){$('ten').value=this.value;render();});
+['fee','start','ppA','ppM','ppY','stp','hO','hR','hT','hU','eI','eE','eF','eR','eT','bO','bR','bN','bT','bC','tS','tC'].forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render);});
+$('offers').addEventListener('input',render);
+function segs(id,cb){[].forEach.call($(id).querySelectorAll('button'),function(b){b.addEventListener('click',function(){[].forEach.call($(id).querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});cb(b.dataset.v);render();});});}
+segs('ppMode',function(v){PPM=v;});segs('schV',function(v){SCH=v;});
+segs('unit',function(v){if(v===UNIT)return;var t=num($('ten').value);UNIT=v;var mx=TYPES[TYPE].tmax;$('ten').value=v==='m'?Math.round(t*12):Math.max(1,Math.round(t/12*10)/10);$('tenR').max=v==='m'?mx*12:mx;$('tenR').step=v==='m'?6:1;$('tenR').value=num($('ten').value);});
+[].forEach.call($('types').querySelectorAll('button'),function(b){b.addEventListener('click',function(){TYPE=b.dataset.t;var T=TYPES[TYPE];[].forEach.call($('types').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
+ $('amt').value=T.a;$('amtR').max=T.max;$('amtR').step=T.max>5e6?50000:10000;$('amtR').value=T.a;$('rate').value=T.r;$('rateR').value=T.r;UNIT='y';[].forEach.call($('unit').querySelectorAll('button'),function(x){x.classList.toggle('on',x.dataset.v==='y');});$('ten').value=T.t;$('tenR').max=T.tmax;$('tenR').step=1;$('tenR').value=T.t;
+ $('rateMsg').textContent='Example rate. Your rate depends on the lender, credit score and loan type.';render();});});
+[].forEach.call($('tabs').querySelectorAll('button'),function(b){b.addEventListener('click',function(){[].forEach.call($('tabs').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});[].forEach.call($('tabs').parentNode.querySelectorAll(':scope > .is-pane'),function(p){p.classList.toggle('on',p.dataset.p===b.dataset.p);});});});
+$('bar').addEventListener('mousemove',function(e){var d=e.target.closest('[data-t]');if(!d){tip.style.opacity=0;return;}tip.textContent=d.dataset.t;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-34)+'px';tip.style.opacity=1;});
+$('bar').addEventListener('mouseleave',function(){tip.style.opacity=0;});
+/* buttons */
+function flash(b,t){var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o;},1500);}
+function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){flash(b,'✓ Copied');});}catch(e){prompt('Copy',t);}}
+function summary(){var c=CUR,s=c.s;return 'Loan EMI ('+TYPE+' loan)\nLoan: '+inr(s.P)+' at '+s.R+'% for '+dur(s.n)+'\nEMI: '+inr(c.base.emi)+'\nTotal interest: '+inr(c.base.ti)+'\nTotal repayment: '+inr(s.P+c.base.ti)+(c.pre?'\nWith prepayment: interest saved '+inr(c.base.ti-c.run.ti)+', loan closes '+dur(c.base.months-c.run.months)+' early':'')+'\n\nCalculated at https://www.cooridorstore.in/emi-calculator';}
+$('cp').onclick=function(){copy(summary(),this);};
+$('wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(summary()),'_blank','noopener');};
+$('sh').onclick=function(){var s=CUR.s;copy(location.origin+location.pathname+'?type='+TYPE+'&amt='+s.P+'&rate='+s.R+'&months='+s.n+(s.ppA?'&ppa='+s.ppA+'&ppm='+s.ppM:'')+(s.ppY?'&ppy='+s.ppY:'')+(s.stp?'&stp='+s.stp:''),this);};
+$('pr').onclick=function(){window.print();};
+$('rs').onclick=function(){$('ppA').value=0;$('ppY').value=0;$('stp').value=0;$('fee').value=0.5;document.querySelector('#types [data-t=home]').click();};
+$('csv').onclick=function(){var R=CUR.run.rows,L=[['Month no','Month','EMI','Principal','Interest','Prepaid','Balance']].concat(R.map(function(r){return [r.m,mLabel(r.m),r.emi.toFixed(2),r.pr.toFixed(2),r.int.toFixed(2),r.extra.toFixed(2),r.bal.toFixed(2)];}));
+ var b=new Blob(['﻿'+L.map(function(r){return r.join(',');}).join('\n')],{type:'text/csv'}),a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='EMI-schedule-'+Math.round(CUR.s.P)+'-'+CUR.s.R+'pc.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);};
+/* init */
+(function(){var d=new Date(),n=new Date(d.getFullYear(),d.getMonth()+1,1);$('start').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');
+ try{var Q=new URLSearchParams(location.search);if(Q.get('type')&&TYPES[Q.get('type')])document.querySelector('#types [data-t="'+Q.get('type')+'"]').click();
+  if(Q.get('amt')){$('amt').value=Q.get('amt');$('amtR').value=num(Q.get('amt'));}if(Q.get('rate')){$('rate').value=Q.get('rate');$('rateR').value=Q.get('rate');}
+  if(Q.get('months')){UNIT='m';[].forEach.call($('unit').querySelectorAll('button'),function(x){x.classList.toggle('on',x.dataset.v==='m');});$('ten').value=Q.get('months');$('tenR').max=TYPES[TYPE].tmax*12;$('tenR').step=6;$('tenR').value=Q.get('months');}
+  if(Q.get('ppa')){$('ppA').value=Q.get('ppa');$('ppM').value=Q.get('ppm')||24;$('preBox').open=true;}if(Q.get('ppy')){$('ppY').value=Q.get('ppy');$('preBox').open=true;}if(Q.get('stp')){$('stp').value=Q.get('stp');$('preBox').open=true;}}catch(e){}
+ $('rateMsg').textContent='Example rate. Your rate depends on the lender, credit score and loan type.';})();
+window.addEventListener('langchange',render);
+render();
+window.__emi={sim:sim,emiOf:emiOf,cur:function(){return CUR;}};
+})();
 </script>
+
 </body>
 </html>
